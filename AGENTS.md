@@ -29,6 +29,7 @@
 | テンプレートの用途と書き方                                       | [templates/java/README.md](templates/java/README.md)、[templates/python/README.md](templates/python/README.md)、[templates/cpp/README.md](templates/cpp/README.md) |
 | テンプレートと共通設定のIDEへの同期（scripts/sync-jetbrains.py） | [docs/IDE_SETUP.md](docs/IDE_SETUP.md#テンプレートと共通設定の同期)                                                                                                |
 | 変更した場所ごとの検証コマンド                                   | [.claude/skills/verify/SKILL.md](.claude/skills/verify/SKILL.md)                                                                                                   |
+| tools の品質の計測と評価、変更後の流れ                           | [.claude/skills/quality/SKILL.md](.claude/skills/quality/SKILL.md)                                                                                                 |
 | コミット・push・解答のコミットの手順                             | [commit](.claude/skills/commit/SKILL.md)、[push](.claude/skills/push/SKILL.md)、[solved](.claude/skills/solved/SKILL.md)                                           |
 | Claude Codeの設定（hook、subagent）                              | [.claude/README.md](.claude/README.md)                                                                                                                             |
 
