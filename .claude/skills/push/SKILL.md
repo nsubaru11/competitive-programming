@@ -28,6 +28,7 @@ disable-model-invocation: true
 - 公開できないファイル：`paiza/skill-check/`、`paiza/other/`、ICPC の問題データと問題 PDF が含まれていない。
 - 開催中のコンテスト：解答のコミットがあれば、そのコンテストが終了している。当日のコンテストは、コンテストのページで終了時刻を確かめる。
 - CP Toolkit：`tools` で `userscripts/CpToolkit/dist/CpToolkit.user.js` が変わっているなら、`meta.json` の `version` が上がっていて、上げた位置が変更の種類に合っている。版の付け方は [DEVELOPMENT.md](../../../tools/userscripts/CpToolkit/DEVELOPMENT.md) の「版の付け方」に従う。
+- ブラウザでの確認：CP Toolkit の画面や動きが変わるなら、[tools/AGENTS.md](../../../tools/AGENTS.md) の「ブラウザでの確認」を済ませている。
 
 ## 3. submodule を push する
 
@@ -47,3 +48,5 @@ disable-model-invocation: true
 ## 6. 報告する
 
 リポジトリごとに、push したコミットの範囲を伝える。push しなかったものは、その理由を伝える。
+
+push の後に Greasy Fork の版は確かめに行かない。反映には時間がかかる。
