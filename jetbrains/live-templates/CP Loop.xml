@@ -1,31 +1,31 @@
 <templateSet group="CP Loop">
-  <template name="repi" value="for (int i = 0; i &lt; $var$; i++) {&#10;&#9;$END$&#10;}" description="i の昇順ループ" toReformat="true" toShortenFQNames="true">
-    <variable name="var" expression="" defaultValue="" alwaysStopAt="true" />
+  <template name="repi" value="for (int i = 0; i &lt; $N$; i++) {&#10;&#9;$END$&#10;}" description="i の昇順ループ" toReformat="true" toShortenFQNames="true">
+    <variable name="N" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
       <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="repj" value="for (int j = 0; j &lt; $var$; j++) {&#10;&#9;$END$&#10;}" description="j の昇順ループ" toReformat="true" toShortenFQNames="true">
-    <variable name="var" expression="" defaultValue="" alwaysStopAt="true" />
+  <template name="repj" value="for (int j = 0; j &lt; $N$; j++) {&#10;&#9;$END$&#10;}" description="j の昇順ループ" toReformat="true" toShortenFQNames="true">
+    <variable name="N" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
       <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="rrepi" value="for (int i = $var$ - 1; i &gt;= 0; i--) {&#10;&#9;$END$&#10;}" description="i の降順ループ" toReformat="true" toShortenFQNames="true">
-    <variable name="var" expression="" defaultValue="" alwaysStopAt="true" />
+  <template name="rrepi" value="for (int i = $N$ - 1; i &gt;= 0; i--) {&#10;&#9;$END$&#10;}" description="i の降順ループ" toReformat="true" toShortenFQNames="true">
+    <variable name="N" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
       <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="rep" value="while ($var$-- &gt; 0) {&#10;&#9;$END$&#10;}" description="指定回数の繰り返し" toReformat="true" toShortenFQNames="true">
-    <variable name="var" expression="" defaultValue="" alwaysStopAt="true" />
+  <template name="rep" value="while ($K$-- &gt; 0) {&#10;&#9;$END$&#10;}" description="指定回数の繰り返し" toReformat="true" toShortenFQNames="true">
+    <variable name="K" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
       <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="fora" value="for (final $TYPE$ $var$i : $var$) {&#10;&#9;$END$&#10;}" description="拡張 for 文" toReformat="true" toShortenFQNames="true">
-    <variable name="var" expression="" defaultValue="" alwaysStopAt="true" />
-    <variable name="TYPE" expression="iterableComponentType(var)" defaultValue="" alwaysStopAt="false" />
+  <template name="fora" value="for (final $TYPE$ $ITEMS$i : $ITEMS$) {&#10;&#9;$END$&#10;}" description="拡張 for 文" toReformat="true" toShortenFQNames="true">
+    <variable name="ITEMS" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="TYPE" expression="iterableComponentType(ITEMS)" defaultValue="" alwaysStopAt="false" />
     <context>
       <option name="JAVA_STATEMENT" value="true" />
     </context>
