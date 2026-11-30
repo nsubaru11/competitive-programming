@@ -18,6 +18,12 @@ ij_formatter_on_tag = @formatter:on
 [*.{java,py,pyw,c,cc,cpp,cxx,h,hh,hpp,hxx,ipp,tpp,inl,js,mjs,cjs,jsx,ts,tsx,mts,cts,json,jsonc,xml,sh,bash,zsh,cmake}]
 trim_trailing_whitespace = true
 
+[jetbrains/**.xml]
+# IDEが書き出す形のまま保つ。
+indent_style = space
+indent_size = 2
+insert_final_newline = false
+
 [*.java]
 ij_continuation_indent_size = 8
 ij_java_use_single_class_imports = false

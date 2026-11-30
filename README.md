@@ -30,6 +30,7 @@ competitive-programming/
 │   ├── java/         # Javaライブラリ（submodule）
 │   └── cpp/          # C++ライブラリ（submodule）
 ├── templates/        # 言語別テンプレート・提出用ヘッダー
+├── jetbrains/        # JetBrains IDEのLive Template・External Tools
 ├── tools/            # 補助ツール（submodule）
 │   ├── shared/       # 共通TypeScript
 │   ├── local-runner/

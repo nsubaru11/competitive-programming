@@ -1,0 +1,30 @@
+<toolSet name="Competitive Programming">
+  <tool name="CP: サンプルテスト" showInMainMenu="false" showInEditor="false" showInProject="false" showInSearchPopup="false" disabled="false" useConsole="true" showConsoleOnStdOut="false" showConsoleOnStdErr="false" synchronizeAfterRun="true">
+    <exec>
+      <option name="COMMAND" value="C:\Windows\System32\cmd.exe" />
+      <option name="PARAMETERS" value="/d /e:on /v:off /c set &quot;FORCE_COLOR=1&quot; &amp; &quot;$ProjectFileDir$\..\..\.competitive-programming\competitive-programming-tools\local-runner\bin\test.cmd&quot; &quot;$FileNameWithoutExtension$&quot;" />
+      <option name="WORKING_DIRECTORY" value="$FileDir$" />
+    </exec>
+  </tool>
+  <tool name="CP: 提出" showInMainMenu="false" showInEditor="false" showInProject="false" showInSearchPopup="false" disabled="false" useConsole="true" showConsoleOnStdOut="false" showConsoleOnStdErr="false" synchronizeAfterRun="true">
+    <exec>
+      <option name="COMMAND" value="C:\Windows\System32\cmd.exe" />
+      <option name="PARAMETERS" value="/d /e:on /v:off /c set &quot;FORCE_COLOR=1&quot; &amp; &quot;$ProjectFileDir$\..\..\.competitive-programming\competitive-programming-tools\local-runner\bin\submit.cmd&quot; &quot;$FileNameWithoutExtension$&quot;" />
+      <option name="WORKING_DIRECTORY" value="$FileDir$" />
+    </exec>
+  </tool>
+  <tool name="CP: 提出用コードをコピー" showInMainMenu="false" showInEditor="false" showInProject="false" showInSearchPopup="false" disabled="false" useConsole="true" showConsoleOnStdOut="false" showConsoleOnStdErr="false" synchronizeAfterRun="true">
+    <exec>
+      <option name="COMMAND" value="C:\Windows\System32\cmd.exe" />
+      <option name="PARAMETERS" value="/d /e:on /v:off /c set &quot;FORCE_COLOR=1&quot; &amp; &quot;$ProjectFileDir$\..\..\.competitive-programming\competitive-programming-tools\local-runner\bin\toclip.cmd&quot; &quot;$FileName$&quot;" />
+      <option name="WORKING_DIRECTORY" value="$FileDir$" />
+    </exec>
+  </tool>
+  <tool name="CP: ローカルテスト" showInMainMenu="false" showInEditor="false" showInProject="false" showInSearchPopup="false" disabled="false" useConsole="true" showConsoleOnStdOut="false" showConsoleOnStdErr="false" synchronizeAfterRun="true">
+    <exec>
+      <option name="COMMAND" value="C:\Windows\System32\cmd.exe" />
+      <option name="PARAMETERS" value="/d /e:on /v:off /c set &quot;FORCE_COLOR=1&quot; &amp; &quot;$ProjectFileDir$\..\..\.competitive-programming\competitive-programming-tools\local-runner\bin\localtest.cmd&quot; &quot;$FileName$&quot;" />
+      <option name="WORKING_DIRECTORY" value="$FileDir$" />
+    </exec>
+  </tool>
+</toolSet>

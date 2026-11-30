@@ -1,4 +1,4 @@
-"""JetBrainsのIDEへ、テンプレートと各IDEプロジェクトの共通設定を同期する。"""
+"""JetBrainsのIDEへ、テンプレート、共通設定、Live Template、External Tools を同期する。"""
 import argparse
 import csv
 import io
@@ -8,6 +8,8 @@ import re
 import shutil
 import subprocess
 import sys
+
+from jetbrains_user_settings import pull_plan, push_plan
 
 REPO = Path(__file__).resolve().parents[1]
 TEMPLATES = REPO / "templates"
@@ -25,7 +27,8 @@ MIRRORED = ("codeStyles", "inspectionProfiles", "scopes")
 # 各IDEで追加した単語を失わないよう、全IDEの和集合をとる
 DICTIONARY = "dictionaries/project.xml"
 WORD = re.compile(r"<w>(.*?)</w>")
-PROCESSES = ("idea64.exe", "pycharm64.exe", "clion64.exe", "webstorm64.exe", "rustrover64.exe")
+PROCESSES = ("idea64.exe", "pycharm64.exe", "clion64.exe", "webstorm64.exe", "rustrover64.exe",
+	"goland64.exe", "phpstorm64.exe")
 
 def latest_config(config_root, product):
 	candidates = []
@@ -114,16 +117,23 @@ def display(path):
 	return str(path)
 
 def main():
-	parser = argparse.ArgumentParser(description="Sync templates and shared project settings to JetBrains IDEs.")
+	parser = argparse.ArgumentParser(
+		description="Sync templates, shared project settings, live templates and external tools with JetBrains IDEs.")
 	parser.add_argument("--check", action="store_true", help="Only show what would change.")
 	parser.add_argument("--prune", action="store_true",
-		help="Also remove IDE templates that no longer exist in templates/.")
+		help="Also remove templates that no longer exist in the source of the sync.")
+	parser.add_argument("--pull", action="store_true",
+		help="Copy live templates and external tools from the IDEs into the repository.")
 	parser.add_argument("--force", action="store_true", help="Write even while a JetBrains IDE is running.")
 	parser.add_argument("--config-root", type=Path, default=DEFAULT_CONFIG_ROOT)
 	args = parser.parse_args()
 
 	notes = []
-	plan = {**template_plan(args.config_root, args.prune, notes), **settings_plan()}
+	if args.pull:
+		plan = pull_plan(args.config_root, latest_config, args.prune, notes)
+	else:
+		plan = {**template_plan(args.config_root, args.prune, notes), **settings_plan(),
+			**push_plan(args.config_root, latest_config, args.prune, notes)}
 	changes = []
 	for path, desired in plan.items():
 		before = path.read_bytes() if path.is_file() else None
@@ -139,7 +149,8 @@ def main():
 	if args.check:
 		raise SystemExit(1)
 
-	running = running_ides()
+	# 取り込みはリポジトリに書くだけなので、IDE が起動していてもよい
+	running = [] if args.pull else running_ides()
 	if running and not args.force:
 		print("Close the IDEs first, or they may overwrite the result: " + ", ".join(running))
 		raise SystemExit(2)

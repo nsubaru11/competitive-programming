@@ -67,12 +67,14 @@ IDEは、これらのモジュールとJUnitなどのライブラリの定義を
 
 ## テンプレートと共通設定の同期
 
-scripts/sync-jetbrains.pyが、次の2つをまとめて同期します。リポジトリからIDEへの一方向の同期であり、IDEでの編集をリポジトリへ取り込む機能はありません。
+scripts/sync-jetbrains.pyが、次の4つをまとめて同期します。通常はリポジトリからIDEへ書き込みます。Live TemplateとExternal Toolsは、`--pull` でIDEでの編集をリポジトリへ取り込めます。
 
 | 対象                 | 同期元                                                                | 同期先                                                                 |
 |----------------------|-----------------------------------------------------------------------|------------------------------------------------------------------------|
 | ファイルテンプレート | templates/java・templates/python・templates/cpp                       | IDEA・PyCharm・CLionの、最新バージョンのIDE全体の設定（fileTemplates） |
 | 共通設定             | .ide/idea/.ideaのcodeStyles・inspectionProfiles・scopes・dictionaries | 他の.ide/*/.idea                                                       |
+| Live Template        | jetbrains/live-templates                                              | IDEAの最新バージョンの設定（templates）                                |
+| External Tools       | jetbrains/external-tools/<idea・clion・pycharm>                       | 各IDEの最新バージョンの設定（tools）                                   |
 
 - テンプレートはフォルダでIDEが決まり、ファイル名がテンプレート名になります。templates/javaのClass.javaだけはIDE標準のテンプレートを上書きするため、fileTemplates/internalに置きます。READMEとtemplates/headerは同期しません。
 - Java以外のテンプレートは、#や$を含む行をVelocityが解釈しないよう、そのまま出力される形に変換して書き込みます。
@@ -81,17 +83,28 @@ scripts/sync-jetbrains.pyが、次の2つをまとめて同期します。リポ
 
 実行はリポジトリのルートで `.venv\Scripts\python.exe scripts\sync-jetbrains.py` とします。
 
-| オプション | 動作                                                                                                                                                                                       |
-|------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| --check    | 変更する内容を表示するだけで、書き込みません。変更があれば終了コード1                                                                                                                      |
-| --prune    | templatesにないテンプレートをIDE側から削除します。名前を変えたり削除したりしたテンプレートを消すときに使います。IDEで自分で作ったテンプレートも消えるため、先に--checkと併せて確認します。 |
-| --force    | JetBrainsのIDEが起動していても書き込みます。通常は、起動中だと書き込まずに終了します。                                                                                                     |
+| オプション | 動作                                                                                                                                                                                                                                                     |
+|------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| --check    | 変更する内容を表示するだけで、書き込みません。変更があれば終了コード1                                                                                                                                                                                    |
+| --prune    | 同期元にないものを同期先から削除します。対象は、ファイルテンプレートと、Live TemplateのJava.xml・CP *.xml、External ToolsのCP *.xml・Competitive Programming.xmlです。IDEで自分で作ったファイルテンプレートも消えるため、先に--checkと併せて確認します。 |
+| --pull     | Live TemplateとExternal ToolsをIDEからリポジトリへ取り込みます。IDEが起動していても実行できます。ユーザーのホームのパスが残るファイルは取り込みません。                                                                                                  |
+| --force    | JetBrainsのIDEが起動していても書き込みます。通常は、起動中だと書き込まずに終了します。                                                                                                                                                                   |
 
 IDEは起動中の設定を終了時に保存し直すため、IDEを閉じてから実行します。変更前の内容はout/jetbrains-sync-backup/backup.jsonに退避し、前回の退避は実行のたびに消します。
 
+### Live Template
+
+Live Templateの内容と略語は [jetbrains/README.md](../jetbrains/README.md) にまとめています。
+
+- `CP` で始まるグループとJava.xmlは、ファイルごと上書きします。IDEで編集したら、先に `--pull` で取り込みます。取り込まずに同期すると、編集が失われます。
+- Java.xmlには、自作のテンプレートに置き換えた標準テンプレートを無効にする記録だけを置きます。標準テンプレートの内容は書き換えません。
+- JetBrainsのSettings Syncを使っている場合は、同期した内容がほかのIDEへも反映されます。
+
 ## External Tools
 
-IDEAの `%APPDATA%\JetBrains\IntelliJIdea<バージョン>\tools\Competitive Programming.xml` に、Local Runnerを呼ぶ4件を登録します。Programは `C:\Windows\System32\cmd.exe`、Working directoryは `$FileDir$` とし、Open console for tool outputをオンにします。`$ProjectFileDir$` は `.ide/idea` を指します。
+設定は `jetbrains/external-tools` のXMLで管理し、上の同期で各IDEの `%APPDATA%\JetBrains\<IDE><バージョン>\tools` へ書き込みます。
+
+IDEAとCLionには、Local Runnerを呼ぶ次の4件を登録します（[IDEAのXML](../jetbrains/external-tools/idea/Competitive%20Programming.xml)）。Programは `C:\Windows\System32\cmd.exe`、Working directoryは `$FileDir$` とし、Open console for tool outputをオンにします。`$ProjectFileDir$` は `.ide/<IDE名>` を指します。
 
 Argumentsは次の形にします。`<コマンド>` と `<引数>` は下の表に従います。
 
@@ -101,12 +114,16 @@ Argumentsは次の形にします。`<コマンド>` と `<引数>` は下の表
 
 | ツール                   | コマンド    | 引数                                       |
 |--------------------------|-------------|--------------------------------------------|
-| CP: サンプルテスト       | `test`      | `"$FileNameWithoutExtension$" --lang=java` |
-| CP: 提出                 | `submit`    | `"$FileNameWithoutExtension$" --lang=java` |
+| CP: サンプルテスト       | `test`      | `"$FileNameWithoutExtension$"`             |
+| CP: 提出                 | `submit`    | `"$FileNameWithoutExtension$"`             |
 | CP: 提出用コードをコピー | `toclip`    | `"$FileName$"`                             |
 | CP: ローカルテスト       | `localtest` | `"$FileName$"`                             |
 
-Runコンソールでも色を出すため、`FORCE_COLOR=1` をこのcmdの子プロセスだけに設定します。空でない `NO_COLOR` が設定されている場合は無色になります。このExternal Tools設定は `scripts/sync-jetbrains.py` の同期対象ではありません。
+言語は指定しません。指定すると、ほかの言語の解答をテスト・提出できなくなります。Runコンソールでも色を出すため、`FORCE_COLOR=1` をこのcmdの子プロセスだけに設定します。空でない `NO_COLOR` が設定されている場合は無色になります。
+
+IDEAには、AtCoderのモジュールを作る「CP: AtCoderモジュール作成」（scripts/new-atcoder-module.py）も登録します。
+
+PyCharmの「CP Python」は、現在のファイルをWSLのCPython・PyPy・Codonで実行します。XML内の `{WSL_HOME}` は、同期のときにWSL（Ubuntu）のホームへ置き換えます。
 
 ## 最初に一度行う設定
 

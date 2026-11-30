@@ -1,0 +1,109 @@
+<templateSet group="CP Snippet">
+  <template name="bfsgrid" value="int h = sc.nextInt(), w = sc.nextInt(), hw = h * w;&#10;boolean[] grid = sc.nextBoolean(hw, '.');&#10;final int[] q = new int[hw], visitCnt = new int[hw];&#10;fill(visitCnt, -1);&#10;visitCnt[0] = 0;&#10;for (int head = 0, tail = 1; head &lt; tail; head++) {&#10;&#9;final int u = q[head], cu = visitCnt[u];&#10;&#9;final int i = u / w, j = u % w;&#10;&#9;for (int d = 0; d &lt; 4; d++) {&#10;&#9;&#9;final int ni = i + di[d], nj = j + dj[d];&#10;&#9;&#9;if (!isValidRange(ni, nj, h, w)) continue;&#10;&#9;&#9;final int v = ni * w + nj;&#10;&#9;&#9;if (visitCnt[v] != -1 || !grid[v]) continue;&#10;&#9;&#9;q[tail++] = v;&#10;&#9;&#9;visitCnt[v] = cu + 1;&#10;&#9;}&#10;}&#10;$END$" description="グリッドの BFS" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="JAVA_STATEMENT" value="true" />
+    </context>
+  </template>
+  <template name="bfsgraph" value="int n = sc.nextInt(), m = sc.nextInt();&#10;lib.graph.UndirectedGraph graph = new lib.graph.UndirectedGraph(n, m);&#10;graph.setAll(sc::nextInt0, sc::nextInt0);&#10;final int[] q = new int[n], visitCnt = new int[n];&#10;fill(visitCnt, -1);&#10;visitCnt[0] = 0;&#10;for (int h = 0, t = 1; h &lt; t; h++) {&#10;&#9;final int u = q[h], cu = visitCnt[u];&#10;&#9;for (final int v : graph.adj(u)) {&#10;&#9;&#9;if (visitCnt[v] != -1) continue;&#10;&#9;&#9;visitCnt[v] = cu + 1;&#10;&#9;&#9;q[t++] = v;&#10;&#9;}&#10;}&#10;$END$" description="グラフの BFS" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="JAVA_STATEMENT" value="true" />
+    </context>
+  </template>
+  <template name="iunpack" value="int $FIRST$ = $ARR$[$I$][0]$REST$;&#10;$END$" description="int：arr[i][k] を変数に展開" toReformat="true" toShortenFQNames="true">
+    <variable name="ARR" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="I" expression="" defaultValue="&quot;i&quot;" alwaysStopAt="true" />
+    <variable name="FIRST" expression="regularExpression(ARR, &quot;^(.).*&quot;, &quot;$1&quot;)" defaultValue="" alwaysStopAt="false" />
+    <variable name="REST" expression="groovyScript(&quot;(0..&lt;_1.length()).drop(1).collect{ ', ' + _1[it] + ' = ' + _1 + '[' + _2 + '][' + it + ']' }.join()&quot;, ARR, I)" defaultValue="" alwaysStopAt="false" />
+    <context>
+      <option name="JAVA_STATEMENT" value="true" />
+    </context>
+  </template>
+  <template name="lunpack" value="long $FIRST$ = $ARR$[$I$][0]$REST$;&#10;$END$" description="long：arr[i][k] を変数に展開" toReformat="true" toShortenFQNames="true">
+    <variable name="ARR" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="I" expression="" defaultValue="&quot;i&quot;" alwaysStopAt="true" />
+    <variable name="FIRST" expression="regularExpression(ARR, &quot;^(.).*&quot;, &quot;$1&quot;)" defaultValue="" alwaysStopAt="false" />
+    <variable name="REST" expression="groovyScript(&quot;(0..&lt;_1.length()).drop(1).collect{ ', ' + _1[it] + ' = ' + _1 + '[' + _2 + '][' + it + ']' }.join()&quot;, ARR, I)" defaultValue="" alwaysStopAt="false" />
+    <context>
+      <option name="JAVA_STATEMENT" value="true" />
+    </context>
+  </template>
+  <template name="iunpackt" value="int $FIRST$ = $ARR$[0][$I$]$REST$;&#10;$END$" description="int：arr[k][i] を変数に展開" toReformat="true" toShortenFQNames="true">
+    <variable name="ARR" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="I" expression="" defaultValue="&quot;i&quot;" alwaysStopAt="true" />
+    <variable name="FIRST" expression="regularExpression(ARR, &quot;^(.).*&quot;, &quot;$1&quot;)" defaultValue="" alwaysStopAt="false" />
+    <variable name="REST" expression="groovyScript(&quot;(0..&lt;_1.length()).drop(1).collect{ ', ' + _1[it] + ' = ' + _1 + '[' + it + '][' + _2 + ']' }.join()&quot;, ARR, I)" defaultValue="" alwaysStopAt="false" />
+    <context>
+      <option name="JAVA_STATEMENT" value="true" />
+    </context>
+  </template>
+  <template name="lunpackt" value="long $FIRST$ = $ARR$[0][$I$]$REST$;&#10;$END$" description="long：arr[k][i] を変数に展開" toReformat="true" toShortenFQNames="true">
+    <variable name="ARR" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="I" expression="" defaultValue="&quot;i&quot;" alwaysStopAt="true" />
+    <variable name="FIRST" expression="regularExpression(ARR, &quot;^(.).*&quot;, &quot;$1&quot;)" defaultValue="" alwaysStopAt="false" />
+    <variable name="REST" expression="groovyScript(&quot;(0..&lt;_1.length()).drop(1).collect{ ', ' + _1[it] + ' = ' + _1 + '[' + it + '][' + _2 + ']' }.join()&quot;, ARR, I)" defaultValue="" alwaysStopAt="false" />
+    <context>
+      <option name="JAVA_STATEMENT" value="true" />
+    </context>
+  </template>
+  <template name="dright" value="$d$ = ($d$ + 1) &amp; 3;&#10;$END$" description="方向を右へ回転" toReformat="true" toShortenFQNames="true">
+    <variable name="d" expression="" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="JAVA_STATEMENT" value="true" />
+    </context>
+  </template>
+  <template name="dleft" value="$d$ = ($d$ + 3) &amp; 3;&#10;$END$" description="方向を左へ回転" toReformat="true" toShortenFQNames="true">
+    <variable name="d" expression="" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="JAVA_STATEMENT" value="true" />
+    </context>
+  </template>
+  <template name="dback" value="$d$ ^= 2;&#10;$END$" description="方向を反転" toReformat="true" toShortenFQNames="true">
+    <variable name="d" expression="" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="JAVA_STATEMENT" value="true" />
+    </context>
+  </template>
+  <template name="dmback" value="$d$ ^= 1;&#10;$END$" description="`\` の鏡で反射" toReformat="true" toShortenFQNames="true">
+    <variable name="d" expression="" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="JAVA_STATEMENT" value="true" />
+    </context>
+  </template>
+  <template name="dmslash" value="$d$ ^= 3;&#10;$END$" description="`/` の鏡で反射" toReformat="true" toShortenFQNames="true">
+    <variable name="d" expression="" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="JAVA_STATEMENT" value="true" />
+    </context>
+  </template>
+  <template name="imax" value="Integer.MAX_VALUE" description="Integer.MAX_VALUE" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="JAVA_EXPRESSION" value="true" />
+    </context>
+  </template>
+  <template name="imin" value="Integer.MIN_VALUE" description="Integer.MIN_VALUE" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="JAVA_EXPRESSION" value="true" />
+    </context>
+  </template>
+  <template name="lmax" value="Long.MAX_VALUE" description="Long.MAX_VALUE" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="JAVA_EXPRESSION" value="true" />
+    </context>
+  </template>
+  <template name="lmin" value="Long.MIN_VALUE" description="Long.MIN_VALUE" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="JAVA_EXPRESSION" value="true" />
+    </context>
+  </template>
+  <template name="stlen" value="int n = s.length, m = t.length;" description="2つの配列の長さを n、m に取る" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="JAVA_STATEMENT" value="true" />
+    </context>
+  </template>
+  <template name="dbg" value="if (DEBUG) debug($ARGS$);&#10;$END$" description="引数の評価も省けるデバッグ出力" toReformat="true" toShortenFQNames="true">
+    <variable name="ARGS" expression="" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="JAVA_STATEMENT" value="true" />
+    </context>
+  </template>
+</templateSet>

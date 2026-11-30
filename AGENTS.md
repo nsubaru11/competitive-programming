@@ -20,18 +20,19 @@
 
 ## 仕様の置き場所
 
-| 内容                                                             | 文書                                                                                                                                                               |
-|------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| IDEごとのプロジェクト設定（開くフォルダ、Gitの管理対象）         | [docs/IDE_SETUP.md](docs/IDE_SETUP.md)                                                                                                                             |
-| C++のCMake構成とCLionの設定                                      | [docs/CMAKE_SETUP.md](docs/CMAKE_SETUP.md)                                                                                                                         |
-| C++の提出先ごとの言語規格                                        | [docs/CPP_JUDGE_ENVIRONMENTS.md](docs/CPP_JUDGE_ENVIRONMENTS.md)                                                                                                   |
-| このリポジトリでのJavaライブラリの設定と、サイトごとの使い分け   | [docs/LIBRARY_USAGE.md](docs/LIBRARY_USAGE.md)                                                                                                                     |
-| テンプレートの用途と書き方                                       | [templates/java/README.md](templates/java/README.md)、[templates/python/README.md](templates/python/README.md)、[templates/cpp/README.md](templates/cpp/README.md) |
-| テンプレートと共通設定のIDEへの同期（scripts/sync-jetbrains.py） | [docs/IDE_SETUP.md](docs/IDE_SETUP.md#テンプレートと共通設定の同期)                                                                                                |
-| 変更した場所ごとの検証コマンド                                   | [.claude/skills/verify/SKILL.md](.claude/skills/verify/SKILL.md)                                                                                                   |
-| tools の品質の計測と評価、変更後の流れ                           | [.claude/skills/quality/SKILL.md](.claude/skills/quality/SKILL.md)                                                                                                 |
-| コミット・push・解答のコミットの手順                             | [commit](.claude/skills/commit/SKILL.md)、[push](.claude/skills/push/SKILL.md)、[solved](.claude/skills/solved/SKILL.md)                                           |
-| Claude Codeの設定（hook、subagent）                              | [.claude/README.md](.claude/README.md)                                                                                                                             |
+| 内容                                                           | 文書                                                                                                                                                               |
+|----------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| IDEごとのプロジェクト設定（開くフォルダ、Gitの管理対象）       | [docs/IDE_SETUP.md](docs/IDE_SETUP.md)                                                                                                                             |
+| C++のCMake構成とCLionの設定                                    | [docs/CMAKE_SETUP.md](docs/CMAKE_SETUP.md)                                                                                                                         |
+| C++の提出先ごとの言語規格                                      | [docs/CPP_JUDGE_ENVIRONMENTS.md](docs/CPP_JUDGE_ENVIRONMENTS.md)                                                                                                   |
+| このリポジトリでのJavaライブラリの設定と、サイトごとの使い分け | [docs/LIBRARY_USAGE.md](docs/LIBRARY_USAGE.md)                                                                                                                     |
+| テンプレートの用途と書き方                                     | [templates/java/README.md](templates/java/README.md)、[templates/python/README.md](templates/python/README.md)、[templates/cpp/README.md](templates/cpp/README.md) |
+| テンプレートとIDE設定の同期（scripts/sync-jetbrains.py）       | [docs/IDE_SETUP.md](docs/IDE_SETUP.md#テンプレートと共通設定の同期)                                                                                                |
+| Live Templateの一覧とグループ分け                              | [jetbrains/README.md](jetbrains/README.md)                                                                                                                         |
+| 変更した場所ごとの検証コマンド                                 | [.claude/skills/verify/SKILL.md](.claude/skills/verify/SKILL.md)                                                                                                   |
+| tools の品質の計測と評価、変更後の流れ                         | [.claude/skills/quality/SKILL.md](.claude/skills/quality/SKILL.md)                                                                                                 |
+| コミット・push・解答のコミットの手順                           | [commit](.claude/skills/commit/SKILL.md)、[push](.claude/skills/push/SKILL.md)、[solved](.claude/skills/solved/SKILL.md)                                           |
+| Claude Codeの設定（hook、subagent）                            | [.claude/README.md](.claude/README.md)                                                                                                                             |
 
 ## 守ること
 
