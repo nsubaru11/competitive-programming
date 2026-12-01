@@ -112,12 +112,12 @@ Argumentsは次の形にします。`<コマンド>` と `<引数>` は下の表
 /d /e:on /v:off /c set "FORCE_COLOR=1" & "$ProjectFileDir$\..\..\.competitive-programming\competitive-programming-tools\local-runner\bin\<コマンド>.cmd" <引数>
 ```
 
-| ツール                   | コマンド    | 引数                                       |
-|--------------------------|-------------|--------------------------------------------|
-| CP: サンプルテスト       | `test`      | `"$FileNameWithoutExtension$"`             |
-| CP: 提出                 | `submit`    | `"$FileNameWithoutExtension$"`             |
-| CP: 提出用コードをコピー | `toclip`    | `"$FileName$"`                             |
-| CP: ローカルテスト       | `localtest` | `"$FileName$"`                             |
+| ツール                   | コマンド    | 引数                           |
+|--------------------------|-------------|--------------------------------|
+| CP: サンプルテスト       | `test`      | `"$FileNameWithoutExtension$"` |
+| CP: 提出                 | `submit`    | `"$FileNameWithoutExtension$"` |
+| CP: 提出用コードをコピー | `toclip`    | `"$FileName$"`                 |
+| CP: ローカルテスト       | `localtest` | `"$FileName$"`                 |
 
 言語は指定しません。指定すると、ほかの言語の解答をテスト・提出できなくなります。Runコンソールでも色を出すため、`FORCE_COLOR=1` をこのcmdの子プロセスだけに設定します。空でない `NO_COLOR` が設定されている場合は無色になります。
 
