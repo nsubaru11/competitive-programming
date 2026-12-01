@@ -14,19 +14,19 @@
     - Bun に移すと、親が Bun にも依存する。今、Bun は `tools` の中に閉じている。
     - hook はツールを呼ぶたびに動く。依存を読み込まない `python` の直接の呼び出しが、起動が最小になる。
 - 補足：hook は PATH の `python` で動くので、プロジェクトが固定した 3.13 と違うバージョン（実際には 3.14）で動くことがある。標準ライブラリだけなので実害はない。依存が必要になったときに、uv で固定する。
-- 残る課題：hook のファイルが見つからないと、Python は終了コード 2 で終わり、シェルのすべてのコマンドが止まる（作業フォルダを途中で変えたとき、`${CLAUDE_PROJECT_DIR}` が元のフォルダを指して起きた）。止める側に倒れるのは安全のためなので維持する。判定のテストは、`.claude/hooks/test_git_guard.py` に足した（`unittest`、依存なし。まだ実行して確かめていない）。パスの前提（`${CLAUDE_PROJECT_DIR}`）は残っている。
+- 残る課題：hook のファイルが見つからないと、Python は終了コード 2 で終わり、シェルのすべてのコマンドが止まる（作業フォルダを途中で変えたとき、`${CLAUDE_PROJECT_DIR}` が元のフォルダを指して起きた）。止める側に倒れるのは安全のためなので維持する。判定のテストは、`.claude/hooks/test_git_guard.py` に足した（`unittest`、依存なし）。本体のルートで `python -m unittest discover -s .claude/hooks -p "test_*.py"` を実行し、22件が成功した（2026-12-02、Python 3.14）。パスの前提（`${CLAUDE_PROJECT_DIR}`）は残っている。
 - 再検討の条件：hook を増やして、`tools` と共通のロジックを持たせるとき。
 
 ### T-02 ツールのバージョンは、各ツールの標準の仕組みで固定する
 
 - 決定（2026-12-02）：
     - Python：`.python-version`、`uv.lock`、`requires-python`。
-    - Bun：`tools/package.json` の `packageManager`。CI の workflow の `bun-version` と同じ値にする。一致は `bun run check:docs` が検査する。
+    - Bun：`tools/package.json` の `packageManager`。CI の workflow は `bun-version` を省き、`setup-bun` が `packageManager` を読む。食い違いと `packageManager` の欠落は `bun run check:docs` が検査する。
     - JDK：`library/java` の Gradle の toolchain で JDK 24 を要求する。自動のダウンロード（foojay のプラグイン）は入れない。プラグインの誤りで、ビルド全体が壊れうるため。
     - CMake：`cmake_minimum_required(VERSION 4.0)`。
     - 固定する仕組みが無いもの：WSL の GCC 15.2、PyPy、Codon。手動で導入している。
-- 見送った案：workflow の `bun-version` を省き、`packageManager` に任せる。`oven-sh/setup-bun` v2.2.0 の README には、`packageManager` を読むと書かれているが、実装は確かめていない。CI で試すまで、明示の指定を残す。
-- 再検討の条件：CI で、`bun-version` を省いても同じバージョンが入ると確かめたとき。
+- 撤回（2026-12-02）：同日の初版にあった「workflow の `bun-version` を省き、`packageManager` に任せる案は見送る。`oven-sh/setup-bun` v2.2.0 の README には `packageManager` を読むと書かれているが、実装は確かめていない。CI で試すまで、明示の指定を残す」を撤回した。理由：実装（固定した SHA のソース）が `packageManager` を読むと確かめた。CI での実際の動作は、push したあとの最初の実行で確かめる。詳細は [tools/docs/DECISIONS.md](../tools/docs/DECISIONS.md) の B-01。
+- 再検討の条件：`setup-bun` の更新で、`packageManager` を読まなくなったとき。push 後の CI で、別のバージョンが入ったとき（その場合は、この変更のコミットを戻す）。
 
 ### T-03 複数言語のバージョン管理ツール（mise など）は入れない
 

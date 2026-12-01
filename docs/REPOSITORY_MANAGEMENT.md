@@ -72,7 +72,7 @@ Claude Code の設定は `.claude/` にある。構成は [.claude/README.md](..
 ツールのバージョンは、各ツールの標準の仕組みで固定する（[DECISIONS.md](DECISIONS.md) の T-02）。
 
 - Python：`.python-version`、`uv.lock`、`pyproject.toml` の `requires-python`。`uv sync` で、固定した環境になる。
-- Bun：`tools/package.json` の `packageManager`。CI の workflow の `bun-version` と同じ値で、`bun run check:docs` が一致を確かめる。
+- Bun：`tools/package.json` の `packageManager`。CI の workflow は `bun-version` を省き、`setup-bun` が `packageManager` を読む。`bun run check:docs` が、食い違いと `packageManager` の欠落を見つける。
 - JDK：`library/java` の Gradle の toolchain が、JDK 24 を要求する。見つからないと、ビルドが失敗する。
 - CMake：`cmake_minimum_required(VERSION 4.0)`。
 - GCC 15.2、PyPy、Codon（WSL の実行環境）：手動で導入していて、固定の仕組みは無い。
