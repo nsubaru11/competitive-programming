@@ -26,11 +26,12 @@ hooks:
 
 1. 対象ごとに `git status --short` で状態を確認し、指定された差分を読む。ファイル単位なら `git diff HEAD -- <対象パス>`、submodule なら `git -C tools diff HEAD -- <対象パス>` のように絞る。対象の未追跡ファイルは Read で読む。差分の一部が指定された場合は、その部分だけを判定する。
 2. 差分のまとまりごとに、どの依頼項目を実現するかを確かめる。直接対応しない変更は、それを除くと何に支障が出るか、関連する呼び出し元や対象リポジトリの規約などを読んで確かめる。依頼を満たすため、または規約を守るために必要な変更（呼び出し側、文書、テスト、配布物の更新など）は範囲内とする。依頼から独立した変更だと確認できた部分は「範囲外」、判断材料が足りない部分は「要確認」とし、何が分かれば判定できるかを書く。
-3. 差分が次に当たる場合は、該当するメモリを読んで照合する。メモリは作者の環境にだけある（ユーザーの `~/.claude/projects/<このリポジトリのフォルダ名>/memory/`。`MEMORY.md` が目次）。見つからなければこの手順を飛ばし、報告に「メモリを読めなかった」と書く。
-    - すべての差分：`frozen-decisions.md`（変更しないと決めた事項）
-    - 文書（`AGENTS.md`、`README.md`、`docs/`、`templates/*/README.md`）：`docs-notation-rules.md`、`docs-no-code-blocks.md`
-    - README、Release の文、設定画面の説明：`no-author-notes-in-public-text.md`
-    - `tools/userscripts/CpToolkit/`：`cptoolkit-version-bump.md`
+3. 差分が次に当たる場合は、該当する文書を読んで照合する。
+    - すべての差分：判断済みの事項（本体は `docs/DECISIONS.md`、`tools` は `tools/docs/DECISIONS.md`）
+    - 本体の文書（`AGENTS.md`、`README.md`、`docs/`、`templates/*/README.md`）：`docs/WRITING_RULES.md`（表記、コードブロック、公開文書の規則）
+    - README、Release の文、設定画面の説明：`docs/WRITING_RULES.md` の「読者と公開文書」
+    - `tools/userscripts/CpToolkit/`：`tools/userscripts/CpToolkit/DEVELOPMENT.md` の「版の付け方」
+    - 補助：作者の環境には、Claude のメモリ（`~/.claude/projects/<このリポジトリのフォルダ名>/memory/`、`MEMORY.md` が目次）もある。読めるときだけ、`frozen-decisions.md` などを補助に読む。読めなくても、報告に書くだけでよい。
 4. 追加・訂正を反映した依頼のうち、今回のコミットで扱う項目に不足があれば挙げる。除外された作業は不足に数えない。
 
 ## 範囲外とするもの

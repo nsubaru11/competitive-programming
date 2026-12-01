@@ -34,3 +34,11 @@ description: "変更した場所ごとの検証コマンドの一覧。Java の�
 - 静的解析：ルートの `.venv`（uv で管理）。`uv sync` のあと `uv run python <ファイル>`。
 - 実行：WSL の CPython・PyPy・Codon。
 - 報告には、どちらの環境で確かめたかを書く。
+
+## 検証の落とし穴
+
+- 検証のコマンドを `| tail` などでつなぐと、失敗しても終了コードが 0 になり、`&&` の先のコミットまで進む（型エラーを見落としてコミットしたことがある）。`set -o pipefail` を付けるか、検証とコミットを別のコマンドにする。
+- Bash のヒアドキュメントは、バックスラッシュを変換し、日本語を含むと失敗することがある。一括編集のスクリプトは、Write で作って実行する。
+- Git Bash から `wsl.exe` を呼ぶと、`/mnt/c/...` が Windows のパスに書き換わり、`$変数` も消える。スクリプトを一時フォルダに Write し、PowerShell から `wsl.exe -- bash "<パス>"` で実行する。
+- `tools` の `node_modules` は、ワークスペースの解決に必要。消すとランナーが動かない（`bun install` で戻す）。
+- 新しいコンテストの IDEA のモジュール登録は手動（`.ide/idea/.idea/modules.xml`）。別の環境では、`.ide/idea/.idea/misc.xml` の `<output url="file://$PROJECT_DIR$/../../out" />` も要る。

@@ -18,6 +18,8 @@ disable-model-invocation: true
 - `git status -sb`：未コミットの変更と、リモートとの差
 - `git log @{upstream}..HEAD --oneline`：まだ push していないコミット
 
+本体では、あわせて `git submodule status` を見る。先頭の `-` は初期化されていない submodule、`+` は本体の記録と異なるコミットがチェックアウトされている submodule を表す。`-` があれば、そこで止めて報告する（[REPOSITORY_MANAGEMENT.md](../../../docs/REPOSITORY_MANAGEMENT.md) の「取得」）。
+
 未コミットの変更は報告するだけにし、ここではコミットしない。ただし、手順4の参照の更新は例外とする。
 
 ## 2. push の前に確かめる
