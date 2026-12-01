@@ -57,6 +57,7 @@ paiza/skill-check/
 paiza/other/
 
 # サイトごとの秘密情報
+adt/
 .atcoder/
 .aoj/
 .codeforces/
