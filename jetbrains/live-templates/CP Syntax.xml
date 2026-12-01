@@ -1,37 +1,42 @@
 <templateSet group="CP Syntax">
-  <template name="if" value="if ($CONDITION$) {&#10;&#9;$END$&#10;}" description="if 文" toReformat="true" toShortenFQNames="false">
-    <variable name="CONDITION" expression="" defaultValue="" alwaysStopAt="true" />
+  <template name="if" value="if ($CONDITION$) {&#10;&#9;$END$&#10;}" description="if 文" toReformat="true"
+            toShortenFQNames="false">
+    <variable name="CONDITION" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="JAVA_STATEMENT" value="true" />
+      <option name="JAVA_STATEMENT" value="true"/>
     </context>
   </template>
-  <template name="elif" value="else if ($CONDITION$) {&#10;&#9;$END$&#10;}" description="else if 節" toReformat="true" toShortenFQNames="false">
-    <variable name="CONDITION" expression="" defaultValue="" alwaysStopAt="true" />
+  <template name="elif" value="else if ($CONDITION$) {&#10;&#9;$END$&#10;}" description="else if 節" toReformat="true"
+            toShortenFQNames="false">
+    <variable name="CONDITION" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="JAVA_ELSE_PLACE" value="true" />
+      <option name="JAVA_ELSE_PLACE" value="true"/>
     </context>
   </template>
-  <template name="else" value="else {&#10;&#9;$END$&#10;}" description="else 節" toReformat="true" toShortenFQNames="false">
+  <template name="else" value="else {&#10;&#9;$END$&#10;}" description="else 節" toReformat="true"
+            toShortenFQNames="false">
     <context>
-      <option name="JAVA_ELSE_PLACE" value="true" />
+      <option name="JAVA_ELSE_PLACE" value="true"/>
     </context>
   </template>
-  <template name="while" value="while ($CONDITION$) {&#10;&#9;$END$&#10;}" description="while 文" toReformat="true" toShortenFQNames="false">
-    <variable name="CONDITION" expression="" defaultValue="" alwaysStopAt="true" />
+  <template name="while" value="while ($CONDITION$) {&#10;&#9;$END$&#10;}" description="while 文" toReformat="true"
+            toShortenFQNames="false">
+    <variable name="CONDITION" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="JAVA_STATEMENT" value="true" />
+      <option name="JAVA_STATEMENT" value="true"/>
     </context>
   </template>
   <template name="str" value="String $END$" description="String" toReformat="true" toShortenFQNames="true">
     <context>
-      <option name="JAVA_STATEMENT" value="true" />
+      <option name="JAVA_STATEMENT" value="true"/>
     </context>
   </template>
-  <template name="istreamrange" value="IntStream.range($FROM$, $TO$).$END$" description="IntStream.range()" toReformat="true" toShortenFQNames="true">
-    <variable name="FROM" expression="" defaultValue="" alwaysStopAt="true" />
-    <variable name="TO" expression="" defaultValue="" alwaysStopAt="true" />
+  <template name="istreamrange" value="IntStream.range($FROM$, $TO$).$END$" description="IntStream.range()"
+            toReformat="true" toShortenFQNames="true">
+    <variable name="FROM" expression="" defaultValue="" alwaysStopAt="true"/>
+    <variable name="TO" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="JAVA_EXPRESSION" value="true" />
+      <option name="JAVA_EXPRESSION" value="true"/>
     </context>
   </template>
 </templateSet>

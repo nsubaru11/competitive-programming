@@ -1,69 +1,85 @@
 <templateSet group="CP Loop">
-  <template name="repi" value="for (int i = 0; i &lt; $N$; i++) {&#10;&#9;$END$&#10;}" description="i の昇順ループ" toReformat="true" toShortenFQNames="true">
-    <variable name="N" expression="" defaultValue="" alwaysStopAt="true" />
+  <template name="repi" value="for (int i = 0; i &lt; $N$; i++) {&#10;&#9;$END$&#10;}" description="i の昇順ループ"
+            toReformat="true" toShortenFQNames="true">
+    <variable name="N" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="JAVA_STATEMENT" value="true" />
+      <option name="JAVA_STATEMENT" value="true"/>
     </context>
   </template>
-  <template name="repj" value="for (int j = 0; j &lt; $N$; j++) {&#10;&#9;$END$&#10;}" description="j の昇順ループ" toReformat="true" toShortenFQNames="true">
-    <variable name="N" expression="" defaultValue="" alwaysStopAt="true" />
+  <template name="repj" value="for (int j = 0; j &lt; $N$; j++) {&#10;&#9;$END$&#10;}" description="j の昇順ループ"
+            toReformat="true" toShortenFQNames="true">
+    <variable name="N" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="JAVA_STATEMENT" value="true" />
+      <option name="JAVA_STATEMENT" value="true"/>
     </context>
   </template>
-  <template name="rrepi" value="for (int i = $N$ - 1; i &gt;= 0; i--) {&#10;&#9;$END$&#10;}" description="i の降順ループ" toReformat="true" toShortenFQNames="true">
-    <variable name="N" expression="" defaultValue="" alwaysStopAt="true" />
+  <template name="rrepi" value="for (int i = $N$ - 1; i &gt;= 0; i--) {&#10;&#9;$END$&#10;}"
+            description="i の降順ループ" toReformat="true" toShortenFQNames="true">
+    <variable name="N" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="JAVA_STATEMENT" value="true" />
+      <option name="JAVA_STATEMENT" value="true"/>
     </context>
   </template>
-  <template name="rep" value="while ($K$-- &gt; 0) {&#10;&#9;$END$&#10;}" description="指定回数の繰り返し" toReformat="true" toShortenFQNames="true">
-    <variable name="K" expression="" defaultValue="" alwaysStopAt="true" />
+  <template name="rep" value="while ($K$-- &gt; 0) {&#10;&#9;$END$&#10;}" description="指定回数の繰り返し"
+            toReformat="true" toShortenFQNames="true">
+    <variable name="K" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="JAVA_STATEMENT" value="true" />
+      <option name="JAVA_STATEMENT" value="true"/>
     </context>
   </template>
-  <template name="fora" value="for (final $TYPE$ $ITEMS$i : $ITEMS$) {&#10;&#9;$END$&#10;}" description="拡張 for 文" toReformat="true" toShortenFQNames="true">
-    <variable name="ITEMS" expression="" defaultValue="" alwaysStopAt="true" />
-    <variable name="TYPE" expression="iterableComponentType(ITEMS)" defaultValue="" alwaysStopAt="false" />
+  <template name="fora" value="for (final $TYPE$ $ITEMS$i : $ITEMS$) {&#10;&#9;$END$&#10;}" description="拡張 for 文"
+            toReformat="true" toShortenFQNames="true">
+    <variable name="ITEMS" expression="" defaultValue="" alwaysStopAt="true"/>
+    <variable name="TYPE" expression="iterableComponentType(ITEMS)" defaultValue="" alwaysStopAt="false"/>
     <context>
-      <option name="JAVA_STATEMENT" value="true" />
+      <option name="JAVA_STATEMENT" value="true"/>
     </context>
   </template>
-  <template name="ford" value="for (int d = 0; d &lt; 4; d++) {&#10;&#9;int ni = i + di[d], nj = j + dj[d];&#10;&#9;if (!isValidRange(ni, nj, h, w)) continue;&#10;&#9;$END$&#10;}" description="4方向の走査" toReformat="true" toShortenFQNames="true">
+  <template name="ford"
+            value="for (int d = 0; d &lt; 4; d++) {&#10;&#9;int ni = i + di[d], nj = j + dj[d];&#10;&#9;if (!isValidRange(ni, nj, h, w)) continue;&#10;&#9;$END$&#10;}"
+            description="4方向の走査" toReformat="true" toShortenFQNames="true">
     <context>
-      <option name="JAVA_STATEMENT" value="true" />
+      <option name="JAVA_STATEMENT" value="true"/>
     </context>
   </template>
-  <template name="ford8" value="for (int d = 0; d &lt; 8; d++) {&#10;&#9;int ni = i + di[d], nj = j + dj[d];&#10;&#9;if (!isValidRange(ni, nj, h, w)) continue;&#10;&#9;$END$&#10;}" description="8方向の走査" toReformat="true" toShortenFQNames="true">
+  <template name="ford8"
+            value="for (int d = 0; d &lt; 8; d++) {&#10;&#9;int ni = i + di[d], nj = j + dj[d];&#10;&#9;if (!isValidRange(ni, nj, h, w)) continue;&#10;&#9;$END$&#10;}"
+            description="8方向の走査" toReformat="true" toShortenFQNames="true">
     <context>
-      <option name="JAVA_STATEMENT" value="true" />
+      <option name="JAVA_STATEMENT" value="true"/>
     </context>
   </template>
-  <template name="forbit" value="for (int bits = $mask$; bits != 0; bits &amp;= bits - 1) {&#10;&#9;int $i$ = Integer.numberOfTrailingZeros(bits);&#10;&#9;$END$&#10;}" description="int の立っているビットを走査" toReformat="true" toShortenFQNames="true">
-    <variable name="mask" expression="" defaultValue="" alwaysStopAt="true" />
-    <variable name="i" expression="suggestIndexName()" defaultValue="" alwaysStopAt="false" />
+  <template name="forbit"
+            value="for (int bits = $mask$; bits != 0; bits &amp;= bits - 1) {&#10;&#9;int $i$ = Integer.numberOfTrailingZeros(bits);&#10;&#9;$END$&#10;}"
+            description="int の立っているビットを走査" toReformat="true" toShortenFQNames="true">
+    <variable name="mask" expression="" defaultValue="" alwaysStopAt="true"/>
+    <variable name="i" expression="suggestIndexName()" defaultValue="" alwaysStopAt="false"/>
     <context>
-      <option name="JAVA_STATEMENT" value="true" />
+      <option name="JAVA_STATEMENT" value="true"/>
     </context>
   </template>
-  <template name="forbitl" value="for (long bits = $mask$; bits != 0; bits &amp;= bits - 1) {&#10;&#9;int $i$ = Long.numberOfTrailingZeros(bits);&#10;&#9;$END$&#10;}" description="long の立っているビットを走査" toReformat="true" toShortenFQNames="true">
-    <variable name="mask" expression="" defaultValue="" alwaysStopAt="true" />
-    <variable name="i" expression="suggestIndexName()" defaultValue="" alwaysStopAt="false" />
+  <template name="forbitl"
+            value="for (long bits = $mask$; bits != 0; bits &amp;= bits - 1) {&#10;&#9;int $i$ = Long.numberOfTrailingZeros(bits);&#10;&#9;$END$&#10;}"
+            description="long の立っているビットを走査" toReformat="true" toShortenFQNames="true">
+    <variable name="mask" expression="" defaultValue="" alwaysStopAt="true"/>
+    <variable name="i" expression="suggestIndexName()" defaultValue="" alwaysStopAt="false"/>
     <context>
-      <option name="JAVA_STATEMENT" value="true" />
+      <option name="JAVA_STATEMENT" value="true"/>
     </context>
   </template>
-  <template name="forsub" value="for (int sub = $MASK$; sub != 0; sub = (sub - 1) &amp; $MASK$) {&#10;&#9;$END$&#10;}" description="部分集合列挙（空集合を除く）" toReformat="true" toShortenFQNames="true">
-    <variable name="MASK" expression="" defaultValue="" alwaysStopAt="true" />
+  <template name="forsub" value="for (int sub = $MASK$; sub != 0; sub = (sub - 1) &amp; $MASK$) {&#10;&#9;$END$&#10;}"
+            description="部分集合列挙（空集合を除く）" toReformat="true" toShortenFQNames="true">
+    <variable name="MASK" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="JAVA_STATEMENT" value="true" />
+      <option name="JAVA_STATEMENT" value="true"/>
     </context>
   </template>
-  <template name="forsub0" value="for (int sub = $MASK$; sub &gt;= 0; sub--) {&#10;&#9;sub &amp;= $MASK$;&#10;&#9;$END$&#10;}" description="部分集合列挙（空集合を含む）" toReformat="true" toShortenFQNames="true">
-    <variable name="MASK" expression="" defaultValue="" alwaysStopAt="true" />
+  <template name="forsub0"
+            value="for (int sub = $MASK$; sub &gt;= 0; sub--) {&#10;&#9;sub &amp;= $MASK$;&#10;&#9;$END$&#10;}"
+            description="部分集合列挙（空集合を含む）" toReformat="true" toShortenFQNames="true">
+    <variable name="MASK" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="JAVA_STATEMENT" value="true" />
+      <option name="JAVA_STATEMENT" value="true"/>
     </context>
   </template>
 </templateSet>

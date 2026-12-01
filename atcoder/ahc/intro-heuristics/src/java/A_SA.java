@@ -29,7 +29,7 @@ public class A_SA {
 		long score = -sum;
 		for (int d = 0; d < D; d++) {
 			choosed[d] = (int) (random() * 26);
-//			int t = choosed[d];
+			// int t = choosed[d];
 			int t = sc.nextInt();
 			int last_t = last.get(t).lower(d + 1);
 			score += s[d][t] + c[t] * last_t * (d + 1 - last_t) + c[t] * (d + 1);

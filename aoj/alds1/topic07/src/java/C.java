@@ -15,21 +15,21 @@ public class C {
 			//tree.add(new Node(label, left, right));
 		}
 
-//		Stack<Integer> stack = new Stack<>();
-//		stack.push(tree.get(0).right);
-//		stack.push(tree.get(0).left);
-//		int node = 0;
-//		while (!stack.isEmpty()) {
-//			System.out.print(" " + node);
-//			node = stack.pop();
-//			int r = tree.get(node).right;
-//			int l = tree.get(node).left;
-//			if (r != -1) stack.push(r);
-//			if (l != -1) stack.push(l);
-//			if (r == -1 && l == -1 && stack.isEmpty()) {
-//				System.out.println(" " + node);
-//			}
-//		}
+		//		Stack<Integer> stack = new Stack<>();
+		//		stack.push(tree.get(0).right);
+		//		stack.push(tree.get(0).left);
+		//		int node = 0;
+		//		while (!stack.isEmpty()) {
+		//			System.out.print(" " + node);
+		//			node = stack.pop();
+		//			int r = tree.get(node).right;
+		//			int l = tree.get(node).left;
+		//			if (r != -1) stack.push(r);
+		//			if (l != -1) stack.push(l);
+		//			if (r == -1 && l == -1 && stack.isEmpty()) {
+		//				System.out.println(" " + node);
+		//			}
+		//		}
 
 		StringBuilder sb = new StringBuilder();
 		Tree t = new Tree(tree);
