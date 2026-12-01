@@ -12,6 +12,9 @@
 - 変更後は、変更したファイルごとの内容と確認結果を説明する。確認していない項目はそう伝える。
 - 設定ファイルで扱える変更は直接行い、画面操作（Computer Use）はできるだけ使わない。画面での確認が必要な場合は、具体的な操作手順を示す。
 - 時間のかかるビルドや全件の実行は依頼されたときだけ行う。
+- コードと文書が食い違うときは、コードを正とし、文書を直す。
+- 判断済みの事項は [docs/DECISIONS.md](docs/DECISIONS.md) と [tools/docs/DECISIONS.md](tools/docs/DECISIONS.md) にある。提案の前に確かめ、覆す根拠があるときだけ理由を添えて示す。
+- 繰り返し使う規則と新しい判断は、Claudeのメモリではなく、このリポジトリの文書に記録する。メモリには作者個人の好みだけを入れる。
 
 ## 文書の書き方
 
@@ -30,9 +33,13 @@
 | テンプレートとIDE設定の同期（scripts/sync-jetbrains.py）       | [docs/IDE_SETUP.md](docs/IDE_SETUP.md#テンプレートと共通設定の同期)                                                                                                |
 | Live Templateの一覧とグループ分け                              | [jetbrains/README.md](jetbrains/README.md)                                                                                                                         |
 | 変更した場所ごとの検証コマンド                                 | [.claude/skills/verify/SKILL.md](.claude/skills/verify/SKILL.md)                                                                                                   |
-| tools の品質の計測と評価、変更後の流れ                         | [.claude/skills/quality/SKILL.md](.claude/skills/quality/SKILL.md)                                                                                                 |
+| tools の品質の計測と評価、変更後の流れ                         | [tools/docs/QUALITY_REVIEW.md](tools/docs/QUALITY_REVIEW.md)                                                                                                       |
+| 文書の表記、コードブロック、公開文書の規則                     | [docs/WRITING_RULES.md](docs/WRITING_RULES.md)                                                                                                                     |
+| submoduleの取得・更新・pushの順番、知識の置き場所              | [docs/REPOSITORY_MANAGEMENT.md](docs/REPOSITORY_MANAGEMENT.md)                                                                                                     |
+| 判断済みの事項（蒸し返さない）                                 | [docs/DECISIONS.md](docs/DECISIONS.md)、[tools/docs/DECISIONS.md](tools/docs/DECISIONS.md)                                                                         |
+| AI向けのリポジトリ管理の一般知識（他のプロジェクトでも使える） | [docs/AI_REPOSITORY_GUIDE.md](docs/AI_REPOSITORY_GUIDE.md)                                                                                                         |
 | コミット・push・解答のコミットの手順                           | [commit](.claude/skills/commit/SKILL.md)、[push](.claude/skills/push/SKILL.md)、[solved](.claude/skills/solved/SKILL.md)                                           |
-| Claude Codeの設定（hook、subagent）                            | [.claude/README.md](.claude/README.md)                                                                                                                             |
+| Claude Codeの設定（hook、subagent）、AIの出力の確認            | [.claude/README.md](.claude/README.md)、[.claude/evals/README.md](.claude/evals/README.md)                                                                         |
 
 ## 守ること
 

@@ -17,6 +17,8 @@
 - [C++ Library](https://github.com/nsubaru11/competitive-programming-cpp-library)：C++のアルゴリズム・データ構造（`library/cpp`）
 - [Tools](https://github.com/nsubaru11/competitive-programming-tools)：解答を手元で実行・判定・提出する Local Runner と、ジャッジサイトの補助機能を足す CP Toolkit（`tools`）
 
+submoduleを含めた取得方法と運用は、[docs/REPOSITORY_MANAGEMENT.md](docs/REPOSITORY_MANAGEMENT.md) を参照してください。
+
 ## フォルダ構成
 
 ```text

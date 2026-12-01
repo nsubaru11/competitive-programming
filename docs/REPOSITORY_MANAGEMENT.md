@@ -1,0 +1,90 @@
+# リポジトリの運用
+
+このリポジトリ（本体）を、submodule を含めて取得、更新、管理する方法と、AI 向けの指示や判断を置く場所をまとめる。一般的な考え方は [AI_REPOSITORY_GUIDE.md](AI_REPOSITORY_GUIDE.md) にある。
+
+## 構成
+
+本体は、解答、テンプレート、IDE の設定を持つ。独立して公開、開発する部品を、3つの submodule に分けている。
+
+- `tools`：Local Runner と CP Toolkit。Bun のワークスペース。
+- `library/java`：Java のライブラリ。Gradle。
+- `library/cpp`：C++ のライブラリ。CMake。
+
+submodule は、それぞれ単独で clone して使える公開リポジトリで、AGENTS.md も自己完結している。本体は、各 submodule の特定のコミットを記録する（gitlink）。submodule の開発が進んでも、本体が参照を更新するまで、本体の見る内容は変わらない。
+
+この形は、Git の用語では「スーパープロジェクトと submodule」、運用の呼び方では「メタリポジトリ」や「調整型のポリリポ」と呼ぶ。
+
+## 取得
+
+```powershell
+git clone --recurse-submodules https://github.com/nsubaru11/competitive-programming.git
+```
+
+`--recurse-submodules` を付けずに clone した場合は、次で submodule を取得する。
+
+```powershell
+git submodule update --init --recursive
+```
+
+取得できたかは `git submodule status` で確かめる。各行の先頭の記号は次のとおり。
+
+- 記号なし：本体の記録と同じコミットがチェックアウトされている。
+- `+`：本体の記録と異なるコミットがチェックアウトされている。submodule の中で新しいコミットを作ったあとなどに出る。
+- `-`：初期化されていない。中身が空になる。
+
+submodule が空だと、`tools` と `library` の AGENTS.md も存在しない。AI が指示を読めない原因になるので、作業の前に確かめる。
+
+## 更新と push
+
+1. submodule の中で変更をコミットする（メッセージは、それぞれの AGENTS.md の「Git」に従う）。
+2. submodule を push する。
+3. 本体で、submodule の参照を更新するコミットを作る（`chore: tools を更新`）。
+4. 本体を push する。
+
+push の順番は、submodule が先、本体が後。本体を先に push すると、他の人が clone したときに、存在しないコミットを指してしまう。`push.recurseSubmodules=check` を設定しておくと、先に push していない submodule があれば git が止める。手順は [push の skill](../.claude/skills/push/SKILL.md) にある。
+
+本体の `git status` に `M tools` と出るのは、`tools` のコミットが記録と異なるという意味で、通常の状態。
+
+## 知識の置き場所
+
+AI や人が読む情報は、次の基準で置く。「誰に必要か」と「いつ必要か」で決める。
+
+- 常に守る規則：AGENTS.md に短く書く。長くなる詳細は、別の文書へ移す。
+- 作業のときだけ必要な手順：`.claude/skills/` に置く。説明文だけが常に読まれ、本文は必要なときに読まれる。
+- 仕様と設計：`docs/` と、各 submodule の DEVELOPMENT.md。
+- 判断済みの事項：[DECISIONS.md](DECISIONS.md) と [tools/docs/DECISIONS.md](../tools/docs/DECISIONS.md)。
+- 機械で守れる規則：hook、テスト、検査のスクリプト（`bun run check:docs`）。文書には、機械で守れない判断だけを残す。
+- 作者個人の好み：Claude のメモリ、`CLAUDE.local.md`、`.claude/local/`。Git の管理外で、他の人には届かない。
+- 引き継ぎと一時のメモ：`.claude/local/handoff/`。作業が終わったら削除する。
+
+submodule の AGENTS.md は、そのリポジトリだけを clone しても成り立つように書く。共通の規則（文書の書き方、コミットメッセージの形式）は、各 AGENTS.md に重複して持つ。共通の規則を変えたら、4つの AGENTS.md を見直す。
+
+## AI 向けの設定
+
+Claude Code の設定は `.claude/` にある。構成は [.claude/README.md](../.claude/README.md)、AI の出力の確認は [.claude/evals/README.md](../.claude/evals/README.md) にある。
+
+- AGENTS.md が指示の本体。`CLAUDE.md` は `@AGENTS.md` を取り込むだけにして、内容を二重に持たない。
+- GitHub Copilot 向けの `.github/copilot-instructions.md` は、AGENTS.md への案内と、最小限の要点だけにする。複数の指示ファイルは、優先順位が決まらないまま併用されるので、同じ規則を複数のファイルに書かない。
+- 指示と実装が食い違うときは、実装を正とし、文書を直す。
+
+## ツールのバージョン
+
+ツールのバージョンは、各ツールの標準の仕組みで固定する（[DECISIONS.md](DECISIONS.md) の T-02）。
+
+- Python：`.python-version`、`uv.lock`、`pyproject.toml` の `requires-python`。`uv sync` で、固定した環境になる。
+- Bun：`tools/package.json` の `packageManager`。CI の workflow の `bun-version` と同じ値で、`bun run check:docs` が一致を確かめる。
+- JDK：`library/java` の Gradle の toolchain が、JDK 24 を要求する。見つからないと、ビルドが失敗する。
+- CMake：`cmake_minimum_required(VERSION 4.0)`。
+- GCC 15.2、PyPy、Codon（WSL の実行環境）：手動で導入していて、固定の仕組みは無い。
+
+hook と、本体の `scripts/` のスクリプトは、Python の標準ライブラリで書く（T-01）。依存が必要になったら、`uv run --script` を使う。
+
+## 最初にすること
+
+新しい環境で作業を始めるときの順番。
+
+1. 上の手順で、submodule を含めて clone する。
+2. `tools` で `bun install` を実行する。Bun のバージョンは、`packageManager` の値に合わせる。
+3. `uv sync` で、ルートの Python の静的解析用の環境を作る。
+4. JDK 24 を入れる。`JAVA_HOME` が JDK 24 を指すか、JDK 24 を標準の場所に置く。PATH 上の `java` が別のバージョンでも、Gradle の toolchain が JDK 24 を探す。
+5. IDE は、ルートではなく `.ide/<IDE名>` を開く。詳細は [IDE_SETUP.md](IDE_SETUP.md)。
