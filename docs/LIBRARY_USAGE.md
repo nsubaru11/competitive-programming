@@ -8,7 +8,7 @@
 |------------------------------------------------|----------------------------------------------------------------------------|
 | ライブラリのクラスと、入手して使う方法         | [Javaライブラリ](../library/java/README.md#使い方)                         |
 | Local Runnerの導入とコマンド                   | [Local Runner](../tools/local-runner/README.md)                            |
-| importの書き方、展開の規則、展開できない書き方 | [Javaのライブラリを使う](../tools/local-runner/README.md#ライブラリを使う) |
+| importの書き方、展開の規則、展開できない書き方 | [Javaのライブラリを使う](../tools/local-runner/README.md#java-のライブラリを使う) |
 | 設定ファイルの項目                             | [Local Runnerの設定](../tools/local-runner/docs/SETTINGS.md)               |
 
 ## 初回セットアップ
