@@ -1,290 +1,252 @@
 <templateSet group="CP IO">
-  <template name="sn" value="String $NAME$ = sc.next();&#10;$END$" description="String を1個読む" toReformat="true"
-            toShortenFQNames="true">
-    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="sn" value="String $NAME$ = sc.next();&#10;$END$" description="String を1個読む：String s = sc.next();" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
-      <option name="JAVA_STATEMENT" value="true"/>
+      <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="sni" value="int $NAME$ = sc.nextInt();&#10;$END$" description="int を1個読む" toReformat="true"
-            toShortenFQNames="true">
-    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="sni" value="int $NAME$ = sc.nextInt();&#10;$END$" description="int を1個読む：int n = sc.nextInt();" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
-      <option name="JAVA_STATEMENT" value="true"/>
+      <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="snl" value="long $NAME$ = sc.nextLong();&#10;$END$" description="long を1個読む" toReformat="true"
-            toShortenFQNames="true">
-    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="snl" value="long $NAME$ = sc.nextLong();&#10;$END$" description="long を1個読む：long k = sc.nextLong();" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
-      <option name="JAVA_STATEMENT" value="true"/>
+      <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="snc" value="char $NAME$ = sc.nextChar();&#10;$END$" description="char を1個読む" toReformat="true"
-            toShortenFQNames="true">
-    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="snc" value="char $NAME$ = sc.nextChar();&#10;$END$" description="char を1個読む：char c = sc.nextChar();" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
-      <option name="JAVA_STATEMENT" value="true"/>
+      <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="snb" value="boolean $NAME$ = sc.nextBoolean();&#10;$END$" description="boolean を1個読む"
-            toReformat="true" toShortenFQNames="true">
-    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="snb" value="boolean $NAME$ = sc.nextBoolean();&#10;$END$" description="boolean を1個読む：boolean b = sc.nextBoolean();" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
-      <option name="JAVA_STATEMENT" value="true"/>
+      <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="sni0" value="int $NAME$ = sc.nextInt0();&#10;$END$" description="int を1個読み、1を引く"
-            toReformat="true" toShortenFQNames="true">
-    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="sni0" value="int $NAME$ = sc.nextInt0();&#10;$END$" description="int を1個読み、1を引く：int u = sc.nextInt0();" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
-      <option name="JAVA_STATEMENT" value="true"/>
+      <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="snl0" value="long $NAME$ = sc.nextLong0();&#10;$END$" description="long を1個読み、1を引く"
-            toReformat="true" toShortenFQNames="true">
-    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="snl0" value="long $NAME$ = sc.nextLong0();&#10;$END$" description="long を1個読み、1を引く：long k = sc.nextLong0();" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
-      <option name="JAVA_STATEMENT" value="true"/>
+      <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="sni2" value="int $NAME1$ = sc.nextInt(), $NAME2$ = sc.nextInt();&#10;$END$"
-            description="int を2個読む" toReformat="true" toShortenFQNames="true">
-    <variable name="NAME1" expression="" defaultValue="" alwaysStopAt="true"/>
-    <variable name="NAME2" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="sni2" value="int $NAME1$ = sc.nextInt(), $NAME2$ = sc.nextInt();&#10;$END$" description="int を2個読む：int n = sc.nextInt(), m = sc.nextInt();" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME1" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="NAME2" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
-      <option name="JAVA_STATEMENT" value="true"/>
+      <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="sni3" value="int $NAME1$ = sc.nextInt(), $NAME2$ = sc.nextInt(), $NAME3$ = sc.nextInt();&#10;$END$"
-            description="int を3個読む" toReformat="true" toShortenFQNames="true">
-    <variable name="NAME1" expression="" defaultValue="" alwaysStopAt="true"/>
-    <variable name="NAME2" expression="" defaultValue="" alwaysStopAt="true"/>
-    <variable name="NAME3" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="sni3" value="int $NAME1$ = sc.nextInt(), $NAME2$ = sc.nextInt(), $NAME3$ = sc.nextInt();&#10;$END$" description="int を3個読む：int a = sc.nextInt(), b = sc.nextInt(), c = sc.nextInt();" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME1" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="NAME2" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="NAME3" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
-      <option name="JAVA_STATEMENT" value="true"/>
+      <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="sni4"
-            value="int $NAME1$ = sc.nextInt(), $NAME2$ = sc.nextInt(), $NAME3$ = sc.nextInt(), $NAME4$ = sc.nextInt();&#10;$END$"
-            description="int を4個読む" toReformat="true" toShortenFQNames="true">
-    <variable name="NAME1" expression="" defaultValue="" alwaysStopAt="true"/>
-    <variable name="NAME2" expression="" defaultValue="" alwaysStopAt="true"/>
-    <variable name="NAME3" expression="" defaultValue="" alwaysStopAt="true"/>
-    <variable name="NAME4" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="sni4" value="int $NAME1$ = sc.nextInt(), $NAME2$ = sc.nextInt(), $NAME3$ = sc.nextInt(), $NAME4$ = sc.nextInt();&#10;$END$" description="int を4個読む：int a = sc.nextInt(), b = sc.nextInt(), c = sc.nextInt(), d = sc.nextInt();" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME1" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="NAME2" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="NAME3" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="NAME4" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
-      <option name="JAVA_STATEMENT" value="true"/>
+      <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="snl2" value="long $NAME1$ = sc.nextLong(), $NAME2$ = sc.nextLong();&#10;$END$"
-            description="long を2個読む" toReformat="true" toShortenFQNames="true">
-    <variable name="NAME1" expression="" defaultValue="" alwaysStopAt="true"/>
-    <variable name="NAME2" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="snl2" value="long $NAME1$ = sc.nextLong(), $NAME2$ = sc.nextLong();&#10;$END$" description="long を2個読む：long n = sc.nextLong(), m = sc.nextLong();" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME1" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="NAME2" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
-      <option name="JAVA_STATEMENT" value="true"/>
+      <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="snl3"
-            value="long $NAME1$ = sc.nextLong(), $NAME2$ = sc.nextLong(), $NAME3$ = sc.nextLong();&#10;$END$"
-            description="long を3個読む" toReformat="true" toShortenFQNames="true">
-    <variable name="NAME1" expression="" defaultValue="" alwaysStopAt="true"/>
-    <variable name="NAME2" expression="" defaultValue="" alwaysStopAt="true"/>
-    <variable name="NAME3" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="snl3" value="long $NAME1$ = sc.nextLong(), $NAME2$ = sc.nextLong(), $NAME3$ = sc.nextLong();&#10;$END$" description="long を3個読む：long a = sc.nextLong(), b = sc.nextLong(), c = sc.nextLong();" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME1" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="NAME2" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="NAME3" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
-      <option name="JAVA_STATEMENT" value="true"/>
+      <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="snl4"
-            value="long $NAME1$ = sc.nextLong(), $NAME2$ = sc.nextLong(), $NAME3$ = sc.nextLong(), $NAME4$ = sc.nextLong();&#10;$END$"
-            description="long を4個読む" toReformat="true" toShortenFQNames="true">
-    <variable name="NAME1" expression="" defaultValue="" alwaysStopAt="true"/>
-    <variable name="NAME2" expression="" defaultValue="" alwaysStopAt="true"/>
-    <variable name="NAME3" expression="" defaultValue="" alwaysStopAt="true"/>
-    <variable name="NAME4" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="snl4" value="long $NAME1$ = sc.nextLong(), $NAME2$ = sc.nextLong(), $NAME3$ = sc.nextLong(), $NAME4$ = sc.nextLong();&#10;$END$" description="long を4個読む：long a = sc.nextLong(), b = sc.nextLong(), c = sc.nextLong(), d = sc.nextLong();" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME1" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="NAME2" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="NAME3" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="NAME4" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
-      <option name="JAVA_STATEMENT" value="true"/>
+      <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="snia" value="int[] $NAME$ = sc.nextInt($N$);&#10;$END$" description="int の配列を読む"
-            toReformat="true" toShortenFQNames="true">
-    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true"/>
-    <variable name="N" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="snia" value="int[] $NAME$ = sc.nextInt($N$);&#10;$END$" description="int の配列を読む：int[] a = sc.nextInt(n);" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="N" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
-      <option name="JAVA_STATEMENT" value="true"/>
+      <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="snla" value="long[] $NAME$ = sc.nextLong($N$);&#10;$END$" description="long の配列を読む"
-            toReformat="true" toShortenFQNames="true">
-    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true"/>
-    <variable name="N" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="snla" value="long[] $NAME$ = sc.nextLong($N$);&#10;$END$" description="long の配列を読む：long[] a = sc.nextLong(n);" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="N" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
-      <option name="JAVA_STATEMENT" value="true"/>
+      <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="snia0" value="int[] $NAME$ = sc.nextInt0($N$);&#10;$END$"
-            description="int の配列を読み、各要素から1を引く" toReformat="true" toShortenFQNames="true">
-    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true"/>
-    <variable name="N" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="snia0" value="int[] $NAME$ = sc.nextInt0($N$);&#10;$END$" description="int の配列を読み、各要素から1を引く：int[] p = sc.nextInt0(n);" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="N" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
-      <option name="JAVA_STATEMENT" value="true"/>
+      <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="snla0" value="long[] $NAME$ = sc.nextLong0($N$);&#10;$END$"
-            description="long の配列を読み、各要素から1を引く" toReformat="true" toShortenFQNames="true">
-    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true"/>
-    <variable name="N" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="snla0" value="long[] $NAME$ = sc.nextLong0($N$);&#10;$END$" description="long の配列を読み、各要素から1を引く：long[] p = sc.nextLong0(n);" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="N" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
-      <option name="JAVA_STATEMENT" value="true"/>
+      <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="snim" value="int[][] $NAME$ = sc.nextIntMat($H$, $W$);&#10;$END$" description="int の2次元配列を読む"
-            toReformat="true" toShortenFQNames="true">
-    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true"/>
-    <variable name="H" expression="" defaultValue="" alwaysStopAt="true"/>
-    <variable name="W" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="snim" value="int[][] $NAME$ = sc.nextIntMat($H$, $W$);&#10;$END$" description="int の2次元配列を読む：int[][] uv = sc.nextIntMat(m, 2);" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="H" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="W" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
-      <option name="JAVA_STATEMENT" value="true"/>
+      <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="sncm" value="char[][] $NAME$ = sc.nextCharMat($H$, $W$);&#10;$END$"
-            description="char の2次元配列を読む" toReformat="true" toShortenFQNames="true">
-    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true"/>
-    <variable name="H" expression="" defaultValue="" alwaysStopAt="true"/>
-    <variable name="W" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="sncm" value="char[][] $NAME$ = sc.nextCharMat($H$, $W$);&#10;$END$" description="char の2次元配列を読む：char[][] g = sc.nextCharMat(h, w);" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="H" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="W" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
-      <option name="JAVA_STATEMENT" value="true"/>
+      <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="sncs" value="char[] $NAME$ = sc.nextChars($N$);&#10;$END$" description="char の配列を読む"
-            toReformat="true" toShortenFQNames="true">
-    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true"/>
-    <variable name="N" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="sncs" value="char[] $NAME$ = sc.nextChars($N$);&#10;$END$" description="char の配列を読む：char[] s = sc.nextChars(n);" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="N" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
-      <option name="JAVA_STATEMENT" value="true"/>
+      <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="snba" value="boolean[] $NAME$ = sc.nextBoolean($N$, '.');&#10;$END$"
-            description="'.' を true とする boolean の配列を読む" toReformat="true" toShortenFQNames="true">
-    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true"/>
-    <variable name="N" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="snba" value="boolean[] $NAME$ = sc.nextBoolean($N$, '.');&#10;$END$" description="'.' を true とする boolean の配列を読む：boolean[] b = sc.nextBoolean(n, '.');" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="N" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
-      <option name="JAVA_STATEMENT" value="true"/>
+      <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="repsni" value="int $NAME$;&#10;while (($NAME$ = sc.nextInt()) != 0) {&#10;&#9;$END$&#10;}"
-            description="int が0になるまで読む" toReformat="true" toShortenFQNames="true">
-    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="repsni" value="int $NAME$;&#10;while (($NAME$ = sc.nextInt()) != 0) {&#10;&#9;$END$&#10;}" description="int が0になるまで読む：while ((n = sc.nextInt()) != 0)" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
-      <option name="JAVA_STATEMENT" value="true"/>
+      <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="repsni2"
-            value="int $NAME1$, $NAME2$;&#10;while ((($NAME1$ = sc.nextInt()) | ($NAME2$ = sc.nextInt())) != 0) {&#10;&#9;$END$&#10;}"
-            description="int 2個がすべて0になるまで読む" toReformat="true" toShortenFQNames="true">
-    <variable name="NAME1" expression="" defaultValue="" alwaysStopAt="true"/>
-    <variable name="NAME2" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="repsni2" value="int $NAME1$, $NAME2$;&#10;while ((($NAME1$ = sc.nextInt()) | ($NAME2$ = sc.nextInt())) != 0) {&#10;&#9;$END$&#10;}" description="int 2個がすべて0になるまで読む：while (((h = sc.nextInt()) | (w = sc.nextInt())) != 0)" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME1" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="NAME2" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
-      <option name="JAVA_STATEMENT" value="true"/>
+      <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="repsni3"
-            value="int $NAME1$, $NAME2$, $NAME3$;&#10;while ((($NAME1$ = sc.nextInt()) | ($NAME2$ = sc.nextInt()) | ($NAME3$ = sc.nextInt())) != 0) {&#10;&#9;$END$&#10;}"
-            description="int 3個がすべて0になるまで読む" toReformat="true" toShortenFQNames="true">
-    <variable name="NAME1" expression="" defaultValue="" alwaysStopAt="true"/>
-    <variable name="NAME2" expression="" defaultValue="" alwaysStopAt="true"/>
-    <variable name="NAME3" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="repsni3" value="int $NAME1$, $NAME2$, $NAME3$;&#10;while ((($NAME1$ = sc.nextInt()) | ($NAME2$ = sc.nextInt()) | ($NAME3$ = sc.nextInt())) != 0) {&#10;&#9;$END$&#10;}" description="int 3個がすべて0になるまで読む：while (((a = sc.nextInt()) | (b = sc.nextInt()) | (c = sc.nextInt())) != 0)" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME1" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="NAME2" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="NAME3" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
-      <option name="JAVA_STATEMENT" value="true"/>
+      <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="repsni4"
-            value="int $NAME1$, $NAME2$, $NAME3$, $NAME4$;&#10;while ((($NAME1$ = sc.nextInt()) | ($NAME2$ = sc.nextInt()) | ($NAME3$ = sc.nextInt()) | ($NAME4$ = sc.nextInt())) != 0) {&#10;&#9;$END$&#10;}"
-            description="int 4個がすべて0になるまで読む" toReformat="true" toShortenFQNames="true">
-    <variable name="NAME1" expression="" defaultValue="" alwaysStopAt="true"/>
-    <variable name="NAME2" expression="" defaultValue="" alwaysStopAt="true"/>
-    <variable name="NAME3" expression="" defaultValue="" alwaysStopAt="true"/>
-    <variable name="NAME4" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="repsni4" value="int $NAME1$, $NAME2$, $NAME3$, $NAME4$;&#10;while ((($NAME1$ = sc.nextInt()) | ($NAME2$ = sc.nextInt()) | ($NAME3$ = sc.nextInt()) | ($NAME4$ = sc.nextInt())) != 0) {&#10;&#9;$END$&#10;}" description="int 4個がすべて0になるまで読む：while (((a = sc.nextInt()) | (b = sc.nextInt()) | (c = sc.nextInt()) | (d = sc.nextInt())) != 0)" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME1" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="NAME2" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="NAME3" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="NAME4" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
-      <option name="JAVA_STATEMENT" value="true"/>
+      <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="repsnl" value="long $NAME$;&#10;while (($NAME$ = sc.nextLong()) != 0) {&#10;&#9;$END$&#10;}"
-            description="long が0になるまで読む" toReformat="true" toShortenFQNames="true">
-    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="repsnl" value="long $NAME$;&#10;while (($NAME$ = sc.nextLong()) != 0) {&#10;&#9;$END$&#10;}" description="long が0になるまで読む：while ((n = sc.nextLong()) != 0)" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
-      <option name="JAVA_STATEMENT" value="true"/>
+      <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="repsnl2"
-            value="long $NAME1$, $NAME2$;&#10;while ((($NAME1$ = sc.nextLong()) | ($NAME2$ = sc.nextLong())) != 0) {&#10;&#9;$END$&#10;}"
-            description="long 2個がすべて0になるまで読む" toReformat="true" toShortenFQNames="true">
-    <variable name="NAME1" expression="" defaultValue="" alwaysStopAt="true"/>
-    <variable name="NAME2" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="repsnl2" value="long $NAME1$, $NAME2$;&#10;while ((($NAME1$ = sc.nextLong()) | ($NAME2$ = sc.nextLong())) != 0) {&#10;&#9;$END$&#10;}" description="long 2個がすべて0になるまで読む：while (((h = sc.nextLong()) | (w = sc.nextLong())) != 0)" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME1" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="NAME2" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
-      <option name="JAVA_STATEMENT" value="true"/>
+      <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="repsnl3"
-            value="long $NAME1$, $NAME2$, $NAME3$;&#10;while ((($NAME1$ = sc.nextLong()) | ($NAME2$ = sc.nextLong()) | ($NAME3$ = sc.nextLong())) != 0) {&#10;&#9;$END$&#10;}"
-            description="long 3個がすべて0になるまで読む" toReformat="true" toShortenFQNames="true">
-    <variable name="NAME1" expression="" defaultValue="" alwaysStopAt="true"/>
-    <variable name="NAME2" expression="" defaultValue="" alwaysStopAt="true"/>
-    <variable name="NAME3" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="repsnl3" value="long $NAME1$, $NAME2$, $NAME3$;&#10;while ((($NAME1$ = sc.nextLong()) | ($NAME2$ = sc.nextLong()) | ($NAME3$ = sc.nextLong())) != 0) {&#10;&#9;$END$&#10;}" description="long 3個がすべて0になるまで読む：while (((a = sc.nextLong()) | (b = sc.nextLong()) | (c = sc.nextLong())) != 0)" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME1" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="NAME2" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="NAME3" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
-      <option name="JAVA_STATEMENT" value="true"/>
+      <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="repsnl4"
-            value="long $NAME1$, $NAME2$, $NAME3$, $NAME4$;&#10;while ((($NAME1$ = sc.nextLong()) | ($NAME2$ = sc.nextLong()) | ($NAME3$ = sc.nextLong()) | ($NAME4$ = sc.nextLong())) != 0) {&#10;&#9;$END$&#10;}"
-            description="long 4個がすべて0になるまで読む" toReformat="true" toShortenFQNames="true">
-    <variable name="NAME1" expression="" defaultValue="" alwaysStopAt="true"/>
-    <variable name="NAME2" expression="" defaultValue="" alwaysStopAt="true"/>
-    <variable name="NAME3" expression="" defaultValue="" alwaysStopAt="true"/>
-    <variable name="NAME4" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="repsnl4" value="long $NAME1$, $NAME2$, $NAME3$, $NAME4$;&#10;while ((($NAME1$ = sc.nextLong()) | ($NAME2$ = sc.nextLong()) | ($NAME3$ = sc.nextLong()) | ($NAME4$ = sc.nextLong())) != 0) {&#10;&#9;$END$&#10;}" description="long 4個がすべて0になるまで読む：while (((a = sc.nextLong()) | (b = sc.nextLong()) | (c = sc.nextLong()) | (d = sc.nextLong())) != 0)" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME1" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="NAME2" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="NAME3" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="NAME4" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
-      <option name="JAVA_STATEMENT" value="true"/>
+      <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="repsn"
-            value="String $NAME$;&#10;while (!($NAME$ = sc.next()).equals(&quot;#&quot;)) {&#10;&#9;$END$&#10;}"
-            description="文字列が # になるまで読む" toReformat="true" toShortenFQNames="true">
-    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="repsn" value="String $NAME$;&#10;while (!($NAME$ = sc.next()).equals(&quot;#&quot;)) {&#10;&#9;$END$&#10;}" description="文字列が # になるまで読む：while (!(s = sc.next()).equals(&quot;#&quot;))" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
-      <option name="JAVA_STATEMENT" value="true"/>
+      <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="repsnc" value="char[] $NAME$;&#10;while (($NAME$ = sc.nextChars())[0] != '#') {&#10;&#9;$END$&#10;}"
-            description="文字配列が # で始まるまで読む" toReformat="true" toShortenFQNames="true">
-    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="repsnc" value="char[] $NAME$;&#10;while (($NAME$ = sc.nextChars())[0] != '#') {&#10;&#9;$END$&#10;}" description="文字配列が # で始まるまで読む：while ((s = sc.nextChars())[0] != '#')" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
-      <option name="JAVA_STATEMENT" value="true"/>
+      <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="sout" value="out.println($VALUE$);" description="out.println()" toReformat="true"
-            toShortenFQNames="true">
-    <variable name="VALUE" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="sout" value="out.println($VALUE$);" description="値を出力して改行：out.println(ans);" toReformat="true" toShortenFQNames="true">
+    <variable name="VALUE" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
-      <option name="JAVA_STATEMENT" value="true"/>
+      <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="souta" value="out.print($ARRAY$).println();" description="out.print(配列).println()" toReformat="true"
-            toShortenFQNames="true">
-    <variable name="ARRAY" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="souta" value="out.print($ARRAY$).println();" description="配列を1行で出力：out.print(a).println();" toReformat="true" toShortenFQNames="true">
+    <variable name="ARRAY" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
-      <option name="JAVA_STATEMENT" value="true"/>
+      <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="cout" value="out.printChars($ARRAY$);" description="out.printChars()" toReformat="true"
-            toShortenFQNames="true">
-    <variable name="ARRAY" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="cout" value="out.printChars($ARRAY$);" description="char の配列を出力：out.printChars(s);" toReformat="true" toShortenFQNames="true">
+    <variable name="ARRAY" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
-      <option name="JAVA_STATEMENT" value="true"/>
+      <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="sysout" value="System.out.println($END$);" description="System.out.println()" toReformat="true"
-            toShortenFQNames="true">
+  <template name="sysout" value="System.out.println($END$);" description="標準出力へ1行出力：System.out.println(ans);" toReformat="true" toShortenFQNames="true">
     <context>
-      <option name="JAVA_STATEMENT" value="true"/>
+      <option name="JAVA_STATEMENT" value="true" />
+    </context>
+  </template>
+  <template name="sni02" value="int $NAME1$ = sc.nextInt0(), $NAME2$ = sc.nextInt0();&#10;$END$" description="int を2個読み、1を引く：int u = sc.nextInt0(), v = sc.nextInt0();" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME1" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="NAME2" expression="" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
 </templateSet>

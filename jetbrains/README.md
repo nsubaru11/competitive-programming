@@ -4,7 +4,7 @@
 
 ## Live Template
 
-展開の例では、入力する箇所を変数名（`NAME`、`CONDITION` など）で、続きを書く箇所を `…` で表しています。複数行の展開は1行にまとめています。
+IDEの補完候補には、内容と具体例を表示します（`bfsgrid` と `bfsgraph` は内容だけです）。下の表の「展開の例」は、1行の展開では具体例です。複数行の展開は1行にまとめ、入力する箇所を変数名（`N`、`CONDITION` など）で、続きを書く箇所を `…` で表しています。
 
 入出力とループの一部は、解答テンプレート（[templates/java](../templates/java/README.md)）の `sc`、`out`、`di`、`dj`、`isValidRange` と、[Java Library](https://github.com/nsubaru11/competitive-programming-java-library) を前提にします。
 
@@ -14,27 +14,27 @@ FastScanner・FastPrinterの入出力です。定義は[CP IO.xml](live-template
 
 | 略語      | 内容                                    | 展開の例                                                                                                                                                         |
 |-----------|-----------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `sn`      | String を1個読む                        | `String NAME = sc.next();`                                                                                                                                       |
-| `sni`     | int を1個読む                           | `int NAME = sc.nextInt();`                                                                                                                                       |
-| `snl`     | long を1個読む                          | `long NAME = sc.nextLong();`                                                                                                                                     |
-| `snc`     | char を1個読む                          | `char NAME = sc.nextChar();`                                                                                                                                     |
-| `snb`     | boolean を1個読む                       | `boolean NAME = sc.nextBoolean();`                                                                                                                               |
-| `sni0`    | int を1個読み、1を引く                  | `int NAME = sc.nextInt0();`                                                                                                                                      |
-| `snl0`    | long を1個読み、1を引く                 | `long NAME = sc.nextLong0();`                                                                                                                                    |
-| `sni2`    | int を2個読む                           | `int NAME1 = sc.nextInt(), NAME2 = sc.nextInt();`                                                                                                                |
-| `sni3`    | int を3個読む                           | `int NAME1 = sc.nextInt(), NAME2 = sc.nextInt(), NAME3 = sc.nextInt();`                                                                                          |
-| `sni4`    | int を4個読む                           | `int NAME1 = sc.nextInt(), NAME2 = sc.nextInt(), NAME3 = sc.nextInt(), NAME4 = sc.nextInt();`                                                                    |
-| `snl2`    | long を2個読む                          | `long NAME1 = sc.nextLong(), NAME2 = sc.nextLong();`                                                                                                             |
-| `snl3`    | long を3個読む                          | `long NAME1 = sc.nextLong(), NAME2 = sc.nextLong(), NAME3 = sc.nextLong();`                                                                                      |
-| `snl4`    | long を4個読む                          | `long NAME1 = sc.nextLong(), NAME2 = sc.nextLong(), NAME3 = sc.nextLong(), NAME4 = sc.nextLong();`                                                               |
-| `snia`    | int の配列を読む                        | `int[] NAME = sc.nextInt(N);`                                                                                                                                    |
-| `snla`    | long の配列を読む                       | `long[] NAME = sc.nextLong(N);`                                                                                                                                  |
-| `snia0`   | int の配列を読み、各要素から1を引く     | `int[] NAME = sc.nextInt0(N);`                                                                                                                                   |
-| `snla0`   | long の配列を読み、各要素から1を引く    | `long[] NAME = sc.nextLong0(N);`                                                                                                                                 |
-| `snim`    | int の2次元配列を読む                   | `int[][] NAME = sc.nextIntMat(H, W);`                                                                                                                            |
-| `sncm`    | char の2次元配列を読む                  | `char[][] NAME = sc.nextCharMat(H, W);`                                                                                                                          |
-| `sncs`    | char の配列を読む                       | `char[] NAME = sc.nextChars(N);`                                                                                                                                 |
-| `snba`    | '.' を true とする boolean の配列を読む | `boolean[] NAME = sc.nextBoolean(N, '.');`                                                                                                                       |
+| `sn`      | String を1個読む                        | `String s = sc.next();`                                                                                                                                          |
+| `sni`     | int を1個読む                           | `int n = sc.nextInt();`                                                                                                                                          |
+| `snl`     | long を1個読む                          | `long k = sc.nextLong();`                                                                                                                                        |
+| `snc`     | char を1個読む                          | `char c = sc.nextChar();`                                                                                                                                        |
+| `snb`     | boolean を1個読む                       | `boolean b = sc.nextBoolean();`                                                                                                                                  |
+| `sni0`    | int を1個読み、1を引く                  | `int u = sc.nextInt0();`                                                                                                                                         |
+| `snl0`    | long を1個読み、1を引く                 | `long k = sc.nextLong0();`                                                                                                                                       |
+| `sni2`    | int を2個読む                           | `int n = sc.nextInt(), m = sc.nextInt();`                                                                                                                        |
+| `sni3`    | int を3個読む                           | `int a = sc.nextInt(), b = sc.nextInt(), c = sc.nextInt();`                                                                                                      |
+| `sni4`    | int を4個読む                           | `int a = sc.nextInt(), b = sc.nextInt(), c = sc.nextInt(), d = sc.nextInt();`                                                                                    |
+| `snl2`    | long を2個読む                          | `long n = sc.nextLong(), m = sc.nextLong();`                                                                                                                     |
+| `snl3`    | long を3個読む                          | `long a = sc.nextLong(), b = sc.nextLong(), c = sc.nextLong();`                                                                                                  |
+| `snl4`    | long を4個読む                          | `long a = sc.nextLong(), b = sc.nextLong(), c = sc.nextLong(), d = sc.nextLong();`                                                                               |
+| `snia`    | int の配列を読む                        | `int[] a = sc.nextInt(n);`                                                                                                                                       |
+| `snla`    | long の配列を読む                       | `long[] a = sc.nextLong(n);`                                                                                                                                     |
+| `snia0`   | int の配列を読み、各要素から1を引く     | `int[] p = sc.nextInt0(n);`                                                                                                                                      |
+| `snla0`   | long の配列を読み、各要素から1を引く    | `long[] p = sc.nextLong0(n);`                                                                                                                                    |
+| `snim`    | int の2次元配列を読む                   | `int[][] uv = sc.nextIntMat(m, 2);`                                                                                                                              |
+| `sncm`    | char の2次元配列を読む                  | `char[][] g = sc.nextCharMat(h, w);`                                                                                                                             |
+| `sncs`    | char の配列を読む                       | `char[] s = sc.nextChars(n);`                                                                                                                                    |
+| `snba`    | '.' を true とする boolean の配列を読む | `boolean[] b = sc.nextBoolean(n, '.');`                                                                                                                          |
 | `repsni`  | int が0になるまで読む                   | `int NAME; while ((NAME = sc.nextInt()) != 0) { … }`                                                                                                             |
 | `repsni2` | int 2個がすべて0になるまで読む          | `int NAME1, NAME2; while (((NAME1 = sc.nextInt()) \| (NAME2 = sc.nextInt())) != 0) { … }`                                                                        |
 | `repsni3` | int 3個がすべて0になるまで読む          | `int NAME1, NAME2, NAME3; while (((NAME1 = sc.nextInt()) \| (NAME2 = sc.nextInt()) \| (NAME3 = sc.nextInt())) != 0) { … }`                                       |
@@ -45,67 +45,81 @@ FastScanner・FastPrinterの入出力です。定義は[CP IO.xml](live-template
 | `repsnl4` | long 4個がすべて0になるまで読む         | `long NAME1, NAME2, NAME3, NAME4; while (((NAME1 = sc.nextLong()) \| (NAME2 = sc.nextLong()) \| (NAME3 = sc.nextLong()) \| (NAME4 = sc.nextLong())) != 0) { … }` |
 | `repsn`   | 文字列が # になるまで読む               | `String NAME; while (!(NAME = sc.next()).equals("#")) { … }`                                                                                                     |
 | `repsnc`  | 文字配列が # で始まるまで読む           | `char[] NAME; while ((NAME = sc.nextChars())[0] != '#') { … }`                                                                                                   |
-| `sout`    | out.println()                           | `out.println(VALUE);`                                                                                                                                            |
-| `souta`   | out.print(配列).println()               | `out.print(ARRAY).println();`                                                                                                                                    |
-| `cout`    | out.printChars()                        | `out.printChars(ARRAY);`                                                                                                                                         |
-| `sysout`  | System.out.println()                    | `System.out.println(…);`                                                                                                                                         |
+| `sout`    | 値を出力して改行                        | `out.println(ans);`                                                                                                                                              |
+| `souta`   | 配列を1行で出力                         | `out.print(a).println();`                                                                                                                                        |
+| `cout`    | char の配列を出力                       | `out.printChars(s);`                                                                                                                                             |
+| `sysout`  | 標準出力へ1行出力                       | `System.out.println(ans);`                                                                                                                                       |
+| `sni02`   | int を2個読み、1を引く                  | `int u = sc.nextInt0(), v = sc.nextInt0();`                                                                                                                      |
 
 ### CP Syntax
 
 基本の構文です。定義は[CP Syntax.xml](live-templates/CP%20Syntax.xml)にあります。
 
-| 略語           | 内容              | 展開の例                      |
-|----------------|-------------------|-------------------------------|
-| `if`           | if 文             | `if (CONDITION) { … }`        |
-| `elif`         | else if 節        | `else if (CONDITION) { … }`   |
-| `else`         | else 節           | `else { … }`                  |
-| `while`        | while 文          | `while (CONDITION) { … }`     |
-| `str`          | String            | `String …`                    |
-| `istreamrange` | IntStream.range() | `IntStream.range(FROM, TO).…` |
+| 略語           | 内容                | 展開の例                    |
+|----------------|---------------------|-----------------------------|
+| `if`           | if 文               | `if (CONDITION) { … }`      |
+| `elif`         | else if 節          | `else if (CONDITION) { … }` |
+| `else`         | else 節             | `else { … }`                |
+| `while`        | while 文            | `while (CONDITION) { … }`   |
+| `str`          | String 型           | `String s`                  |
+| `istreamrange` | 整数の範囲の Stream | `IntStream.range(0, n)`     |
 
 ### CP Loop
 
 ループと走査です。定義は[CP Loop.xml](live-templates/CP%20Loop.xml)にあります。
 
-| 略語      | 内容                          | 展開の例                                                                                                           |
-|-----------|-------------------------------|--------------------------------------------------------------------------------------------------------------------|
-| `repi`    | i の昇順ループ                | `for (int i = 0; i < N; i++) { … }`                                                                                |
-| `repj`    | j の昇順ループ                | `for (int j = 0; j < N; j++) { … }`                                                                                |
-| `rrepi`   | i の降順ループ                | `for (int i = N - 1; i >= 0; i--) { … }`                                                                           |
-| `rep`     | 指定回数の繰り返し            | `while (K-- > 0) { … }`                                                                                            |
-| `fora`    | 拡張 for 文                   | `for (final TYPE ITEMSi : ITEMS) { … }`                                                                            |
-| `ford`    | 4方向の走査                   | `for (int d = 0; d < 4; d++) { int ni = i + di[d], nj = j + dj[d]; if (!isValidRange(ni, nj, h, w)) continue; … }` |
-| `ford8`   | 8方向の走査                   | `for (int d = 0; d < 8; d++) { int ni = i + di[d], nj = j + dj[d]; if (!isValidRange(ni, nj, h, w)) continue; … }` |
-| `forbit`  | int の立っているビットを走査  | `for (int bits = mask; bits != 0; bits &= bits - 1) { int i = Integer.numberOfTrailingZeros(bits); … }`            |
-| `forbitl` | long の立っているビットを走査 | `for (long bits = mask; bits != 0; bits &= bits - 1) { int i = Long.numberOfTrailingZeros(bits); … }`              |
-| `forsub`  | 部分集合列挙（空集合を除く）  | `for (int sub = MASK; sub != 0; sub = (sub - 1) & MASK) { … }`                                                     |
-| `forsub0` | 部分集合列挙（空集合を含む）  | `for (int sub = MASK; sub >= 0; sub--) { sub &= MASK; … }`                                                         |
+| 略語      | 内容                            | 展開の例                                                                                                           |
+|-----------|---------------------------------|--------------------------------------------------------------------------------------------------------------------|
+| `repi`    | i の昇順ループ                  | `for (int i = 0; i < N; i++) { … }`                                                                                |
+| `repj`    | j の昇順ループ                  | `for (int j = 0; j < M; j++) { … }`                                                                                |
+| `rrepi`   | i の降順ループ                  | `for (int i = N - 1; i >= 0; i--) { … }`                                                                           |
+| `rep`     | 指定回数の繰り返し              | `while (q-- > 0) { … }`                                                                                            |
+| `fora`    | 拡張 for 文                     | `for (final TYPE ITEMSi : ITEMS) { … }`                                                                            |
+| `ford`    | 4方向の走査                     | `for (int d = 0; d < 4; d++) { int ni = i + di[d], nj = j + dj[d]; if (!isValidRange(ni, nj, h, w)) continue; … }` |
+| `ford8`   | 8方向の走査                     | `for (int d = 0; d < 8; d++) { int ni = i + di[d], nj = j + dj[d]; if (!isValidRange(ni, nj, h, w)) continue; … }` |
+| `forbit`  | int の立っているビットを走査    | `for (int bits = mask; bits != 0; bits &= bits - 1) { int i = Integer.numberOfTrailingZeros(bits); … }`            |
+| `forbitl` | long の立っているビットを走査   | `for (long bits = mask; bits != 0; bits &= bits - 1) { int i = Long.numberOfTrailingZeros(bits); … }`              |
+| `forsub`  | 部分集合列挙（空集合を除く）    | `for (int sub = MASK; sub != 0; sub = (sub - 1) & MASK) { … }`                                                     |
+| `forsub0` | 部分集合列挙（空集合を含む）    | `for (int sub = MASK; sub >= 0; sub--) { sub &= MASK; … }`                                                         |
+| `rrepj`   | j の降順ループ                  | `for (int j = M - 1; j >= 0; j--) { … }`                                                                           |
+| `rephw`   | h・w の二重ループ               | `for (int i = 0; i < h; i++) { for (int j = 0; j < w; j++) { … } }`                                                |
+| `repnm`   | n・m の二重ループ               | `for (int i = 0; i < n; i++) { for (int j = 0; j < m; j++) { … } }`                                                |
+| `repij`   | i・j の二重ループ（上限を入力） | `for (int i = 0; i < N; i++) { for (int j = 0; j < M; j++) { … } }`                                                |
 
 ### CP Snippet
 
 定型の処理です。定義は[CP Snippet.xml](live-templates/CP%20Snippet.xml)にあります。
 
-| 略語       | 内容                           | 展開の例                                            |
-|------------|--------------------------------|-----------------------------------------------------|
-| `bfsgrid`  | グリッドの BFS                 | 複数行（h・w と盤面を読み、左上から BFS）           |
-| `bfsgraph` | グラフの BFS                   | 複数行（n・m と辺を読み、頂点0から BFS）            |
-| `iunpack`  | int：arr[i][k] を変数に展開    | `int u = uvc[i][0], v = uvc[i][1], c = uvc[i][2];`  |
-| `lunpack`  | long：arr[i][k] を変数に展開   | `long u = uvc[i][0], v = uvc[i][1], c = uvc[i][2];` |
-| `iunpackt` | int：arr[k][i] を変数に展開    | `int u = uvc[0][i], v = uvc[1][i], c = uvc[2][i];`  |
-| `lunpackt` | long：arr[k][i] を変数に展開   | `long u = uvc[0][i], v = uvc[1][i], c = uvc[2][i];` |
-| `dright`   | 方向を右へ回転                 | `d = (d + 1) & 3;`                                  |
-| `dleft`    | 方向を左へ回転                 | `d = (d + 3) & 3;`                                  |
-| `dback`    | 方向を反転                     | `d ^= 2;`                                           |
-| `dmback`   | `\` の鏡で反射                 | `d ^= 1;`                                           |
-| `dmslash`  | `/` の鏡で反射                 | `d ^= 3;`                                           |
-| `imax`     | Integer.MAX_VALUE              | `Integer.MAX_VALUE`                                 |
-| `imin`     | Integer.MIN_VALUE              | `Integer.MIN_VALUE`                                 |
-| `lmax`     | Long.MAX_VALUE                 | `Long.MAX_VALUE`                                    |
-| `lmin`     | Long.MIN_VALUE                 | `Long.MIN_VALUE`                                    |
-| `stlen`    | 2つの配列の長さを n、m に取る  | `int n = s.length, m = t.length;`                   |
-| `dbg`      | 引数の評価も省けるデバッグ出力 | `if (DEBUG) debug(ARGS);`                           |
+| 略語       | 内容                              | 展開の例                                                                                               |
+|------------|-----------------------------------|--------------------------------------------------------------------------------------------------------|
+| `bfsgrid`  | グリッドの BFS                    | 複数行（h・w と盤面を読み、左上から BFS）                                                              |
+| `bfsgraph` | グラフの BFS                      | 複数行（n・m と辺を読み、頂点0から BFS）                                                               |
+| `iunpack`  | arr[i][k] を int 変数に展開       | `int u = uvc[i][0], v = uvc[i][1], c = uvc[i][2];`                                                     |
+| `lunpack`  | arr[i][k] を long 変数に展開      | `long u = uvc[i][0], v = uvc[i][1], c = uvc[i][2];`                                                    |
+| `iunpackt` | arr[k][i] を int 変数に展開       | `int u = uvc[0][i], v = uvc[1][i], c = uvc[2][i];`                                                     |
+| `lunpackt` | arr[k][i] を long 変数に展開      | `long u = uvc[0][i], v = uvc[1][i], c = uvc[2][i];`                                                    |
+| `iunpij`   | 座標を次元ごとの変数に展開        | `int si = s[i][0], sj = s[i][1];`                                                                      |
+| `dright`   | 方向を右へ回転                    | `d = (d + 1) & 3;`                                                                                     |
+| `dleft`    | 方向を左へ回転                    | `d = (d + 3) & 3;`                                                                                     |
+| `dback`    | 方向を反転                        | `d ^= 2;`                                                                                              |
+| `dmback`   | `\` の鏡で反射                    | `d ^= 1;`                                                                                              |
+| `dmslash`  | `/` の鏡で反射                    | `d ^= 3;`                                                                                              |
+| `imax`     | int の最大値                      | `Integer.MAX_VALUE`                                                                                    |
+| `imin`     | int の最小値                      | `Integer.MIN_VALUE`                                                                                    |
+| `lmax`     | long の最大値                     | `Long.MAX_VALUE`                                                                                       |
+| `lmin`     | long の最小値                     | `Long.MIN_VALUE`                                                                                       |
+| `stlen`    | 2つの配列の長さを n、m に取る     | `int n = s.length, m = t.length;`                                                                      |
+| `dbg`      | 引数の評価も省けるデバッグ出力    | `if (DEBUG) debug(a);`                                                                                 |
+| `isort2`   | int の2次元配列を2つの列でソート  | `sort(t, (o1, o2) -> o1[0] != o2[0] ? Integer.compare(o1[0], o2[0]) : Integer.compare(o1[1], o2[1]));` |
+| `lsort2`   | long の2次元配列を2つの列でソート | `sort(t, (o1, o2) -> o1[0] != o2[0] ? Long.compare(o1[0], o2[0]) : Long.compare(o1[1], o2[1]));`       |
+| `ugraph`   | 無向グラフの辺を読む              | `UndirectedGraph graph = new UndirectedGraph(N, M); graph.setAll(sc::nextInt0, sc::nextInt0);`         |
+| `dgraph`   | 有向グラフの辺を読む              | `DirectedGraph graph = new DirectedGraph(N, M); graph.setAll(sc::nextInt0, sc::nextInt0);`             |
+| `isortk`   | int の2次元配列を指定の列でソート | `sort(uvc, comparingInt(i -> i[2]));`                                                                  |
+| `hwij`     | 1次元の添字を行と列に分ける       | `final int i = u / w, j = u % w;`                                                                      |
 
 `iunpack` 系は、配列名の文字をそのまま変数名にします。表は `uvc` を入力した例で、`xy` なら2個を宣言します。
+
+`iunpij` は、配列名に `AXES` の欄の文字を1つずつ付けた変数を、文字の数だけ宣言します。配列名が `p` で `ijk` を指定すると、`pi`、`pj`、`pk` になります。
 
 ### Java（標準テンプレートの無効化）
 
