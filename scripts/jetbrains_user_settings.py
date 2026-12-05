@@ -3,6 +3,7 @@ from fnmatch import fnmatch
 from pathlib import Path
 import subprocess
 import sys
+from xml.etree import ElementTree
 
 SOURCE = Path(__file__).resolve().parents[1] / "jetbrains"
 LIVE_SOURCE = SOURCE / "live-templates"
@@ -34,9 +35,25 @@ def wsl_home():
 	home = result.stdout.strip()
 	return home if result.returncode == 0 and home.startswith("/") else None
 
+def xml_content(text):
+	"""整形の違いを除いた XML の内容を返す。"""
+	def walk(element):
+		# IDE によっては空の context を書かないので、無いものとして扱う
+		children = [walk(child) for child in element if child.tag != "context" or len(child)]
+		return element.tag, sorted(element.attrib.items()), (element.text or "").strip(), children
+	return walk(ElementTree.fromstring(text.encode("utf-8")))
+
+def same_content(current, text):
+	if current == text:
+		return True
+	try:
+		return xml_content(current) == xml_content(text)
+	except ElementTree.ParseError:
+		return False
+
 def add(result, target, text):
-	# 改行コードだけが違うファイルは、書き換えない
-	if not target.is_file() or read_text(target) != text:
+	# 改行コードや整形だけが違うファイルは、書き換えない
+	if not target.is_file() or not same_content(read_text(target), text):
 		result[target] = text.encode("utf-8")
 
 def folder_pairs(config_root, latest_config, notes):

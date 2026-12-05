@@ -97,8 +97,10 @@ IDEは起動中の設定を終了時に保存し直すため、IDEを閉じて�
 Live Templateの内容と略語は [jetbrains/README.md](../jetbrains/README.md) にまとめています。
 
 - `CP` で始まるグループとJava.xmlは、ファイルごと上書きします。IDEで編集したら、先に `--pull` で取り込みます。取り込まずに同期すると、編集が失われます。
+- Live TemplateとExternal Toolsの差分は、XMLの内容で判定します。改行やインデントだけが違うファイルは、書き換えません。
 - Java.xmlには、使わない標準テンプレート（自作に置き換えたものなど）を無効にする記録だけを置きます。標準テンプレートの内容は書き換えません。
 - JetBrainsのSettings Syncを使っている場合は、同期した内容がほかのIDEへも反映されます。
+- Settings Syncを使っている場合、IDEを閉じたままファイルを消すと削除が同期されず、後で復元されます。グループの削除は、IDEの設定画面（エディター → Live Templates）で行います。`--prune` で消した場合も同じです。
 
 ## External Tools
 
