@@ -45,12 +45,11 @@
       <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="iunpij" value="int $FIRST$ = $ARR$[$I$][0]$REST$;&#10;$END$" description="座標を次元ごとの変数に展開：int si = s[i][0], sj = s[i][1];" toReformat="true" toShortenFQNames="true">
+  <template name="iunpij" value="int $NAMES$ = $ARR$[$I$][$LAST$];&#10;$END$" description="座標を次元ごとの変数に展開：int si = s[i][0], sj = s[i][1];" toReformat="true" toShortenFQNames="true">
     <variable name="ARR" expression="" defaultValue="" alwaysStopAt="true" />
     <variable name="I" expression="" defaultValue="&quot;i&quot;" alwaysStopAt="true" />
-    <variable name="AXES" expression="" defaultValue="&quot;ij&quot;" alwaysStopAt="true" />
-    <variable name="FIRST" expression="groovyScript(&quot;_1 + _2.take(1)&quot;, ARR, AXES)" defaultValue="" alwaysStopAt="false" />
-    <variable name="REST" expression="groovyScript(&quot;(0..&lt;_3.length()).drop(1).collect{ ', ' + _1 + _3[it] + ' = ' + _1 + '[' + _2 + '][' + it + ']' }.join()&quot;, ARR, I, AXES)" defaultValue="" alwaysStopAt="false" />
+    <variable name="LAST" expression="" defaultValue="&quot;1&quot;" alwaysStopAt="true" />
+    <variable name="NAMES" expression="groovyScript(&quot;def n = _3?.isInteger() ? _3.toInteger() : 1; def c = 'ijklmnopqrstuvwxyz'; (0..&lt;n).collect{ _1 + c[it] + ' = ' + _1 + '[' + _2 + '][' + it + '], ' }.join() + _1 + c[n]&quot;, ARR, I, LAST)" defaultValue="" alwaysStopAt="false" />
     <context>
       <option name="JAVA_STATEMENT" value="true" />
     </context>
