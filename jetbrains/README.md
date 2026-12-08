@@ -71,25 +71,23 @@ FastScanner・FastPrinterの入出力です。定義は[CP IO.xml](live-template
 
 ループと走査です。定義は[CP Loop.xml](live-templates/CP%20Loop.xml)にあります。
 
-| 略語       | 内容                                | 展開の例                                                                                                           |
-|------------|-------------------------------------|--------------------------------------------------------------------------------------------------------------------|
-| `repi`     | i の昇順ループ                      | `for (int i = 0; i < N; i++) { … }`                                                                                |
-| `repj`     | j の昇順ループ                      | `for (int j = 0; j < M; j++) { … }`                                                                                |
-| `rrepi`    | i の降順ループ                      | `for (int i = N - 1; i >= 0; i--) { … }`                                                                           |
-| `rep`      | 指定回数の繰り返し                  | `while (q-- > 0) { … }`                                                                                            |
-| `fora`     | 拡張 for 文                         | `for (final TYPE ITEMSi : ITEMS) { … }`                                                                            |
-| `ford`     | 4方向の走査                         | `for (int d = 0; d < 4; d++) { int ni = i + di[d], nj = j + dj[d]; if (!isValidRange(ni, nj, h, w)) continue; … }` |
-| `ford8`    | 8方向の走査                         | `for (int d = 0; d < 8; d++) { int ni = i + di[d], nj = j + dj[d]; if (!isValidRange(ni, nj, h, w)) continue; … }` |
-| `forbit`   | int の立っているビットを走査        | `for (int bits = mask; bits != 0; bits &= bits - 1) { int i = Integer.numberOfTrailingZeros(bits); … }`            |
-| `forbitl`  | long の立っているビットを走査       | `for (long bits = mask; bits != 0; bits &= bits - 1) { int i = Long.numberOfTrailingZeros(bits); … }`              |
-| `forsub`   | 部分集合列挙（空集合を除く）        | `for (int sub = MASK; sub != 0; sub = (sub - 1) & MASK) { … }`                                                     |
-| `forsubl`  | long の部分集合列挙（空集合を除く） | `for (long sub = MASK; sub != 0; sub = (sub - 1) & MASK) { … }`                                                    |
-| `forsub0`  | 部分集合列挙（空集合を含む）        | `for (int sub = MASK; sub >= 0; sub--) { sub &= MASK; … }`                                                         |
-| `forsub0l` | long の部分集合列挙（空集合を含む） | `for (long sub = MASK; sub >= 0; sub--) { sub &= MASK; … }`                                                        |
-| `rrepj`    | j の降順ループ                      | `for (int j = M - 1; j >= 0; j--) { … }`                                                                           |
-| `rephw`    | h・w の二重ループ                   | `for (int i = 0; i < h; i++) { for (int j = 0; j < w; j++) { … } }`                                                |
-| `repnm`    | n・m の二重ループ                   | `for (int i = 0; i < n; i++) { for (int j = 0; j < m; j++) { … } }`                                                |
-| `repij`    | i・j の二重ループ（上限を入力）     | `for (int i = 0; i < N; i++) { for (int j = 0; j < M; j++) { … } }`                                                |
+| 略語      | 内容                            | 展開の例                                                                                                           |
+|-----------|---------------------------------|--------------------------------------------------------------------------------------------------------------------|
+| `repi`    | i の昇順ループ                  | `for (int i = 0; i < N; i++) { … }`                                                                                |
+| `repj`    | j の昇順ループ                  | `for (int j = 0; j < M; j++) { … }`                                                                                |
+| `rrepi`   | i の降順ループ                  | `for (int i = N - 1; i >= 0; i--) { … }`                                                                           |
+| `rep`     | 指定回数の繰り返し              | `while (q-- > 0) { … }`                                                                                            |
+| `fora`    | 拡張 for 文                     | `for (final TYPE ITEMSi : ITEMS) { … }`                                                                            |
+| `ford`    | 4方向の走査                     | `for (int d = 0; d < 4; d++) { int ni = i + di[d], nj = j + dj[d]; if (!isValidRange(ni, nj, h, w)) continue; … }` |
+| `ford8`   | 8方向の走査                     | `for (int d = 0; d < 8; d++) { int ni = i + di[d], nj = j + dj[d]; if (!isValidRange(ni, nj, h, w)) continue; … }` |
+| `forbit`  | int の立っているビットを走査    | `for (int bits = mask; bits != 0; bits &= bits - 1) { int i = Integer.numberOfTrailingZeros(bits); … }`            |
+| `forbitl` | long の立っているビットを走査   | `for (long bits = mask; bits != 0; bits &= bits - 1) { int i = Long.numberOfTrailingZeros(bits); … }`              |
+| `forsub`  | 部分集合列挙（空集合を除く）    | `for (int sub = MASK; sub != 0; sub = (sub - 1) & MASK) { … }`                                                     |
+| `forsub0` | 部分集合列挙（空集合を含む）    | `for (int sub = MASK; sub >= 0; sub--) { sub &= MASK; … }`                                                         |
+| `rrepj`   | j の降順ループ                  | `for (int j = M - 1; j >= 0; j--) { … }`                                                                           |
+| `rephw`   | h・w の二重ループ               | `for (int i = 0; i < h; i++) { for (int j = 0; j < w; j++) { … } }`                                                |
+| `repnm`   | n・m の二重ループ               | `for (int i = 0; i < n; i++) { for (int j = 0; j < m; j++) { … } }`                                                |
+| `repij`   | i・j の二重ループ（上限を入力） | `for (int i = 0; i < N; i++) { for (int j = 0; j < M; j++) { … } }`                                                |
 
 ### CP Snippet
 
