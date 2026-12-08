@@ -100,6 +100,7 @@ Live Templateの内容と略語は [jetbrains/README.md](../jetbrains/README.md)
 - Live TemplateとExternal Toolsの差分は、XMLの内容で判定します。改行やインデントだけが違うファイルは、書き換えません。
 - Java.xmlには、使わない標準テンプレート（自作に置き換えたものなど）を無効にする記録だけを置きます。標準テンプレートの内容は書き換えません。
 - JetBrainsのSettings Syncを使っている場合は、同期した内容がほかのIDEへも反映されます。
+- ほかのIDEの設定フォルダへ、Live Templateを直接コピーしないでください。そのIDEの次の起動で新しい編集として同期され、後からIDEAで行った変更が古い内容に戻ります。
 - Settings Syncを使っている場合、IDEを閉じたままファイルを消すと削除が同期されず、後で復元されます。グループの削除は、IDEの設定画面（エディター → Live Templates）で行います。`--prune` で消した場合も同じです。
 
 ## External Tools
