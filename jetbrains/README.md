@@ -32,6 +32,7 @@ FastScanner・FastPrinterの入出力です。定義は[CP IO.xml](live-template
 | `snia0`   | int の配列を読み、各要素から1を引く     | `int[] p = sc.nextInt0(n);`                                                                                                                                      |
 | `snla0`   | long の配列を読み、各要素から1を引く    | `long[] p = sc.nextLong0(n);`                                                                                                                                    |
 | `snim`    | int の2次元配列を読む                   | `int[][] uv = sc.nextIntMat(m, 2);`                                                                                                                              |
+| `snlm`    | long の2次元配列を読む                  | `long[][] a = sc.nextLongMat(h, w);`                                                                                                                             |
 | `sncm`    | char の2次元配列を読む                  | `char[][] g = sc.nextCharMat(h, w);`                                                                                                                             |
 | `sncs`    | char の配列を読む                       | `char[] s = sc.nextChars(n);`                                                                                                                                    |
 | `snba`    | '.' を true とする boolean の配列を読む | `boolean[] b = sc.nextBoolean(n, '.');`                                                                                                                          |
@@ -50,76 +51,82 @@ FastScanner・FastPrinterの入出力です。定義は[CP IO.xml](live-template
 | `cout`    | char の配列を出力                       | `out.printChars(s);`                                                                                                                                             |
 | `sysout`  | 標準出力へ1行出力                       | `System.out.println(ans);`                                                                                                                                       |
 | `sni02`   | int を2個読み、1を引く                  | `int u = sc.nextInt0(), v = sc.nextInt0();`                                                                                                                      |
+| `snl02`   | long を2個読み、1を引く                 | `long u = sc.nextLong0(), v = sc.nextLong0();`                                                                                                                   |
 
 ### CP Syntax
 
 基本の構文です。定義は[CP Syntax.xml](live-templates/CP%20Syntax.xml)にあります。
 
-| 略語           | 内容                | 展開の例                    |
-|----------------|---------------------|-----------------------------|
-| `if`           | if 文               | `if (CONDITION) { … }`      |
-| `elif`         | else if 節          | `else if (CONDITION) { … }` |
-| `else`         | else 節             | `else { … }`                |
-| `while`        | while 文            | `while (CONDITION) { … }`   |
-| `str`          | String 型           | `String s`                  |
-| `istreamrange` | 整数の範囲の Stream | `IntStream.range(0, n)`     |
+| 略語           | 内容                 | 展開の例                    |
+|----------------|----------------------|-----------------------------|
+| `if`           | if 文                | `if (CONDITION) { … }`      |
+| `elif`         | else if 節           | `else if (CONDITION) { … }` |
+| `else`         | else 節              | `else { … }`                |
+| `while`        | while 文             | `while (CONDITION) { … }`   |
+| `str`          | String 型            | `String s`                  |
+| `istreamrange` | 整数の範囲の Stream  | `IntStream.range(0, n)`     |
+| `lstreamrange` | long の範囲の Stream | `LongStream.range(0, n)`    |
 
 ### CP Loop
 
 ループと走査です。定義は[CP Loop.xml](live-templates/CP%20Loop.xml)にあります。
 
-| 略語      | 内容                            | 展開の例                                                                                                           |
-|-----------|---------------------------------|--------------------------------------------------------------------------------------------------------------------|
-| `repi`    | i の昇順ループ                  | `for (int i = 0; i < N; i++) { … }`                                                                                |
-| `repj`    | j の昇順ループ                  | `for (int j = 0; j < M; j++) { … }`                                                                                |
-| `rrepi`   | i の降順ループ                  | `for (int i = N - 1; i >= 0; i--) { … }`                                                                           |
-| `rep`     | 指定回数の繰り返し              | `while (q-- > 0) { … }`                                                                                            |
-| `fora`    | 拡張 for 文                     | `for (final TYPE ITEMSi : ITEMS) { … }`                                                                            |
-| `ford`    | 4方向の走査                     | `for (int d = 0; d < 4; d++) { int ni = i + di[d], nj = j + dj[d]; if (!isValidRange(ni, nj, h, w)) continue; … }` |
-| `ford8`   | 8方向の走査                     | `for (int d = 0; d < 8; d++) { int ni = i + di[d], nj = j + dj[d]; if (!isValidRange(ni, nj, h, w)) continue; … }` |
-| `forbit`  | int の立っているビットを走査    | `for (int bits = mask; bits != 0; bits &= bits - 1) { int i = Integer.numberOfTrailingZeros(bits); … }`            |
-| `forbitl` | long の立っているビットを走査   | `for (long bits = mask; bits != 0; bits &= bits - 1) { int i = Long.numberOfTrailingZeros(bits); … }`              |
-| `forsub`  | 部分集合列挙（空集合を除く）    | `for (int sub = MASK; sub != 0; sub = (sub - 1) & MASK) { … }`                                                     |
-| `forsub0` | 部分集合列挙（空集合を含む）    | `for (int sub = MASK; sub >= 0; sub--) { sub &= MASK; … }`                                                         |
-| `rrepj`   | j の降順ループ                  | `for (int j = M - 1; j >= 0; j--) { … }`                                                                           |
-| `rephw`   | h・w の二重ループ               | `for (int i = 0; i < h; i++) { for (int j = 0; j < w; j++) { … } }`                                                |
-| `repnm`   | n・m の二重ループ               | `for (int i = 0; i < n; i++) { for (int j = 0; j < m; j++) { … } }`                                                |
-| `repij`   | i・j の二重ループ（上限を入力） | `for (int i = 0; i < N; i++) { for (int j = 0; j < M; j++) { … } }`                                                |
+| 略語       | 内容                                | 展開の例                                                                                                           |
+|------------|-------------------------------------|--------------------------------------------------------------------------------------------------------------------|
+| `repi`     | i の昇順ループ                      | `for (int i = 0; i < N; i++) { … }`                                                                                |
+| `repj`     | j の昇順ループ                      | `for (int j = 0; j < M; j++) { … }`                                                                                |
+| `rrepi`    | i の降順ループ                      | `for (int i = N - 1; i >= 0; i--) { … }`                                                                           |
+| `rep`      | 指定回数の繰り返し                  | `while (q-- > 0) { … }`                                                                                            |
+| `fora`     | 拡張 for 文                         | `for (final TYPE ITEMSi : ITEMS) { … }`                                                                            |
+| `ford`     | 4方向の走査                         | `for (int d = 0; d < 4; d++) { int ni = i + di[d], nj = j + dj[d]; if (!isValidRange(ni, nj, h, w)) continue; … }` |
+| `ford8`    | 8方向の走査                         | `for (int d = 0; d < 8; d++) { int ni = i + di[d], nj = j + dj[d]; if (!isValidRange(ni, nj, h, w)) continue; … }` |
+| `forbit`   | int の立っているビットを走査        | `for (int bits = mask; bits != 0; bits &= bits - 1) { int i = Integer.numberOfTrailingZeros(bits); … }`            |
+| `forbitl`  | long の立っているビットを走査       | `for (long bits = mask; bits != 0; bits &= bits - 1) { int i = Long.numberOfTrailingZeros(bits); … }`              |
+| `forsub`   | 部分集合列挙（空集合を除く）        | `for (int sub = MASK; sub != 0; sub = (sub - 1) & MASK) { … }`                                                     |
+| `forsubl`  | long の部分集合列挙（空集合を除く） | `for (long sub = MASK; sub != 0; sub = (sub - 1) & MASK) { … }`                                                    |
+| `forsub0`  | 部分集合列挙（空集合を含む）        | `for (int sub = MASK; sub >= 0; sub--) { sub &= MASK; … }`                                                         |
+| `forsub0l` | long の部分集合列挙（空集合を含む） | `for (long sub = MASK; sub >= 0; sub--) { sub &= MASK; … }`                                                        |
+| `rrepj`    | j の降順ループ                      | `for (int j = M - 1; j >= 0; j--) { … }`                                                                           |
+| `rephw`    | h・w の二重ループ                   | `for (int i = 0; i < h; i++) { for (int j = 0; j < w; j++) { … } }`                                                |
+| `repnm`    | n・m の二重ループ                   | `for (int i = 0; i < n; i++) { for (int j = 0; j < m; j++) { … } }`                                                |
+| `repij`    | i・j の二重ループ（上限を入力）     | `for (int i = 0; i < N; i++) { for (int j = 0; j < M; j++) { … } }`                                                |
 
 ### CP Snippet
 
 定型の処理です。定義は[CP Snippet.xml](live-templates/CP%20Snippet.xml)にあります。
 
-| 略語       | 内容                              | 展開の例                                                                                               |
-|------------|-----------------------------------|--------------------------------------------------------------------------------------------------------|
-| `bfsgrid`  | グリッドの BFS                    | 複数行（h・w と盤面を読み、左上から BFS）                                                              |
-| `bfsgraph` | グラフの BFS                      | 複数行（n・m と辺を読み、頂点0から BFS）                                                               |
-| `iunpack`  | arr[i][k] を int 変数に展開       | `int u = uvc[i][0], v = uvc[i][1], c = uvc[i][2];`                                                     |
-| `lunpack`  | arr[i][k] を long 変数に展開      | `long u = uvc[i][0], v = uvc[i][1], c = uvc[i][2];`                                                    |
-| `iunpackt` | arr[k][i] を int 変数に展開       | `int u = uvc[0][i], v = uvc[1][i], c = uvc[2][i];`                                                     |
-| `lunpackt` | arr[k][i] を long 変数に展開      | `long u = uvc[0][i], v = uvc[1][i], c = uvc[2][i];`                                                    |
-| `iunpij`   | 座標を次元ごとの変数に展開        | `int si = s[i][0], sj = s[i][1];`                                                                      |
-| `dright`   | 方向を右へ回転                    | `d = (d + 1) & 3;`                                                                                     |
-| `dleft`    | 方向を左へ回転                    | `d = (d + 3) & 3;`                                                                                     |
-| `dback`    | 方向を反転                        | `d ^= 2;`                                                                                              |
-| `dmback`   | `\` の鏡で反射                    | `d ^= 1;`                                                                                              |
-| `dmslash`  | `/` の鏡で反射                    | `d ^= 3;`                                                                                              |
-| `imax`     | int の最大値                      | `Integer.MAX_VALUE`                                                                                    |
-| `imin`     | int の最小値                      | `Integer.MIN_VALUE`                                                                                    |
-| `lmax`     | long の最大値                     | `Long.MAX_VALUE`                                                                                       |
-| `lmin`     | long の最小値                     | `Long.MIN_VALUE`                                                                                       |
-| `stlen`    | 2つの配列の長さを n、m に取る     | `int n = s.length, m = t.length;`                                                                      |
-| `dbg`      | 引数の評価も省けるデバッグ出力    | `if (DEBUG) debug(a);`                                                                                 |
-| `isort2`   | int の2次元配列を2つの列でソート  | `sort(t, (o1, o2) -> o1[0] != o2[0] ? Integer.compare(o1[0], o2[0]) : Integer.compare(o1[1], o2[1]));` |
-| `lsort2`   | long の2次元配列を2つの列でソート | `sort(t, (o1, o2) -> o1[0] != o2[0] ? Long.compare(o1[0], o2[0]) : Long.compare(o1[1], o2[1]));`       |
-| `ugraph`   | 無向グラフの辺を読む              | `UndirectedGraph graph = new UndirectedGraph(N, M); graph.setAll(sc::nextInt0, sc::nextInt0);`         |
-| `dgraph`   | 有向グラフの辺を読む              | `DirectedGraph graph = new DirectedGraph(N, M); graph.setAll(sc::nextInt0, sc::nextInt0);`             |
-| `isortk`   | int の2次元配列を指定の列でソート | `sort(uvc, comparingInt(i -> i[2]));`                                                                  |
-| `hwij`     | 1次元の添字を行と列に分ける       | `final int i = u / w, j = u % w;`                                                                      |
+| 略語       | 内容                               | 展開の例                                                                                               |
+|------------|------------------------------------|--------------------------------------------------------------------------------------------------------|
+| `bfsgrid`  | グリッドの BFS                     | 複数行（h・w と盤面を読み、左上から BFS）                                                              |
+| `bfsgraph` | グラフの BFS                       | 複数行（n・m と辺を読み、頂点0から BFS）                                                               |
+| `iunpack`  | arr[i][k] を int 変数に展開        | `int u = uvc[i][0], v = uvc[i][1], c = uvc[i][2];`                                                     |
+| `lunpack`  | arr[i][k] を long 変数に展開       | `long u = uvc[i][0], v = uvc[i][1], c = uvc[i][2];`                                                    |
+| `iunpackt` | arr[k][i] を int 変数に展開        | `int u = uvc[0][i], v = uvc[1][i], c = uvc[2][i];`                                                     |
+| `lunpackt` | arr[k][i] を long 変数に展開       | `long u = uvc[0][i], v = uvc[1][i], c = uvc[2][i];`                                                    |
+| `iunpij`   | 座標を次元ごとの変数に展開         | `int si = s[i][0], sj = s[i][1];`                                                                      |
+| `lunpij`   | 座標を次元ごとの long 変数に展開   | `long si = s[i][0], sj = s[i][1];`                                                                     |
+| `dright`   | 方向を右へ回転                     | `d = (d + 1) & 3;`                                                                                     |
+| `dleft`    | 方向を左へ回転                     | `d = (d + 3) & 3;`                                                                                     |
+| `dback`    | 方向を反転                         | `d ^= 2;`                                                                                              |
+| `dmback`   | `\` の鏡で反射                     | `d ^= 1;`                                                                                              |
+| `dmslash`  | `/` の鏡で反射                     | `d ^= 3;`                                                                                              |
+| `imax`     | int の最大値                       | `Integer.MAX_VALUE`                                                                                    |
+| `imin`     | int の最小値                       | `Integer.MIN_VALUE`                                                                                    |
+| `lmax`     | long の最大値                      | `Long.MAX_VALUE`                                                                                       |
+| `lmin`     | long の最小値                      | `Long.MIN_VALUE`                                                                                       |
+| `stlen`    | 2つの配列の長さを n、m に取る      | `int n = s.length, m = t.length;`                                                                      |
+| `dbg`      | 引数の評価も省けるデバッグ出力     | `if (DEBUG) debug(a);`                                                                                 |
+| `isort2`   | int の2次元配列を2つの列でソート   | `sort(t, (o1, o2) -> o1[0] != o2[0] ? Integer.compare(o1[0], o2[0]) : Integer.compare(o1[1], o2[1]));` |
+| `lsort2`   | long の2次元配列を2つの列でソート  | `sort(t, (o1, o2) -> o1[0] != o2[0] ? Long.compare(o1[0], o2[0]) : Long.compare(o1[1], o2[1]));`       |
+| `ugraph`   | 無向グラフの辺を読む               | `UndirectedGraph graph = new UndirectedGraph(N, M); graph.setAll(sc::nextInt0, sc::nextInt0);`         |
+| `dgraph`   | 有向グラフの辺を読む               | `DirectedGraph graph = new DirectedGraph(N, M); graph.setAll(sc::nextInt0, sc::nextInt0);`             |
+| `isortk`   | int の2次元配列を指定の列でソート  | `sort(uvc, comparingInt(i -> i[2]));`                                                                  |
+| `lsortk`   | long の2次元配列を指定の列でソート | `sort(uvc, comparingLong(i -> i[2]));`                                                                 |
+| `hwij`     | 1次元の添字を行と列に分ける        | `final int i = u / w, j = u % w;`                                                                      |
 
 `iunpack` 系は、配列名の文字をそのまま変数名にします。表は `uvc` を入力した例で、`xy` なら2個を宣言します。
 
-`iunpij` は、配列名に `i`、`j`、`k` … を付けた変数を宣言します。最後の添字の欄（`LAST`、初期値は1）を2にすると、`si`、`sj`、`sk` の3個になります。
+`iunpij` と `lunpij` は、配列名に `i`、`j`、`k` … を付けた変数を宣言します。最後の添字の欄（`LAST`、初期値は1）を2にすると、`si`、`sj`、`sk` の3個になります。
 
 ### Java（標準テンプレートの無効化）
 

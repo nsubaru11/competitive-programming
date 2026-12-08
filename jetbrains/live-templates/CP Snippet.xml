@@ -54,6 +54,15 @@
       <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
+  <template name="lunpij" value="long $NAMES$ = $ARR$[$I$][$LAST$];&#10;$END$" description="座標を次元ごとの long 変数に展開：long si = s[i][0], sj = s[i][1];" toReformat="true" toShortenFQNames="true">
+    <variable name="ARR" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="I" expression="" defaultValue="&quot;i&quot;" alwaysStopAt="true" />
+    <variable name="LAST" expression="" defaultValue="&quot;1&quot;" alwaysStopAt="true" />
+    <variable name="NAMES" expression="groovyScript(&quot;def n = _3?.isInteger() ? _3.toInteger() : 1; def c = 'ijklmnopqrstuvwxyz'; (0..&lt;n).collect{ _1 + c[it] + ' = ' + _1 + '[' + _2 + '][' + it + '], ' }.join() + _1 + c[n]&quot;, ARR, I, LAST)" defaultValue="" alwaysStopAt="false" />
+    <context>
+      <option name="JAVA_STATEMENT" value="true" />
+    </context>
+  </template>
   <template name="dright" value="$d$ = ($d$ + 1) &amp; 3;&#10;$END$" description="方向を右へ回転：d = (d + 1) &amp; 3;" toReformat="true" toShortenFQNames="true">
     <variable name="d" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
@@ -146,6 +155,13 @@
     </context>
   </template>
   <template name="isortk" value="sort($ARR$, comparingInt(i -&gt; i[$K$]));&#10;$END$" description="int の2次元配列を指定の列でソート：sort(uvc, comparingInt(i -&gt; i[2]));" toReformat="true" toShortenFQNames="true">
+    <variable name="ARR" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="K" expression="" defaultValue="&quot;0&quot;" alwaysStopAt="true" />
+    <context>
+      <option name="JAVA_STATEMENT" value="true" />
+    </context>
+  </template>
+  <template name="lsortk" value="sort($ARR$, comparingLong(i -&gt; i[$K$]));&#10;$END$" description="long の2次元配列を指定の列でソート：sort(uvc, comparingLong(i -&gt; i[2]));" toReformat="true" toShortenFQNames="true">
     <variable name="ARR" expression="" defaultValue="" alwaysStopAt="true" />
     <variable name="K" expression="" defaultValue="&quot;0&quot;" alwaysStopAt="true" />
     <context>

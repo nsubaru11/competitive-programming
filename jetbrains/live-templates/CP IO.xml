@@ -125,6 +125,14 @@
       <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
+  <template name="snlm" value="long[][] $NAME$ = sc.nextLongMat($H$, $W$);&#10;$END$" description="long の2次元配列を読む：long[][] a = sc.nextLongMat(h, w);" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="H" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="W" expression="" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="JAVA_STATEMENT" value="true" />
+    </context>
+  </template>
   <template name="sncm" value="char[][] $NAME$ = sc.nextCharMat($H$, $W$);&#10;$END$" description="char の2次元配列を読む：char[][] g = sc.nextCharMat(h, w);" toReformat="true" toShortenFQNames="true">
     <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true" />
     <variable name="H" expression="" defaultValue="" alwaysStopAt="true" />
@@ -243,6 +251,13 @@
     </context>
   </template>
   <template name="sni02" value="int $NAME1$ = sc.nextInt0(), $NAME2$ = sc.nextInt0();&#10;$END$" description="int を2個読み、1を引く：int u = sc.nextInt0(), v = sc.nextInt0();" toReformat="true" toShortenFQNames="true">
+    <variable name="NAME1" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="NAME2" expression="" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="JAVA_STATEMENT" value="true" />
+    </context>
+  </template>
+  <template name="snl02" value="long $NAME1$ = sc.nextLong0(), $NAME2$ = sc.nextLong0();&#10;$END$" description="long を2個読み、1を引く：long u = sc.nextLong0(), v = sc.nextLong0();" toReformat="true" toShortenFQNames="true">
     <variable name="NAME1" expression="" defaultValue="" alwaysStopAt="true" />
     <variable name="NAME2" expression="" defaultValue="" alwaysStopAt="true" />
     <context>

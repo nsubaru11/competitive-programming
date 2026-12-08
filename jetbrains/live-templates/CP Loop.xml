@@ -60,7 +60,19 @@
       <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
+  <template name="forsubl" value="for (long sub = $MASK$; sub != 0; sub = (sub - 1) &amp; $MASK$) {&#10;&#9;$END$&#10;}" description="long の部分集合列挙（空集合を除く）：for (long sub = mask; sub != 0; sub = (sub - 1) &amp; mask)" toReformat="true" toShortenFQNames="true">
+    <variable name="MASK" expression="" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="JAVA_STATEMENT" value="true" />
+    </context>
+  </template>
   <template name="forsub0" value="for (int sub = $MASK$; sub &gt;= 0; sub--) {&#10;&#9;sub &amp;= $MASK$;&#10;&#9;$END$&#10;}" description="部分集合列挙（空集合を含む）：for (int sub = mask; sub &gt;= 0; sub--)" toReformat="true" toShortenFQNames="true">
+    <variable name="MASK" expression="" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="JAVA_STATEMENT" value="true" />
+    </context>
+  </template>
+  <template name="forsub0l" value="for (long sub = $MASK$; sub &gt;= 0; sub--) {&#10;&#9;sub &amp;= $MASK$;&#10;&#9;$END$&#10;}" description="long の部分集合列挙（空集合を含む）：for (long sub = mask; sub &gt;= 0; sub--)" toReformat="true" toShortenFQNames="true">
     <variable name="MASK" expression="" defaultValue="" alwaysStopAt="true" />
     <context>
       <option name="JAVA_STATEMENT" value="true" />
