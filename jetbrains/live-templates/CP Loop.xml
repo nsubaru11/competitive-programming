@@ -17,8 +17,8 @@
       <option name="JAVA_STATEMENT" value="true" />
     </context>
   </template>
-  <template name="rep" value="while ($q$-- &gt; 0) {&#10;&#9;$END$&#10;}" description="指定回数の繰り返し：while (Q-- &gt; 0)" toReformat="true" toShortenFQNames="true">
-    <variable name="q" expression="" defaultValue="&quot;Q&quot;" alwaysStopAt="false" />
+  <template name="rep" value="while ($q$-- &gt; 0) {&#10;&#9;$END$&#10;}" description="指定回数の繰り返し：while (q-- &gt; 0)" toReformat="true" toShortenFQNames="true">
+    <variable name="q" expression="" defaultValue="&quot;q&quot;" alwaysStopAt="false" />
     <context>
       <option name="JAVA_STATEMENT" value="true" />
     </context>
