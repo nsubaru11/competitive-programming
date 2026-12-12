@@ -29,9 +29,9 @@ ij_continuation_indent_size = 8
 ij_java_use_single_class_imports = false
 ij_java_class_count_to_use_import_on_demand = 1
 ij_java_names_count_to_use_import_on_demand = 1
-# java → javax → com → org → その他 → 自作ライブラリ(lib) → static import の順に並べ、先頭の名前が違うグループの間に空行を置く。
+# java → javax → その他(名前順) → 自作ライブラリ(lib) → static import の順に並べ、先頭の名前が違うグループの間に空行を置く。
 ij_java_layout_static_imports_separately = true
-ij_java_imports_layout = java.**, |, javax.**, |, com.**, |, org.**, |, *, |, lib.**, |, $java.**, |, $javax.**, |, $*
+ij_java_imports_layout = java.**, |, javax.**, |, *, |, lib.**, |, $java.**, |, $javax.**, |, $*
 # 中身のない record・class・メソッドは「{}」で1行に保つ。
 ij_java_keep_simple_classes_in_one_line = true
 ij_java_keep_simple_methods_in_one_line = true
