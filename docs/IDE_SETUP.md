@@ -112,7 +112,7 @@ IDEAとCLionには、Local Runnerを呼ぶ次の4件を登録します（[IDEA�
 Argumentsは次の形にします。`<コマンド>` と `<引数>` は下の表に従います。
 
 ```text
-/d /e:on /v:off /c set "FORCE_COLOR=1" & "$ProjectFileDir$\..\..\.competitive-programming\competitive-programming-tools\local-runner\bin\<コマンド>.cmd" <引数>
+/d /e:on /v:off /c set "FORCE_COLOR=1" & "$ProjectFileDir$\..\..\.competitive-programming\competitive-programming-tools\local-runner\bin\local-runner.exe" <コマンド> <引数>
 ```
 
 | ツール                   | コマンド    | 引数                           |
@@ -156,10 +156,10 @@ PyCharmの「CP Python」は、現在のファイルをWSLのCPython・PyPy・Co
 
 ABSは公式コンテストIDの `abs` をフォルダ名に使い、ファイル名・クラス名は公式問題一覧の記号（`PracticeA`・`ABC086A` など）に合わせます。`No0` のような独自の通し番号は使いません。同じ問題の別実装は `ABC081B_2.java` のように末尾へ `_2` などを付けて区別します。
 
-Local Runnerでは、たとえば `test typical90_a Q001.java` のように正式なタスクIDと実際のファイル名を指定します。
+Local Runnerでは、たとえば `lr test typical90_a Q001.java` のように正式なタスクIDと実際のファイル名を指定します。
 
 ## 解答の別実装のファイル名
 
 別実装は、問題記号の後ろに `_` と識別名を付けます。数字なら `A_2.java`、解法の特徴なら `C_deque.java`・`A_mountain.java` のようにします。Javaのクラス名もファイル名に合わせます。`A2.java` のように番号を直接続けた別実装名は使いません。`A01`・`Q001` など、問題自体の番号は維持します。
 
-Local Runnerの `test`・`submit` は、ファイル名から拡張子を除き、最後の `_` 以降だけを除いて問題記号を決めます。`test C_deque.java` と `test c_deque` はどちらもC問題で `C_deque.java` を実行します。`A15_1.java` はA15問題、`D_2.java` はD問題として扱います。識別名に複数の `_` を使うと最後のものだけが除かれるため、問題を推定して使う識別名は `_` を増やさずに付けます。
+Local Runnerの `lr test`・`lr submit` は、ファイル名から拡張子を除き、最後の `_` 以降だけを除いて問題記号を決めます。`lr test C_deque.java` と `lr test c_deque` はどちらもC問題で `C_deque.java` を実行します。`A15_1.java` はA15問題、`D_2.java` はD問題として扱います。識別名に複数の `_` を使うと最後のものだけが除かれるため、問題を推定して使う識別名は `_` を増やさずに付けます。

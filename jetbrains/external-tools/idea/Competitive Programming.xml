@@ -5,7 +5,7 @@
     <exec>
       <option name="COMMAND" value="C:\Windows\System32\cmd.exe"/>
       <option name="PARAMETERS"
-              value="/d /e:on /v:off /c set &quot;FORCE_COLOR=1&quot; &amp; &quot;$ProjectFileDir$\..\..\.competitive-programming\competitive-programming-tools\local-runner\bin\test.cmd&quot; &quot;$FileNameWithoutExtension$&quot;"/>
+              value="/d /e:on /v:off /c set &quot;FORCE_COLOR=1&quot; &amp; &quot;$ProjectFileDir$\..\..\.competitive-programming\competitive-programming-tools\local-runner\bin\local-runner.exe&quot; test &quot;$FileNameWithoutExtension$&quot;"/>
       <option name="WORKING_DIRECTORY" value="$FileDir$"/>
     </exec>
   </tool>
@@ -15,7 +15,7 @@
     <exec>
       <option name="COMMAND" value="C:\Windows\System32\cmd.exe"/>
       <option name="PARAMETERS"
-              value="/d /e:on /v:off /c set &quot;FORCE_COLOR=1&quot; &amp; &quot;$ProjectFileDir$\..\..\.competitive-programming\competitive-programming-tools\local-runner\bin\submit.cmd&quot; &quot;$FileNameWithoutExtension$&quot;"/>
+              value="/d /e:on /v:off /c set &quot;FORCE_COLOR=1&quot; &amp; &quot;$ProjectFileDir$\..\..\.competitive-programming\competitive-programming-tools\local-runner\bin\local-runner.exe&quot; submit &quot;$FileNameWithoutExtension$&quot;"/>
       <option name="WORKING_DIRECTORY" value="$FileDir$"/>
     </exec>
   </tool>
@@ -25,7 +25,7 @@
     <exec>
       <option name="COMMAND" value="C:\Windows\System32\cmd.exe"/>
       <option name="PARAMETERS"
-              value="/d /e:on /v:off /c set &quot;FORCE_COLOR=1&quot; &amp; &quot;$ProjectFileDir$\..\..\.competitive-programming\competitive-programming-tools\local-runner\bin\toclip.cmd&quot; &quot;$FileName$&quot;"/>
+              value="/d /e:on /v:off /c set &quot;FORCE_COLOR=1&quot; &amp; &quot;$ProjectFileDir$\..\..\.competitive-programming\competitive-programming-tools\local-runner\bin\local-runner.exe&quot; toclip &quot;$FileName$&quot;"/>
       <option name="WORKING_DIRECTORY" value="$FileDir$"/>
     </exec>
   </tool>
@@ -35,7 +35,7 @@
     <exec>
       <option name="COMMAND" value="C:\Windows\System32\cmd.exe"/>
       <option name="PARAMETERS"
-              value="/d /e:on /v:off /c set &quot;FORCE_COLOR=1&quot; &amp; &quot;$ProjectFileDir$\..\..\.competitive-programming\competitive-programming-tools\local-runner\bin\localtest.cmd&quot; &quot;$FileName$&quot;"/>
+              value="/d /e:on /v:off /c set &quot;FORCE_COLOR=1&quot; &amp; &quot;$ProjectFileDir$\..\..\.competitive-programming\competitive-programming-tools\local-runner\bin\local-runner.exe&quot; localtest &quot;$FileName$&quot;"/>
       <option name="WORKING_DIRECTORY" value="$FileDir$"/>
     </exec>
   </tool>

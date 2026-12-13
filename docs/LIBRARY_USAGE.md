@@ -17,13 +17,13 @@
 
 ```powershell
 git submodule update --init --recursive
-tools/local-runner/bin/setlib.cmd library/java/src/lib
-tools/local-runner/bin/setheader.cmd java templates/header/java.txt
+tools/local-runner/bin/lr.cmd setlib library/java/src/lib
+tools/local-runner/bin/lr.cmd setheader java templates/header/java.txt
 ```
 
-- `setlib`には`library/java/src/lib`を指定します。`src/patterns`は読む・写経する資料なので、展開の対象に含めません。
+- `lr setlib`には`library/java/src/lib`を指定します。`src/patterns`は読む・写経する資料なので、展開の対象に含めません。
 - 提出コードで入出力のクラスを末尾に並べるため、`tools/local-runner.settings.json`の`languages.java.libraryLast`に`lib.io`を書きます。
-- 読み込まれているかは`status`で確かめます。
+- 読み込まれているかは`lr status`で確かめます。
 - 提出コードの先頭に付けるヘッダーは`templates/header/java.txt`です。設定の仕組みは[提出用ヘッダー](../tools/local-runner/README.md#提出用ヘッダー)を参照してください。
 
 ## サイトごとの使い分け
@@ -38,7 +38,7 @@ JDK 24のモジュール（AtCoder・ICPC）では、通常のJavaと同じよ�
 
 Local Runnerの展開に問題がある場合は、次の順で切り戻せます。
 
-1. `toclip`でコピーした、最後に成功した提出コードを使います。
+1. `lr toclip`でコピーした、最後に成功した提出コードを使います。
 2. 手動で展開する場合は、解答が使うライブラリのソースを `library/java/src/lib/` からコピーします。同じ解答で変換に成功したときのログがあれば、`Bundled:` に展開した型名とファイル名が表示されています。
 
 Class・Class17・ICPC・Judge のテンプレートを使う場合は、提出前に Local Runner でライブラリを展開するか、使うコードを手動で貼り付けます。
