@@ -39,6 +39,7 @@
 ### W-01 main で直接作業する
 
 - 決定：本体と submodule は、作業ブランチを作らず `main` で直接作業してよい（2026-11-01）。単独開発で、履歴も `main` に直接積む。
+- 一部撤回（2026-12-15）：`tools` は対象から外し、バージョンごとのブランチで作業して、`main` は公開中の状態だけにする。理由：`main` への push がそのまま公開になるため（[tools の判断 P-13](../tools/docs/DECISIONS.md)）。
 - push は、作者が頼んだときだけ行う。submodule を先、本体を後にする。`push.recurseSubmodules=check` を設定済み。
 
 ### W-02 履歴の書き換え

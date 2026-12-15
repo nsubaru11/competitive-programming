@@ -18,6 +18,8 @@ disable-model-invocation: true
 - `git status -sb`：未コミットの変更と、リモートとの差
 - `git log @{upstream}..HEAD --oneline`：まだ push していないコミット
 
+まだ push していない新しいブランチには upstream が無いので、手順1と2の `@{upstream}` を `origin/main` に読み替える。
+
 本体では、あわせて `git submodule status` を見る。先頭の `-` は初期化されていない submodule、`+` は本体の記録と異なるコミットがチェックアウトされている submodule を表す。`-` があれば、そこで止めて報告する（[REPOSITORY_MANAGEMENT.md](../../../docs/REPOSITORY_MANAGEMENT.md) の「取得」）。
 
 未コミットの変更は報告するだけにし、ここではコミットしない。ただし、手順4の参照の更新は例外とする。
@@ -35,6 +37,12 @@ disable-model-invocation: true
 ## 3. submodule を push する
 
 まだ push していないコミットがある submodule だけを、`git -C tools push` のように push する。拒否されたら（リモートが先に進んでいるなど）、そこで止めて報告する。
+
+`tools` は、版のブランチ（`cp-toolkit/<版>` など）の push と公開を分ける。新しいブランチは `git -C tools push -u origin <ブランチ>` で push し、これは公開にならない。公開を頼まれたときだけ、次の順で `main` を進める。
+
+1. `git -C tools switch main`
+2. `git -C tools merge --ff-only <ブランチ>`（fast-forward できなければ、止めて報告する）
+3. `git -C tools push`
 
 ## 4. 本体の参照を更新する
 

@@ -40,6 +40,7 @@ description: "本体と submodule（tools、library/java、library/cpp）でコ�
 
 - `git add` はファイルを名指しする。`git add -A`、`git add .`、`git commit -a` は hook が拒否する。
 - 同じファイルに除外した変更がある場合は、対象の差分だけをステージし、`git diff --cached` がレビューした内容と一致することを確認する。
+- `tools` は `main` に直接コミットせず、版のブランチでコミットする（[tools/AGENTS.md](../../../tools/AGENTS.md) の「Git」）。
 - submodule の変更は、submodule の中で先にコミットする。本体では、参照の更新を `chore: tools を更新` の形式で別のコミットにする。
 - メッセージは日本語で書く。
 
