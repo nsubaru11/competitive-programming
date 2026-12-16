@@ -45,6 +45,16 @@ push の順番は、submodule が先、本体が後。本体を先に push す�
 
 本体の `git status` に `M tools` と出るのは、`tools` のコミットが記録と異なるという意味で、通常の状態。
 
+## GitHub Actions
+
+各リポジトリで検証を完結させる。本体の [Repository checks](../.github/workflows/repository.yml) は、スクリプトの構文、共有 XML、README と docs の相対リンク、一時フォルダでのテンプレート同期、CMake の構成と C++ テンプレートのビルドを確認する。解答のビルドや個人の IDE 設定の変更は行わない。
+
+- [Java](../library/java/test/README.md#github-actions) は Gradle のテストと Qodana の静的解析を独立して実行する。
+- [C++](../library/cpp/README.md#github-actions) は変更されたヘッダーと対応する利用例を検査する。
+- [tools](../tools/docs/DEVELOPMENT.md#github-actions) は通常の検査、性能計測、配布を分ける。
+
+各リポジトリの Action はコミット SHA で固定し、Dependabot の更新候補は月1回にまとめる。
+
 ## 知識の置き場所
 
 AI や人が読む情報は、次の基準で置く。「誰に必要か」と「いつ必要か」で決める。

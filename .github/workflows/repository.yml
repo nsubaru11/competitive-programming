@@ -1,0 +1,61 @@
+name: Repository checks
+
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - "scripts/**"
+      - "templates/**"
+      - "jetbrains/**"
+      - "README.md"
+      - "docs/**"
+      - "CMakeLists.txt"
+      - "cmake/**"
+      - ".ide/clion/CMakeLists.txt"
+      - ".github/workflows/repository.yml"
+  pull_request:
+    paths: *paths
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name == 'push' && github.sha || 'pr' }}
+  cancel-in-progress: true
+
+jobs:
+  repository:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: true
+      - name: Check scripts, JetBrains XML and local documentation links
+        run: |
+          python3 -m compileall -q scripts
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          from urllib.parse import unquote, urlsplit
+          from xml.etree import ElementTree
+
+          for file in Path("jetbrains").rglob("*.xml"):
+              ElementTree.parse(file)
+          for file in [Path("README.md"), *Path("docs").rglob("*.md")]:
+              for link in re.findall(r"\]\(([^)\s]+)\)", file.read_text(encoding="utf-8")):
+                  url = urlsplit(link)
+                  if not url.scheme and not url.netloc and url.path and not (file.parent / unquote(url.path)).exists():
+                      raise SystemExit(f"{file}: missing link target {link}")
+          PY
+      - name: Verify template sync in temporary IDE directories
+        run: |
+          config="$RUNNER_TEMP/jetbrains"
+          mkdir -p "$config"/{IntelliJIdea,CLion,PyCharm}2026.1
+          python3 scripts/sync-jetbrains.py --config-root "$config"
+          python3 scripts/sync-jetbrains.py --config-root "$config" --check
+      - name: Configure CMake and build only the C++ template
+        run: |
+          cmake -S .ide/clion -B build -DCMAKE_CXX_COMPILER=g++-15 -DCP_CLION_RUN_CONFIGURATIONS=OFF
+          cmake --build build --target template_cpp

@@ -26,6 +26,7 @@
     - CMake：`cmake_minimum_required(VERSION 4.0)`。
     - 固定する仕組みが無いもの：WSL の GCC 15.2、PyPy、Codon。手動で導入している。
 - 撤回（2026-12-02）：同日の初版にあった「workflow の `bun-version` を省き、`packageManager` に任せる案は見送る。`oven-sh/setup-bun` v2.2.0 の README には `packageManager` を読むと書かれているが、実装は確かめていない。CI で試すまで、明示の指定を残す」を撤回した。理由：実装（固定した SHA のソース）が `packageManager` を読むと確かめた。CI での実際の動作は、push したあとの最初の実行で確かめる。詳細は [tools/docs/DECISIONS.md](../tools/docs/DECISIONS.md) の B-01。
+- 確認済み：[2026-12-02 の CI](https://github.com/nsubaru11/competitive-programming-tools/actions/runs/46814472835/job/143232540529) で、当時の固定値と同じ Bun 1.4.4 が使われた。
 - 再検討の条件：`setup-bun` の更新で、`packageManager` を読まなくなったとき。push 後の CI で、別のバージョンが入ったとき（その場合は、この変更のコミットを戻す）。
 
 ### T-03 複数言語のバージョン管理ツール（mise など）は入れない
@@ -136,6 +137,8 @@
 
 ### R-03 GitHub の設定
 
+- 決定（2026-12-17）：本体の [CI](../.github/workflows/repository.yml) はスクリプト、テンプレート、IDE 設定、文書、CMake の変更を検査する。解答だけの変更では起動しない。各 submodule は自身のリポジトリで検証する。
+- 理由：解答の追加と開発環境の保守で検査対象が異なる。再検討の条件は、解答側の変更でも共通設定の検査が必要になったとき。
 - 適用済み（2026-11-02〜03）：4つのリポジトリすべてで、Dependabot alerts を有効にし、既定ブランチの削除と force push を禁止する ruleset を適用した。本体では secret scanning と push protection も有効にした。CI の Action はコミット SHA で固定している。
 - GitHub の closed の Issue は、削除せず残す。
 - 詳細は [tools/docs/DECISIONS.md](../tools/docs/DECISIONS.md) の S-01。
