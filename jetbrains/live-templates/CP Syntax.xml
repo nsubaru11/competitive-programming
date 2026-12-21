@@ -6,7 +6,8 @@
       <option name="JAVA_STATEMENT" value="true"/>
     </context>
   </template>
-  <template name="elif" value="else if ($CONDITION$) {&#10;&#9;$END$&#10;}" description="else if 節：else if (x &lt; 0)" toReformat="true"
+  <template name="elif" value="else if ($CONDITION$) {&#10;&#9;$END$&#10;}" description="else if 節：else if (x &lt; 0)"
+            toReformat="true"
             toShortenFQNames="false">
     <variable name="CONDITION" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
@@ -19,7 +20,8 @@
       <option name="JAVA_ELSE_PLACE" value="true"/>
     </context>
   </template>
-  <template name="while" value="while ($CONDITION$) {&#10;&#9;$END$&#10;}" description="while 文：while (l &lt; r)" toReformat="true"
+  <template name="while" value="while ($CONDITION$) {&#10;&#9;$END$&#10;}" description="while 文：while (l &lt; r)"
+            toReformat="true"
             toShortenFQNames="false">
     <variable name="CONDITION" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
@@ -31,7 +33,8 @@
       <option name="JAVA_STATEMENT" value="true"/>
     </context>
   </template>
-  <template name="istreamrange" value="IntStream.range($FROM$, $TO$).$END$" description="整数の範囲の Stream：IntStream.range(0, n)"
+  <template name="istreamrange" value="IntStream.range($FROM$, $TO$).$END$"
+            description="整数の範囲の Stream：IntStream.range(0, n)"
             toReformat="true" toShortenFQNames="true">
     <variable name="FROM" expression="" defaultValue="" alwaysStopAt="true"/>
     <variable name="TO" expression="" defaultValue="" alwaysStopAt="true"/>
@@ -39,7 +42,8 @@
       <option name="JAVA_EXPRESSION" value="true"/>
     </context>
   </template>
-  <template name="lstreamrange" value="LongStream.range($FROM$, $TO$).$END$" description="long の範囲の Stream：LongStream.range(0, n)"
+  <template name="lstreamrange" value="LongStream.range($FROM$, $TO$).$END$"
+            description="long の範囲の Stream：LongStream.range(0, n)"
             toReformat="true" toShortenFQNames="true">
     <variable name="FROM" expression="" defaultValue="" alwaysStopAt="true"/>
     <variable name="TO" expression="" defaultValue="" alwaysStopAt="true"/>
