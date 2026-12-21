@@ -2,6 +2,7 @@ import java.util.*;
 import java.util.stream.*;
 
 import lib.io.*;
+import lib.sort.*;
 
 import static java.lang.Math.*;
 import static java.util.Arrays.*;
@@ -27,7 +28,7 @@ public final class D {
 		for (int i = 0; i < hw; i++) {
 			arr[i] = (long) a[i] << 32 | i;
 		}
-		sort(arr);
+		Sorter.sort(arr);
 		int[] dp = new int[hw];
 		fill(dp, 1);
 		int ans = 0;
