@@ -8,7 +8,7 @@ public class A_2 {
 		int n = Integer.parseInt(sc.next());
 		int m = Integer.parseInt(sc.next());
 
-		//ひとつ前の値を利用し、同じものを使ってよいなら一次元dpで可能。
+		// ひとつ前の値を利用し、同じものを使ってよいなら一次元dpで可能。
 		int[] dp = new int[n + 1];
 		Arrays.fill(dp, Integer.MAX_VALUE);
 		dp[0] = 0;

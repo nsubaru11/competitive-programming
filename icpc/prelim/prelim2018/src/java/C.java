@@ -7,7 +7,7 @@ public class C {
 		Scanner sc = new Scanner(System.in);
 
 		while (true) {
-			//input
+			// input
 			long b = Long.parseLong(sc.next());
 			if (b == 0) {
 				sc.close();
@@ -24,7 +24,7 @@ public class C {
 
 			} else {
 				for (long i = 1L; i <= b; i++) {
-					long sq = 8L * b + 4L * i * (i - 1L) + 1L;    //jについて解いた時に出てくるrootの中の値
+					long sq = 8L * b + 4L * i * (i - 1L) + 1L;    // jについて解いた時に出てくるrootの中の値
 					if (isSquareNum(sq) && (Math.round(Math.sqrt(sq)) % 2 == 1)) {
 						long j = (Math.round(Math.sqrt(sq)) - 1L) / 2L;
 						long sum = j - i + 1;
@@ -38,7 +38,7 @@ public class C {
 	}
 
 	private static boolean isSquareNum(long square) {
-		//平方数かどうかの判定
+		// 平方数かどうかの判定
 		long sqrt = Math.round(Math.sqrt(square));
 		if (square == sqrt * sqrt) {
 			return true;

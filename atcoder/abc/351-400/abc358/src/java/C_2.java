@@ -7,7 +7,7 @@ public class C_2 {
 	private static final FastScanner sc = new FastScanner();
 
 	public static void main(String[] args) {
-		//recursive
+		// recursive
 		int n = sc.nextInt();
 		int m = sc.nextInt();
 		int[] a = new int[n];

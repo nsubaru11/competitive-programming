@@ -7,7 +7,7 @@ public class C {
 	private static final FastScanner sc = new FastScanner();
 
 	public static void main(String[] args) {
-		//二分探索
+		// 二分探索
 		int n = sc.nextInt();
 		int[] a = sc.nextSortedInt(n);
 		long sum = (long) Arrays.stream(a).asLongStream().sum() * (n - 1);

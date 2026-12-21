@@ -7,7 +7,7 @@ public class A_2 {
 	private static final FastScanner sc = new FastScanner();
 
 	public static void main(String[] args) {
-		//solve
+		// solve
 		int n = sc.nextInt();
 		int[] h = sc.nextInt(n);
 		int[] dp = new int[n];

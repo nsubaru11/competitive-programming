@@ -13,14 +13,14 @@ public class C {
 		Scanner sc = new Scanner(System.in);
 		PrintWriter out = new PrintWriter(System.out);
 
-		TreeSet<Long> factors;    //約数の集合
+		TreeSet<Long> factors;    // 約数の集合
 
-		//あらかじめエラトステネスの篩により素数の集合を作成
+		// あらかじめエラトステネスの篩により素数の集合を作成
 		int max = (int) Math.sqrt(1000000000000000L) + 2;
 		PrecomputedPrimes primes = new PrecomputedPrimes(max);
 
 		while (true) {
-			//入力
+			// 入力
 			long n = sc.nextLong();
 			if (n == 0) {
 				sc.close();
@@ -33,9 +33,9 @@ public class C {
 			if (bi.isProbablePrime(5)) {
 				out.println(n + 2L);
 			} else {
-				//初期化
+				// 初期化
 
-				//約数の集合を作成
+				// 約数の集合を作成
 				factors = factorsTreeSet(n);
 
 				/* 前提条件
@@ -55,7 +55,7 @@ public class C {
 				 */
 
 				long ans = Long.MAX_VALUE;
-				long w = factors.ceiling((long) Math.cbrt(n));    //出発地点
+				long w = factors.ceiling((long) Math.cbrt(n));    // 出発地点
 				while (true) {
 					// (n / w) が素数と仮定したときのd, hを用意する
 					long d = n / w;
@@ -66,7 +66,7 @@ public class C {
 						s = w + minComb(n / w, n, factors);
 					}
 
-					//答えを更新
+					// 答えを更新
 					ans = Math.min(ans, s);
 
 					// w を更新できなければ終了
@@ -80,10 +80,10 @@ public class C {
 
 	private static long minComb(long dh, long n, TreeSet<Long> factors) {
 		// min を最大値で初期化
-		//dh　= n / w
+		// dh　= n / w
 		long min = Long.MAX_VALUE;
 		long h = 1L;
-		long d = factors.ceiling((long) Math.sqrt(dh));//d の出発点は dh の平方根以上の n の約数
+		long d = factors.ceiling((long) Math.sqrt(dh));// d の出発点は dh の平方根以上の n の約数
 
 		/* 操作
 		 * 1. dh % d == 0となるまでdの値を変える

@@ -9,12 +9,12 @@ public class C_2 {
 		Scanner sc = new Scanner(System.in);
 		PrintWriter out = new PrintWriter(System.out);
 
-		TreeSet<Long> factors = new TreeSet<>();    //約数の集合
+		TreeSet<Long> factors = new TreeSet<>();    // 約数の集合
 
-		//約数の集合をO(root(n))で作成し問題を解く方法
+		// 約数の集合をO(root(n))で作成し問題を解く方法
 
 		while (true) {
-			//入力
+			// 入力
 			long n = sc.nextLong();
 			if (n == 0) {
 				sc.close();
@@ -28,10 +28,10 @@ public class C_2 {
 
 			} else {
 
-				//初期化
+				// 初期化
 				factors.clear();
 
-				//約数全列挙
+				// 約数全列挙
 				factorize(factors, n);
 
 				/* 前提条件
@@ -51,7 +51,7 @@ public class C_2 {
 				 */
 
 				long ans = Long.MAX_VALUE;
-				long w = factors.ceiling((long) Math.cbrt(n));    //出発地点
+				long w = factors.ceiling((long) Math.cbrt(n));    // 出発地点
 				while (true) {
 
 					// (n / w) が素数と仮定したときのd, hを用意する
@@ -65,7 +65,7 @@ public class C_2 {
 						s = w + minComb(n / w, n, factors);
 					}
 
-					//より小さい方を答えとする
+					// より小さい方を答えとする
 					ans = Math.min(ans, s);
 					// w より大きな数がなければ終了
 					if (factors.higher(w) == null) break;
@@ -77,7 +77,7 @@ public class C_2 {
 	}
 
 	private static void factorize(TreeSet<Long> factors, long n) {
-		//約数の集合を作成
+		// 約数の集合を作成
 		for (long i = 1L; i <= Math.sqrt(n) + 1; i++) {
 			if (n % i == 0) {
 				factors.add(i);
@@ -88,10 +88,10 @@ public class C_2 {
 
 	private static long minComb(long dh, long n, TreeSet<Long> factors) {
 		// min を最大値で初期化
-		//dh　= n / w
+		// dh　= n / w
 		long min = Long.MAX_VALUE;
 		long h = 1L;
-		long d = factors.ceiling((long) Math.sqrt(dh));//d の出発点は dh の平方根以上の n の約数
+		long d = factors.ceiling((long) Math.sqrt(dh));// d の出発点は dh の平方根以上の n の約数
 
 		/* 操作
 		 * 1. dh % d == 0となるまでdの値を変える

@@ -11,7 +11,7 @@ public class C {
 	private static int max;
 
 	public static void main(String[] args) {
-		//recursive memo
+		// recursive memo
 		n = sc.nextInt();
 		m = sc.nextInt();
 		a = new int[n];

@@ -28,7 +28,7 @@ public class D {
 	}
 
 	private static class LowerBoundComparator<T extends Comparable<? super T>> implements Comparator<T> {
-		//二分探索をして、目的値の先頭の方のidxを探すComparator。
+		// 二分探索をして、目的値の先頭の方のidxを探すComparator。
 		public int compare(T x, T y) {
 			return (x.compareTo(y) >= 0) ? 1 : -1;
 		}

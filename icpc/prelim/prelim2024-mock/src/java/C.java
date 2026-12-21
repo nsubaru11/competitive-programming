@@ -43,7 +43,7 @@ public class C {
 						coord.put(x, yz);
 						len_xyz.put(len, coord);
 
-						//同じものがあるとき
+						// 同じものがあるとき
 					} else {
 						HashMap<Long, HashMap<Long, HashMap<Long, Integer>>> coord = len_xyz.get(len);
 

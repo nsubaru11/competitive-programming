@@ -6,10 +6,10 @@ public class A_2 {
 
 		TreeSet<Integer> plates = new TreeSet<Integer>();
 		TreeSet<Integer> tempPlates = new TreeSet<Integer>();
-		//Mahiro
+		// Mahiro
 		while (true) {
 			plates.clear();
-			//入力
+			// 入力
 			for (int i = 0; i < 4; i++) {
 				int a = sc.nextInt();
 				plates.add(a);
@@ -18,7 +18,7 @@ public class A_2 {
 				sc.close();
 				return;
 			}
-			//操作
+			// 操作
 			while (plates.size() > 1) {
 				int b = plates.first();
 				tempPlates.clear();

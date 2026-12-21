@@ -6,7 +6,7 @@ public class A {
 	public static void main(String[] args) {
 		Scanner sc = new Scanner(System.in);
 
-		//入力
+		// 入力
 		int n = Integer.parseInt(sc.next());
 		int m = Integer.parseInt(sc.next());
 		int[] coin = new int[m];
@@ -14,7 +14,7 @@ public class A {
 			coin[i] = Integer.parseInt(sc.next());
 		}
 
-		//dpテーブルの作成
+		// dpテーブルの作成
 		int[][] dp = new int[m + 1][n + 1];
 		/* 前提
 		 * dp[i][j] = min(dp[i - 1][j] , dp[i][j - coins[i - 1]] + 1);

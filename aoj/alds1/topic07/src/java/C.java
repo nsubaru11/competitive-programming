@@ -5,14 +5,14 @@ public class C {
 	public static void main(String[] args) {
 		Scanner sc = new Scanner(System.in);
 		int n = sc.nextInt();
-		//ArrayList<Node> tree = new ArrayList<>();
+		// ArrayList<Node> tree = new ArrayList<>();
 		Node[] tree = new Node[n];
 		for (int i = 0; i < n; i++) {
 			int label = sc.nextInt();
 			int left = sc.nextInt();
 			int right = sc.nextInt();
 			tree[label] = new Node(label, left, right);
-			//tree.add(new Node(label, left, right));
+			// tree.add(new Node(label, left, right));
 		}
 
 		//		Stack<Integer> stack = new Stack<>();

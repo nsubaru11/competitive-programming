@@ -7,7 +7,7 @@ public class C_3 {
 	private static final FastScanner sc = new FastScanner();
 
 	public static void main(String[] args) {
-		//bit X
+		// bit X
 		int n = sc.nextInt();
 		int m = sc.nextInt();
 		int[] a = new int[n];

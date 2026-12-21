@@ -8,8 +8,8 @@ public class Regional_B {
 		FastScanner sc = new FastScanner();
 
 		int n = Integer.parseInt(sc.next());
-		HashSet<Long> set = new HashSet<>();    //オリジナル
-		HashSet<Long> setd = new HashSet<>();    //考えうる公差の集合
+		HashSet<Long> set = new HashSet<>();    // オリジナル
+		HashSet<Long> setd = new HashSet<>();    // 考えうる公差の集合
 
 		for (int i = 0; i < n; i++) {
 			long x = sc.nextLong();
@@ -25,8 +25,8 @@ public class Regional_B {
 		}
 
 		long max = 0;
-		HashSet<Long> sets = new HashSet<>();    //引き算後の配列の要素の集合
-		HashSet<Long> setw = new HashSet<>();    //割り算後の配列の要素の集合
+		HashSet<Long> sets = new HashSet<>();    // 引き算後の配列の要素の集合
+		HashSet<Long> setw = new HashSet<>();    // 割り算後の配列の要素の集合
 		for (long x : set) {
 
 			sets.clear();

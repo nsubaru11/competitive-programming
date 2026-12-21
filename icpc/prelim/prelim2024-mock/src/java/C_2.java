@@ -56,7 +56,7 @@ public class C_2 {
 		}
 	}
 
-	//長方形です。
+	// 長方形です。
 	public static boolean check(int[][] coo) {
 		for (int i = 0; i < 4; i++) {
 			if (!check2(coo[i], coo[(i + 1) % 4], coo[(i + 2) % 4])) {
@@ -67,7 +67,7 @@ public class C_2 {
 		return true;
 	}
 
-	//ないせきがぜろ;
+	// ないせきがぜろ;
 	public static boolean check2(int[] coo1, int[] coo2, int[] coo3) {
 		int result = 0;
 

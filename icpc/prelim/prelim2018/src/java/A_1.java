@@ -5,16 +5,16 @@ public class A_1 {
 	public static void main(String[] args) {
 		Scanner sc = new Scanner(System.in);
 
-		//二分探索を使用(配列の要素が大きくないため、意味はない)
+		// 二分探索を使用(配列の要素が大きくないため、意味はない)
 		while (true) {
 			// input
-			int n = Integer.parseInt(sc.next()); //要素数
+			int n = Integer.parseInt(sc.next()); // 要素数
 			if (n == 0) {
 				sc.close();
 				return;
 			}
-			Integer[] a = new Integer[n]; //所得
-			int average = 0;    //所得の平均
+			Integer[] a = new Integer[n]; // 所得
+			int average = 0;    // 所得の平均
 			for (int i = 0; i < n; i++) {
 				a[i] = Integer.parseInt(sc.next());
 				average += a[i];
@@ -22,7 +22,7 @@ public class A_1 {
 
 			// solves
 			average /= n;
-			Arrays.sort(a); //昇順にsort
+			Arrays.sort(a); // 昇順にsort
 
 			/* 二分探索を行う
 			 * low = 0; high = n - 1; で初期化する。

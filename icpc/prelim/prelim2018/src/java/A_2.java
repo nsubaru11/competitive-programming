@@ -6,7 +6,7 @@ public class A_2 {
 
 		Scanner sc = new Scanner(System.in);
 
-		//配列の中で平均以下の値をカウントする
+		// 配列の中で平均以下の値をカウントする
 		while (true) {
 			// input
 			int n = Integer.parseInt(sc.next());

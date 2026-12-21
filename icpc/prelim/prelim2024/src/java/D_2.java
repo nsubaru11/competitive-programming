@@ -15,15 +15,15 @@ public class D_2 {
 				sc.close();
 				return;
 			}
-			int a = sc.nextInt();    //出発地点x座標
-			int b = sc.nextInt();    //出発地点y座標
-			d = sc.nextLong();    //移動距離
-			HashMap<Integer, TreeSet<Integer>> x_y = new HashMap<>();    //障害物のx座標からy座標への写像
-			HashMap<Integer, TreeSet<Integer>> y_x = new HashMap<>();    //障害物のy座標からx座標への写像
+			int a = sc.nextInt();    // 出発地点x座標
+			int b = sc.nextInt();    // 出発地点y座標
+			d = sc.nextLong();    // 移動距離
+			HashMap<Integer, TreeSet<Integer>> x_y = new HashMap<>();    // 障害物のx座標からy座標への写像
+			HashMap<Integer, TreeSet<Integer>> y_x = new HashMap<>();    // 障害物のy座標からx座標への写像
 			for (int i = 0; i < n; i++) {
 				int x = sc.nextInt();
 				int y = sc.nextInt();
-				//x -> y
+				// x -> y
 				if (x_y.get(x) == null) {
 					TreeSet<Integer> yy = new TreeSet<>();
 					yy.add(y);
@@ -33,7 +33,7 @@ public class D_2 {
 					yy.add(y);
 					x_y.put(x, yy);
 				}
-				//y -> x
+				// y -> x
 				if (y_x.get(y) == null) {
 					TreeSet<Integer> xx = new TreeSet<>();
 					xx.add(x);
