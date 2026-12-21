@@ -58,7 +58,7 @@ IDEは、これらのモジュールとJUnitなどのライブラリの定義を
 | library.test | library/java/test | library.main、JUnit                     |
 
 - リンクは、Gradleツールウィンドウ（右端の象のアイコン）の+（Link Gradle Project）で、library/java/build.gradle.ktsを選んで行います。モジュールがおかしくなったときは、libraryを右クリックしてUnlink Gradle Projectを選び、リンクし直します。
-- AtCoderのコンテストのモジュール、ルートのモジュール、toolsのモジュールは、library.mainに依存します。解答から`lib.*`をimportできるのはこの依存によります。ICPCのモジュールは、libを使う場合に依存を入れます。AOJ（JDK 11）・paiza（JDK 18）・Codeforces（JDK 21）のモジュールは、JDK 24のlibraryをビルドできないため依存しません。
+- AtCoderのコンテストのモジュール、yukicoderのモジュール、ルートのモジュール、toolsのモジュールは、library.mainに依存します。解答から`lib.*`をimportできるのはこの依存によります。ICPCのモジュールは、libを使う場合に依存を入れます。AOJ（JDK 11）・paiza（JDK 18）・Codeforces（JDK 21）のモジュールは、JDK 24のlibraryをビルドできないため依存しません。
 - JUnitなどの依存のバージョンは、library/javaの`gradle/libs.versions.toml`で決まります。IDE側にバージョンを書きません。
 - build.gradle.ktsやlibs.versions.tomlを変えたら、Gradleツールウィンドウ（右端の象のアイコン）のReload All Gradle Projectsで読み込み直します。
 - Settings → Build, Execution, Deployment → Build Tools → Gradleで、Gradle JVMをProject SDK（jdk24.0.2）、Build and run usingとRun tests usingを「IntelliJ IDEA」にします。リンクし直すと既定値（Gradle）に戻るため、設定し直します。コマンドラインのgradlewはJAVA_HOMEのJDKで動きます。
@@ -124,7 +124,7 @@ Argumentsは次の形にします。`<コマンド>` と `<引数>` は下の表
 
 言語は指定しません。指定すると、ほかの言語の解答をテスト・提出できなくなります。Runコンソールでも色を出すため、`FORCE_COLOR=1` をこのcmdの子プロセスだけに設定します。空でない `NO_COLOR` が設定されている場合は無色になります。
 
-IDEAには、AtCoderのモジュールを作る「CP: AtCoderモジュール作成」（scripts/new-atcoder-module.py）も登録します。
+IDEAには「CP: AtCoderモジュール作成」（scripts/new-atcoder-module.py）と「CP: yukicoderモジュール作成」（scripts/new-yukicoder-module.py）も登録します。
 
 PyCharmの「CP Python」は、現在のファイルをWSLのCPython・PyPy・Codonで実行します。XML内の `{WSL_HOME}` は、同期のときにWSL（Ubuntu）のホームへ置き換えます。
 
@@ -134,14 +134,22 @@ PyCharmの「CP Python」は、現在のファイルをWSLのCPython・PyPy・Co
 - IDEA：.ide/ideaを開きます。新しいAtCoderのJavaモジュールは、リポジトリのルートで`python scripts/new-atcoder-module.py abc484`のように用意します。引数を省略すると、モジュール名の入力を求めます。モジュール名は大文字で入力しても構いません。
 - スクリプトはフォルダの実態を優先します。コンテストのフォルダ、`src/java`、source root付きの`.iml`のうち、無いものだけを作り、既にあるものは上書きせずに使います。そのうえで、.ide/idea/.idea/modules.xmlに登録が無ければ登録します。フォルダが別の場所へ移っていて古い登録が残っている場合や、`src/java`が無いのに登録が残っている場合は、その登録を一度消して登録し直します。IDEAに登録が反映されない場合は、プロジェクトを再読み込みします。
 - 置き場所は、`abc`・`arc`・`agc`・`awc`・`ahc`ならコンテスト番号から50回ごとのフォルダ（1回目から始まり、例：abc484は`atcoder/abc/451-500`）、それ以外は`atcoder/other`です。数値prefixのコンテスト名は、AWCを4桁、その他を3桁にそろえます。Javaファイルは`src/java`でIDEAのFile → New → Java Classから作成し、IDEAのテンプレートを使います。
-- AtCoder以外（ICPC、AOJ、paiza、Codeforces）の新しいコンテストのモジュールは、.ide/idea/.idea/modules.xmlへ手動で登録します。パスは$PROJECT_DIR$/../../から始めます。
-- JDK 24を使うモジュール（AtCoder、ICPC）は、JDKをプロジェクト設定から継承します（`<orderEntry type="inheritedJdk" />`）。libを使うモジュールには、依存として`<orderEntry type="module" module-name="library.main" />`を入れます。AtCoderのモジュールはスクリプトがどちらも入れます。AOJ・paiza・Codeforcesのモジュールは言語レベルがJDK 24より低いため、JDKを明示し、libへの依存も入れません。
+- ICPC、AOJ、paiza、Codeforcesの新しいコンテストのモジュールは、.ide/idea/.idea/modules.xmlへ手動で登録します。パスは$PROJECT_DIR$/../../から始めます。
+- JDK 24を使うモジュール（AtCoder、yukicoder、ICPC）は、JDKをプロジェクト設定から継承します（`<orderEntry type="inheritedJdk" />`）。libを使うモジュールには、依存として`<orderEntry type="module" module-name="library.main" />`を入れます。AtCoderとyukicoderのモジュールはスクリプトがどちらも入れます。AOJ・paiza・Codeforcesのモジュールは言語レベルがJDK 24より低いため、JDKを明示し、libへの依存も入れません。
 - CLion：.ide/clionを開き、CMakeの設定を[CMAKE_SETUP.md](CMAKE_SETUP.md)の表と照らし合わせます。
 - CLion：EditorConfigプラグイン（JetBrains公式）を入れます。IDEAとPyCharmには同梱されているが、CLionには入っていないため、入れないと.editorconfigが無視されます。Settings → Plugins → MarketplaceでEditorConfigを検索してInstallし、IDEを再起動します。導入後、PythonやCMakeのファイルを開き、右下の字下げ表示が「Tab」になることを確かめます。
 - PyCharm：.ide/pycharmを開きます。pyproject.tomlからプロジェクト構成を自動生成するWorkspaceモードは無効にします。.ide/pycharm/.idea/pyProjectModel.xmlのusePyprojectTomlをfalseにします。Settings → Project Structureの切り替えと同じ設定です。有効にすると、モジュールが作り直されて除外設定が失われることがあり、パッケージの導入やpyproject.tomlへの追記も自動で提案されます。
 
 - [PyCharm: Workspaces and monorepos](https://www.jetbrains.com/help/pycharm/python-workspaces.html)
 - [CLion: Change project root](https://www.jetbrains.com/help/clion/change-project-root-directory.html)
+
+## yukicoderの問題番号とJavaモジュール
+
+問題番号1から50問ごとに、`yukicoder/0001-0050`、`yukicoder/0051-0100` のように1つのモジュールにまとめます。範囲は最低4桁にそろえ、ファイル名とクラス名にはゼロ埋めせずに `No` と問題番号を使います。
+
+1. ルートで `python scripts/new-yukicoder-module.py 3843` を実行します。IDEAの「CP: yukicoderモジュール作成」からも入力できます。`No3843` や `https://yukicoder.me/problems/no/3843` も使えます。`/problems/3843` の数字は内部IDなので使えません。
+2. スクリプトが `yukicoder/3801-3850/src/java` と `yukicoder-3801-3850.iml` を用意し、IDEAに登録します。同じ範囲では既存のモジュールを使います。
+3. IDEAでその `src/java` を選び、File → New → Java Classから `No3843` を作成します。スクリプトは解答ファイルを作成・変更しません。
 
 ## AtCoderのコンテスト名と教材のファイル名
 

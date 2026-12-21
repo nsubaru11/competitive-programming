@@ -48,4 +48,13 @@
       <option name="WORKING_DIRECTORY" value="$ProjectFileDir$/../.."/>
     </exec>
   </tool>
+  <tool name="CP: yukicoderモジュール作成" showInMainMenu="false" showInEditor="false" showInProject="false"
+        showInSearchPopup="false" disabled="false" useConsole="true" showConsoleOnStdOut="false"
+        showConsoleOnStdErr="false" synchronizeAfterRun="true">
+    <exec>
+      <option name="COMMAND" value="C:\Windows\System32\cmd.exe"/>
+      <option name="PARAMETERS" value="/d /e:on /v:off /c .venv\Scripts\python.exe scripts\new-yukicoder-module.py"/>
+      <option name="WORKING_DIRECTORY" value="$ProjectFileDir$/../.."/>
+    </exec>
+  </tool>
 </toolSet>
