@@ -26,6 +26,9 @@ insert_final_newline = false
 
 [*.java]
 ij_continuation_indent_size = 8
+ij_java_line_comment_at_first_column = false
+ij_java_line_comment_add_space = true
+ij_java_block_comment_at_first_column = false
 ij_java_use_single_class_imports = false
 ij_java_class_count_to_use_import_on_demand = 1
 ij_java_names_count_to_use_import_on_demand = 1
@@ -52,13 +55,38 @@ ij_python_align_multiline_imports = false
 ij_python_align_collections_and_comprehensions = false
 
 [*.{js,mjs,cjs,jsx}]
+max_line_length = off
+ij_javascript_object_literal_wrap = off
+ij_javascript_variable_declaration_wrap = off
+ij_javascript_call_parameters_wrap = off
+ij_javascript_method_parameters_wrap = off
+ij_javascript_binary_operation_wrap = off
+ij_javascript_assignment_wrap = off
+ij_javascript_ternary_operation_wrap = off
+ij_javascript_array_initializer_wrap = off
+ij_javascript_method_call_chain_wrap = off
+ij_javascript_keep_simple_blocks_in_one_line = true
+ij_javascript_keep_simple_methods_in_one_line = true
 ij_javascript_blank_lines_around_function = 1
 ij_javascript_blank_lines_around_method = 1
 ij_javascript_keep_blank_lines_in_code = 1
 ij_javascript_keep_indents_on_empty_lines = false
 
 [*.{ts,tsx,mts,cts}]
+max_line_length = off
 ij_typescript_spaces_within_object_type_braces = false
+ij_typescript_object_literal_wrap = off
+ij_typescript_object_types_wrap = off
+ij_typescript_enum_constants_wrap = off
+ij_typescript_union_types_wrap = off
+ij_typescript_variable_declaration_wrap = off
+ij_typescript_call_parameters_wrap = off
+ij_typescript_method_parameters_wrap = off
+ij_typescript_binary_operation_wrap = off
+ij_typescript_assignment_wrap = off
+ij_typescript_ternary_operation_wrap = off
+ij_typescript_array_initializer_wrap = off
+ij_typescript_method_call_chain_wrap = off
 ij_typescript_blank_lines_around_function = 1
 ij_typescript_blank_lines_around_method = 1
 ij_typescript_keep_blank_lines_in_code = 1
