@@ -2,7 +2,7 @@ import os
 from pathlib import Path
 import sys
 
-SITES = ("atcoder", "aoj", "codeforces", "icpc", "paiza")
+SITES = ("atcoder", "aoj", "codeforces", "icpc", "paiza", "yukicoder")
 
 def cpp_directories(root):
 	result = []

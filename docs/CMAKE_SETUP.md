@@ -40,6 +40,7 @@ C++フォルダの探索は構成時だけ行い、毎回リポジトリ全体�
 | ICPC JAG   | icpc/jag/prelim/jagprelim2025/src/cpp/A.cpp | icpc_jagprelim2025_A           |
 | paiza      | paiza/skill-check/a/src/cpp/A060.cpp        | paiza_skill_check_A060         |
 | paiza      | paiza/level-up/binary-search/src/cpp/A.cpp  | paiza_level_up_binary_search_A |
+| yukicoder  | yukicoder/3801-3850/src/cpp/No3843.cpp      | yukicoder_3801_3850_No3843     |
 
 - AtCoderのabc・agc・ahc・arc・awcは、末尾が同じ分類名と数字からなるコンテスト名の場合、分類と番号範囲を省きます。other直下のコンテストはotherを省きます。
 - Codeforcesはroundと数字からなるコンテスト名の場合、div1〜div4を省きます。

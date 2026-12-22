@@ -12,6 +12,7 @@ AtCoder基準のGCC 15.2.0を全サイトで共通利用します。
 | AOJ        | GNU C++23                 | C++23 / GCC 11.4.1の稼働情報                             |
 | paiza      | C++20                     | Clang 18.1.3 / C++20                                     |
 | ICPC       | GNU C++20を既定とします。 | 2026横浜地区大会の公開値。大会・年度によって異なります。 |
+| yukicoder  | GNU C++23                 | GCC 15.3.0 / C++23（2026-12-22確認）                     |
 
 言語規格を制限しても、GCC 15の標準ライブラリが古いGCCやClangと同じになるわけではありません。
 これはコンパイラを共通利用する方針上の差です。
@@ -35,4 +36,5 @@ GCCに問い合わせた標準ライブラリの場所を実行時検索パス�
 - [Codeforces：公開コンパイルコマンド](https://codeforces.com/blog/entry/121114)
 - [AOJ：System info](https://onlinejudge.u-aizu.ac.jp/system_info)
 - [paiza：言語環境](https://paiza.jp/guide/language)
+- [yukicoder：実行環境](https://yukicoder.me/help/environments)
 - [ICPC 2026横浜地区大会](https://icpc.jp/2026/regional/environment/compiler-options/)
