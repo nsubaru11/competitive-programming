@@ -2,20 +2,20 @@
 
 ファイル名がIDEのテンプレート名になります。IDEAへの同期は[IDE_SETUP.md](../../docs/IDE_SETUP.md#テンプレートと共通設定の同期)を参照してください。
 
-| ファイル       | IDEのテンプレート名       | 用途                                                     |
-|----------------|---------------------------|----------------------------------------------------------|
-| Class.java     | Class（標準のJavaクラス） | Java 24・AtCoderの解答                                   |
-| Class17.java   | Class17                   | Java 17以降の解答                                        |
-| AOJ.java       | AOJ                       | Java 11・標準Scanner/PrintWriter                         |
-| ICPC.java      | ICPC                      | Java 24・libのFastScanner/FastPrinterを使います。        |
-| Judge.java     | Judge                     | ライブラリの検証用。オンラインジャッジの問題を解きます。 |
-| Example.java   | Example                   | ライブラリの利用例。最小のmainクラス                     |
-| Test.java      | Test                      | ライブラリの単体テスト（JUnit Jupiter）                  |
-| Benchmark.java | Benchmark                 | ライブラリのマイクロベンチマーク（JMH）                  |
+| ファイル        | IDEのテンプレート名       | 用途                                                                         |
+|-----------------|---------------------------|------------------------------------------------------------------------------|
+| Class.java      | Class（標準のJavaクラス） | Java 24・AtCoderの解答                                                       |
+| Class17.java    | Class17                   | Java 17以降の解答                                                            |
+| StandardIO.java | StandardIO                | AOJ・Codeforcesの解答。Java 11で書け、標準のScanner・PrintWriterを使います。 |
+| ICPC.java       | ICPC                      | Java 24・libのFastScanner/FastPrinterを使います。                            |
+| Judge.java      | Judge                     | ライブラリの検証用。オンラインジャッジの問題を解きます。                     |
+| Example.java    | Example                   | ライブラリの利用例。最小のmainクラス                                         |
+| Test.java       | Test                      | ライブラリの単体テスト（JUnit Jupiter）                                      |
+| Benchmark.java  | Benchmark                 | ライブラリのマイクロベンチマーク（JMH）                                      |
 
 Classは標準の「Java Class」テンプレートを上書きするため、`File → New → Java Class` でこの雛形が使われます。
 
-Class・Class17・ICPC・Judgeは `lib.*` をimportします。libraryに依存できないモジュール（AOJ・paiza）では、importせず使う部分を解答へ貼り付けます。Codeforcesでは、`lib.io.compat17`の入出力を標準のScannerとPrintWriterに書き換えます。詳細は [LIBRARY_USAGE.md](../../docs/LIBRARY_USAGE.md#サイトごとの使い分け) を参照してください。
+Class・Class17・ICPC・Judgeは `lib.*` をimportします。libraryに依存できないモジュール（AOJ・paiza）では、importせず使う部分を解答へ貼り付けます。StandardIOは `lib.*` をimportしないので、Codeforcesでlibのクラスを使うときは、importを足します。詳細は [LIBRARY_USAGE.md](../../docs/LIBRARY_USAGE.md#サイトごとの使い分け) を参照してください。
 
 ## ライブラリのテスト用
 

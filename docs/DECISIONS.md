@@ -109,7 +109,7 @@
     - AOJ（言語レベル 11）と paiza（18）のモジュールは、library に依存するとビルドできないので、import せず lib のコードを貼り付ける。クラスは解答クラスの中の `private static` の入れ子にする。static メソッドだけのクラスは、使うメソッドだけを解答クラスへコピーする。
     - AOJ と paiza の入出力は、`lib.io` を使わず、標準の `Scanner` と `PrintWriter` にする。
     - C++ の自作ライブラリは解答へ貼り付ける。
-- 一部変更（2026-12-22）：Codeforces（言語レベル 21）のモジュールは、library に依存してよい。入出力は、`lib.io.compat17` のコードが大きすぎるので使わず、標準の `Scanner` と `PrintWriter` にする。ほかのクラスは import してよい。以前は library に依存せず、`lib.io.compat17` を貼り付けていた。
+- 一部変更（2026-12-22）：Codeforces（言語レベル 21）のモジュールは、library に依存してよい。入出力は、`lib.io.compat17` のコードが大きすぎるので使わず、標準の `Scanner` と `PrintWriter` にする。ほかのクラスは import してよい。テンプレートは AOJ と同じ `StandardIO`（旧 `AOJ`）を使う。以前は library に依存せず、`lib.io.compat17` を貼り付けていた。
 - 詳細は [LIBRARY_USAGE.md](LIBRARY_USAGE.md)。
 
 ### L-02 ライブラリの構成
