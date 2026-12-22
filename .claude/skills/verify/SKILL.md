@@ -27,7 +27,7 @@ description: "変更した場所ごとの検証コマンドの一覧。Java の�
 
 ## C++
 
-`library/cpp` を、CLion 付属の `g++`・`cmake`・`ninja`（`%LOCALAPPDATA%\Programs\CLion 2\bin`）でビルドする。構成は [CMAKE_SETUP.md](../../../docs/CMAKE_SETUP.md) にある。
+`library/cpp` を、CLion 付属の `g++`・`ninja`（`%LOCALAPPDATA%\Programs\CLion 2\bin`）と `cmake`（`%LOCALAPPDATA%\Programs\CLion 2\plugins\cmake\bin`）でビルドする。構成は [CMAKE_SETUP.md](../../../docs/CMAKE_SETUP.md) にある。
 
 ## Python
 

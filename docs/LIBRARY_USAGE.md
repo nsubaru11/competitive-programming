@@ -28,7 +28,7 @@ tools/local-runner/bin/lr.cmd setheader java templates/header/java.txt
 
 ## サイトごとの使い分け
 
-JDK 24のモジュール（AtCoder・ICPC）では、通常のJavaと同じように、`import lib.ds.unionfind.UnionFind;`や`import lib.io.*;`の形でimportします。実際の解答例は[ABC040 D](../atcoder/abc/001-050/abc040/src/java/D.java)を参照してください。
+JDK 24のモジュール（AtCoder・yukicoder・ICPC）では、通常のJavaと同じように、`import lib.ds.unionfind.UnionFind;`や`import lib.io.*;`の形でimportします。実際の解答例は[ABC040 D](../atcoder/abc/001-050/abc040/src/java/D.java)を参照してください。
 
 言語レベルが24より低いモジュール（AOJ=11、paiza=18、Codeforces=21）はlibraryに依存できないため、importせずにライブラリのコードを解答へ貼り付けます。クラスは解答クラスの中の`private static`の入れ子クラスにします。staticメソッドだけのクラスは、使うメソッドだけを解答クラスへコピーします。Java 11で使えない記法は書き換えます。CodeforcesではJava 17互換の`lib.io.compat17`を貼ります。AOJ・paizaの入出力は、libraryを使わず標準のScannerとPrintWriterを使います。
 

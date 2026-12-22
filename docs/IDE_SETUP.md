@@ -39,7 +39,7 @@ IDEは既存のファイルを開いたときの改行コードで保存し続�
 
 1. .ide/<IDE名>を作り、IDEで開いてから閉じます。
 2. リポジトリのルートを対象にします。方法はIDEによって違います。
-    - WebStorm・PyCharm・PhpStormなど：モジュール（.ide/<IDE名>/.ideaの.iml）を1つだけ登録し、対象を`$MODULE_DIR$/../..`にします。.ide・.idea・.venv・outと、`cmake-build-*`・`__pycache__`は除外します。WebStormはnode_modulesを自動で扱うため、除外に書きません。
+    - WebStorm・PyCharm・PhpStormなど：モジュール（.ide/<IDE名>/.ideaの.iml）を1つだけ登録し、対象を`$MODULE_DIR$/../..`にします。.ide・.idea・.venv・outと、`cmake-build-*`・`__pycache__`・`.tsbuild`は除外します。WebStormはnode_modulesを自動で扱うため、除外に書きません。
     - CLion・RustRoverなど：ビルドの定義からプロジェクトを作るため、.ide/<IDE名>に入口のファイルを置きます。CLionはCMakeLists.txt、RustRoverはCargo.tomlです。Cargo.tomlからは、.ideの外にある解答を相対パスで指定できます（RustRoverでの動作は未検証）。
 3. Settings → Version Control → Directory Mappingsに、ルートと3つのsubmodule（library/cpp・library/java・tools）を登録します。
 4. .ide/clion/.idea/misc.xmlのexcludeRootsに、.ide/<IDE名>を足します。CLionはCMakeの入口が.ide/clionにあり、.ide全体を除外できないためです。
