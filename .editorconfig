@@ -112,6 +112,10 @@ ij_powershell_special_else_if_treatment = false
 ij_powershell_catch_on_new_line = false
 ij_powershell_finally_on_new_line = false
 
+# HTMLの長い行は折り返さない。折り返すと、文の途中の空白で改行され、差分が読みにくくなる。
+[*.html]
+max_line_length = off
+
 # YAMLのインデントと、Markdownのリスト・コードブロックはスペースで管理する。
 [{.clang-format,*.{yml,yaml,md}}]
 indent_style = space
@@ -129,7 +133,8 @@ ij_formatter_enabled = false
 trim_trailing_whitespace = false
 
 # Markdownの整形は、表をそろえることと見出しの前後に空行を1行置くことだけにする。
-# 長い行の折り返し、空白の詰め、段落・リスト・コードブロックの前後の空行には手を加えない。
+# 長い行の折り返し、空白の詰め、段落の間の空行には手を加えない。
+# リスト・表・コードブロックの前後は、2行以上続く空行だけを1行に減らす。
 [*.md]
 max_line_length = off
 ij_markdown_wrap_text_if_long = false
@@ -140,7 +145,8 @@ ij_markdown_format_tables = true
 ij_markdown_min_lines_around_header = 1
 ij_markdown_max_lines_around_header = 1
 ij_markdown_min_lines_around_block_elements = 0
-ij_markdown_max_lines_around_block_elements = 99
+# 番号付きリストと箇条書きが隣り合うと、IDEはこの行数の空行を必ず入れる。大きな値にすると、その分の空行が増える。
+ij_markdown_max_lines_around_block_elements = 1
 ij_markdown_min_lines_between_paragraphs = 1
 ij_markdown_max_lines_between_paragraphs = 99
 ij_markdown_force_one_space_between_words = false
