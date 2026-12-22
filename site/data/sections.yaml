@@ -1,0 +1,22 @@
+# トップページの検索の下に並べる項目。links の先頭は、目立つボタンになる
+- title: 関連するサイト
+  items:
+    - id: tools
+      name: 補助ツール
+      kind: サイト
+      summary: 解答の実行と提出を助けるツールと、記録を振り返るツールです。
+      links:
+        - {label: サイトを開く, href: https://nsubaru11.github.io/competitive-programming-tools/}
+        - {label: GitHub, href: https://github.com/nsubaru11/competitive-programming-tools}
+    - id: java-library
+      name: Java のライブラリ
+      kind: GitHub
+      summary: 解答で使っている、アルゴリズムとデータ構造を Java で実装したクラスです。
+      links:
+        - {label: GitHub で開く, href: https://github.com/nsubaru11/competitive-programming-java-library}
+    - id: cpp-library
+      name: C++ のライブラリ
+      kind: GitHub
+      summary: アルゴリズムとデータ構造を C++ で実装したヘッダーです。
+      links:
+        - {label: GitHub で開く, href: https://github.com/nsubaru11/competitive-programming-cpp-library}

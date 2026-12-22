@@ -1,0 +1,9 @@
+{
+	"extends": "../../tsconfig.layer.json",
+	"compilerOptions": {
+		"lib": ["ES2024", "DOM", "DOM.Iterable"],
+		"types": ["../../../tools/site/node_modules/bun-types"]
+	},
+	"include": ["./**/*.ts", "../data.ts"],
+	"references": [{"path": "../domain"}, {"path": ".."}]
+}

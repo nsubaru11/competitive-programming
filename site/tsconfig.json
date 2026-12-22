@@ -1,0 +1,8 @@
+{
+	"files": [],
+	"references": [
+		{"path": "search/domain"},
+		{"path": "search"},
+		{"path": "search/tests"}
+	]
+}

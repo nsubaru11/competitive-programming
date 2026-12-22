@@ -1,0 +1,7 @@
+{
+	"extends": "../tools/site/tsconfig.layer.json",
+	"compilerOptions": {
+		"rootDir": "${configDir}/..",
+		"outDir": "${configDir}/.tsbuild"
+	}
+}

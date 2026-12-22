@@ -1,0 +1,11 @@
+# サイト全体の設定。href と folder は、リポジトリのルートからのパスか URL で書く
+name: Competitive Programming
+heading: 競技プログラミングの解答
+description: AtCoder などの問題を解いたコードを、問題の名前とコードの中身から探せます。
+url: https://nsubaru11.github.io/competitive-programming/
+repository: https://github.com/nsubaru11/competitive-programming
+# トップページで動く検索
+app: {folder: site/search, connect: []}
+footer:
+  - {label: ソースコード, href: https://github.com/nsubaru11/competitive-programming}
+  - {label: 外部との通信, href: site/data/top.md#外部との通信}
