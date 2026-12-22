@@ -41,4 +41,4 @@ description: "変更した場所ごとの検証コマンドの一覧。Java の�
 - Bash のヒアドキュメントは、バックスラッシュを変換し、日本語を含むと失敗することがある。一括編集のスクリプトは、Write で作って実行する。
 - Git Bash から `wsl.exe` を呼ぶと、`/mnt/c/...` が Windows のパスに書き換わり、`$変数` も消える。スクリプトを一時フォルダに Write し、PowerShell から `wsl.exe -- bash "<パス>"` で実行する。
 - `tools` の `node_modules` は、ワークスペースの解決に必要。消すとランナーが動かない（`bun install` で戻す）。
-- 新しいコンテストの IDEA のモジュール登録は手動（`.ide/idea/.idea/modules.xml`）。別の環境では、`.ide/idea/.idea/misc.xml` の `<output url="file://$PROJECT_DIR$/../../out" />` も要る。
+- 新しいコンテストの IDEA のモジュールは、AtCoder なら `scripts/new-atcoder-module.py`、yukicoder なら `scripts/new-yukicoder-module.py` で登録する。ICPC、AOJ、paiza、Codeforces は手動で登録する（`.ide/idea/.idea/modules.xml`）。別の環境では、`.ide/idea/.idea/misc.xml` の `<output url="file://$PROJECT_DIR$/../../out" />` も要る。

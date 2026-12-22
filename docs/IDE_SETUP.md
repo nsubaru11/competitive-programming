@@ -4,14 +4,15 @@ JetBrains の IDE では、`.ide` 内にある各 IDE 用のフォルダを開�
 プロジェクト設定（.idea）がIDEごとに分かれるため、同時に開いても設定を上書きし合いません。
 どの IDE でもプロジェクトツリーにリポジトリ全体が表示され、同じソースを編集できます。
 
-| IDE     | 開くフォルダ | プロジェクト名          | 担当                      |
-|---------|--------------|-------------------------|---------------------------|
-| IDEA    | .ide/idea    | competitive-programming | Java、tools、library/java |
-| CLion   | .ide/clion   | competitive-programming | C++（CMake）              |
-| PyCharm | .ide/pycharm | competitive-programming | Python                    |
+| IDE      | 開くフォルダ  | プロジェクト名          | 担当                            |
+|----------|---------------|-------------------------|---------------------------------|
+| IDEA     | .ide/idea     | competitive-programming | Java、library/java、toolsのJava |
+| CLion    | .ide/clion    | competitive-programming | C++（CMake）                    |
+| PyCharm  | .ide/pycharm  | competitive-programming | Python                          |
+| WebStorm | .ide/webstorm | competitive-programming | toolsのTypeScript               |
 
 ルートを IDE で開くと、そこに `.idea` が作られます。作られた場合はIDEを閉じてから削除します。他のIDEの設定には影響しません。
-ほかのIDEを使う場合は、.ide/<IDE名>を作り、そこからリポジトリのルートを対象にします。
+ほかのIDEを使う場合は、[IDEを追加する手順](#ideを追加する手順)に従います。
 
 ## 各フォルダの中身
 
@@ -24,12 +25,27 @@ JetBrains の IDE では、`.ide` 内にある各 IDE 用のフォルダを開�
 | .ide/clion/.idea/                     | CLionの設定。CMakeのプロファイル、プロジェクトのルート、除外フォルダ                              | 管理外   |
 | .ide/clion/cmake-build-wsl-*/         | C++のビルド結果                                                                                   | 管理外   |
 | .ide/pycharm/.idea/                   | PyCharmの設定。Python SDK（.venv）、リポジトリ全体を対象にするモジュール                          | 管理外   |
+| .ide/webstorm/.idea/                  | WebStormの設定。リポジトリ全体を対象にするWeb用のモジュール                                       | 管理外   |
 
 コンテストごとのJavaモジュール（*.iml）は、各コンテストのフォルダに置きます。
 codeStyles・inspectionProfiles・scopes・dictionariesは、各.ideaに同じ内容を置きます。IDEで変更しても、他のIDEへは自動で反映されません。
 
 改行コードはLFにそろえます（.bat・.cmd・.ps1だけCRLF）。.editorconfigのend_of_lineは、IDEで新しく作るファイルには効きません。そのため、codeStylesのLine separatorを「Unix and macOS (\n)」にしています（Settings → Editor → Code Style → Line separator）。
 IDEは既存のファイルを開いたときの改行コードで保存し続けます。CRLFのファイルがあれば、ステータスバーの改行コードの表示か、File → File Properties → Line Separatorsで変えます。フォルダを選ぶと配下のファイルをまとめて変えられます。
+
+## IDEを追加する手順
+
+ほかのIDEの.ideaを丸ごとコピーしないでください。Javaのモジュール一覧や実行履歴など、そのIDEで使わない設定まで入り、元のIDEとの内容のずれも残ります。
+
+1. .ide/<IDE名>を作り、IDEで開いてから閉じます。
+2. リポジトリのルートを対象にします。方法はIDEによって違います。
+    - WebStorm・PyCharm・PhpStormなど：モジュール（.ide/<IDE名>/.ideaの.iml）を1つだけ登録し、対象を`$MODULE_DIR$/../..`にします。.ide・.idea・.venv・outと、`cmake-build-*`・`__pycache__`は除外します。WebStormはnode_modulesを自動で扱うため、除外に書きません。
+    - CLion・RustRoverなど：ビルドの定義からプロジェクトを作るため、.ide/<IDE名>に入口のファイルを置きます。CLionはCMakeLists.txt、RustRoverはCargo.tomlです。Cargo.tomlからは、.ideの外にある解答を相対パスで指定できます（RustRoverでの動作は未検証）。
+3. Settings → Version Control → Directory Mappingsに、ルートと3つのsubmodule（library/cpp・library/java・tools）を登録します。
+4. .ide/clion/.idea/misc.xmlのexcludeRootsに、.ide/<IDE名>を足します。CLionはCMakeの入口が.ide/clionにあり、.ide全体を除外できないためです。
+5. scripts/jetbrains_ides.pyの一覧に無いIDEなら、1行足します。ファイルテンプレートを同期する場合は、templatesのフォルダ名も指定します。External Toolsを同期する場合は、jetbrains/external-tools/<IDE名>を作ります。
+6. IDEをすべて閉じて、[scripts/sync-jetbrains.py](#テンプレートと共通設定の同期)を実行します。codeStylesなどの共通設定がコピーされます。
+7. この文書の2つの表に、追加したIDEの行を足します。
 
 ## コード整形の方針
 
@@ -76,6 +92,7 @@ scripts/sync-jetbrains.pyが、次の4つをまとめて同期します。通常
 | Live Template        | jetbrains/live-templates                                              | IDEAの最新バージョンの設定（templates）                                |
 | External Tools       | jetbrains/external-tools/<idea・clion・pycharm>                       | 各IDEの最新バージョンの設定（tools）                                   |
 
+- 対象のIDEと、テンプレートのフォルダとの対応は、scripts/jetbrains_ides.pyにまとめています。
 - テンプレートはフォルダでIDEが決まり、ファイル名がテンプレート名になります。templates/javaのClass.javaだけはIDE標準のテンプレートを上書きするため、fileTemplates/internalに置きます。READMEとtemplates/headerは同期しません。
 - Java以外のテンプレートは、#や$を含む行をVelocityが解釈しないよう、そのまま出力される形に変換して書き込みます。
 - codeStyles・inspectionProfiles・scopesは.ide/ideaと同じ内容にそろえ、.ide/ideaにないファイルは削除します。コードスタイルなどはIntelliJ IDEAで変更してから同期します。
@@ -83,12 +100,12 @@ scripts/sync-jetbrains.pyが、次の4つをまとめて同期します。通常
 
 実行はリポジトリのルートで `.venv\Scripts\python.exe scripts\sync-jetbrains.py` とします。
 
-| オプション | 動作                                                                                                                                                                                                                                                     |
-|------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| --check    | 変更する内容を表示するだけで、書き込みません。変更があれば終了コード1                                                                                                                                                                                    |
-| --prune    | 同期元にないものを同期先から削除します。対象は、ファイルテンプレートと、Live TemplateのJava.xml・CP *.xml、External ToolsのCP *.xml・Competitive Programming.xmlです。IDEで自分で作ったファイルテンプレートも消えるため、先に--checkと併せて確認します。 |
-| --pull     | Live TemplateとExternal ToolsをIDEからリポジトリへ取り込みます。IDEが起動していても実行できます。ユーザーのホームのパスが残るファイルは取り込みません。                                                                                                  |
-| --force    | JetBrainsのIDEが起動していても書き込みます。通常は、起動中だと書き込まずに終了します。                                                                                                                                                                   |
+| オプション | 動作                                                                                                                                                                                                                                                                                |
+|------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| --check    | 変更する内容を表示するだけで、書き込みません。変更があれば終了コード1                                                                                                                                                                                                               |
+| --prune    | 同期元にないものを同期先から削除します。対象は、templatesのどの言語にも無いファイルテンプレートと、Live TemplateのJava.xml・CP *.xml、External ToolsのCP *.xml・Competitive Programming.xmlです。IDEで自分で作ったファイルテンプレートも消えるため、先に--checkと併せて確認します。 |
+| --pull     | Live TemplateとExternal ToolsをIDEからリポジトリへ取り込みます。IDEが起動していても実行できます。ユーザーのホームのパスが残るファイルは取り込みません。                                                                                                                             |
+| --force    | JetBrainsのIDEが起動していても書き込みます。通常は、起動中だと書き込まずに終了します。                                                                                                                                                                                              |
 
 IDEは起動中の設定を終了時に保存し直すため、IDEを閉じてから実行します。変更前の内容はout/jetbrains-sync-backup/backup.jsonに退避し、前回の退避は実行のたびに消します。
 
@@ -139,6 +156,7 @@ PyCharmの「CP Python」は、現在のファイルをWSLのCPython・PyPy・Co
 - CLion：.ide/clionを開き、CMakeの設定を[CMAKE_SETUP.md](CMAKE_SETUP.md)の表と照らし合わせます。
 - CLion：EditorConfigプラグイン（JetBrains公式）を入れます。IDEAとPyCharmには同梱されているが、CLionには入っていないため、入れないと.editorconfigが無視されます。Settings → Plugins → MarketplaceでEditorConfigを検索してInstallし、IDEを再起動します。導入後、PythonやCMakeのファイルを開き、右下の字下げ表示が「Tab」になることを確かめます。
 - PyCharm：.ide/pycharmを開きます。pyproject.tomlからプロジェクト構成を自動生成するWorkspaceモードは無効にします。.ide/pycharm/.idea/pyProjectModel.xmlのusePyprojectTomlをfalseにします。Settings → Project Structureの切り替えと同じ設定です。有効にすると、モジュールが作り直されて除外設定が失われることがあり、パッケージの導入やpyproject.tomlへの追記も自動で提案されます。
+- WebStorm：.ide/webstormを開きます。toolsはBunで動くため、Settings → Languages & Frameworks → JavaScript Runtimeで、ランタイムとパッケージマネージャーをBunにします。この設定はworkspace.xmlに保存され、リポジトリでは共有できません。
 
 - [PyCharm: Workspaces and monorepos](https://www.jetbrains.com/help/pycharm/python-workspaces.html)
 - [CLion: Change project root](https://www.jetbrains.com/help/clion/change-project-root-directory.html)
