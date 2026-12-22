@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 
+from jetbrains_ides import IDES
 from jetbrains_user_settings import pull_plan, push_plan
 
 REPO = Path(__file__).resolve().parents[1]
@@ -18,8 +19,6 @@ SETTINGS_SOURCE = IDE_ROOT / "idea/.idea"
 BACKUP_DIR = REPO / "out/jetbrains-sync-backup"
 DEFAULT_CONFIG_ROOT = Path.home() / "AppData/Roaming/JetBrains"
 
-# templates のフォルダと、そのテンプレートを使うIDE
-PRODUCTS = {"java": "IntelliJIdea", "python": "PyCharm", "cpp": "CLion"}
 # IDE標準のテンプレートを上書きするもの。fileTemplates/internal に置く
 INTERNAL = {"Class"}
 # .ide/idea/.idea と同じ内容にそろえるフォルダ
@@ -27,8 +26,6 @@ MIRRORED = ("codeStyles", "inspectionProfiles", "scopes")
 # 各IDEで追加した単語を失わないよう、全IDEの和集合をとる
 DICTIONARY = "dictionaries/project.xml"
 WORD = re.compile(r"<w>(.*?)</w>")
-PROCESSES = ("idea64.exe", "pycharm64.exe", "clion64.exe", "webstorm64.exe", "rustrover64.exe",
-	"goland64.exe", "phpstorm64.exe")
 
 def latest_config(config_root, product):
 	candidates = []
@@ -51,25 +48,31 @@ def template_content(path):
 		lines.append(line)
 	return "\n".join(lines).encode("utf-8")
 
+def template_sources(folder):
+	"""fileTemplates からの相対パスと、同期元のファイルの対応を返す。"""
+	result = {}
+	for source in sorted((TEMPLATES / folder).iterdir()):
+		if source.is_file() and source.name != "README.md":
+			result[Path("internal" if source.stem in INTERNAL else "") / source.name] = source
+	return result
+
 def template_plan(config_root, prune, notes):
 	result = {}
-	for folder, product in PRODUCTS.items():
+	sources = {ide.product: template_sources(ide.templates) for ide in IDES if ide.templates}
+	# Settings Sync がほかの言語のテンプレートも配るので、どの言語にも無いものだけを不要とみなす
+	known = set().union(*sources.values())
+	for product, found in sources.items():
 		directory = latest_config(config_root, product)
 		if directory is None:
 			notes.append(product + " の設定フォルダが見つからないため、テンプレートを同期しない")
 			continue
 		target_root = directory / "fileTemplates"
-		desired = {}
-		for source in sorted((TEMPLATES / folder).iterdir()):
-			if not source.is_file() or source.name == "README.md":
-				continue
-			name = ("internal/" if source.stem in INTERNAL else "") + source.name
-			desired[target_root / name] = template_content(source)
-		result.update(desired)
+		for name, source in found.items():
+			result[target_root / name] = template_content(source)
 		if prune:
 			# includes や code など、ほかのフォルダには触れない
 			for existing in [*target_root.glob("*"), *target_root.glob("internal/*")]:
-				if existing.is_file() and existing not in desired:
+				if existing.is_file() and existing.relative_to(target_root) not in known:
 					result[existing] = None
 	return result
 
@@ -106,7 +109,7 @@ def running_ides():
 		return []
 	output = subprocess.run(["tasklist", "/FO", "CSV", "/NH"], capture_output=True, text=True, errors="replace").stdout
 	names = {row[0].lower() for row in csv.reader(io.StringIO(output)) if row}
-	return [name for name in PROCESSES if name in names]
+	return [ide.process for ide in IDES if ide.process in names]
 
 def display(path):
 	for base, label in ((REPO, ""), (DEFAULT_CONFIG_ROOT, "<JetBrains>/")):

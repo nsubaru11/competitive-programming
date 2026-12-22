@@ -5,12 +5,13 @@ import subprocess
 import sys
 from xml.etree import ElementTree
 
+from jetbrains_ides import IDES
+
 SOURCE = Path(__file__).resolve().parents[1] / "jetbrains"
 LIVE_SOURCE = SOURCE / "live-templates"
 TOOLS_SOURCE = SOURCE / "external-tools"
 # Live Template は Java 向けだけなので、IDEA を正とする
 LIVE_PRODUCT = "IntelliJIdea"
-TOOL_PRODUCTS = {"idea": "IntelliJIdea", "clion": "CLion", "pycharm": "PyCharm"}
 # このリポジトリが管理するファイル名。ほかの名前のものには触れない
 LIVE_PATTERNS = ("Java.xml", "CP *.xml")
 TOOL_PATTERNS = ("CP *.xml", "Competitive Programming.xml")
@@ -59,8 +60,9 @@ def add(result, target, text):
 def folder_pairs(config_root, latest_config, notes):
 	"""(リポジトリのフォルダ, IDE のフォルダ, 管理するファイル名, 置き換えの要否) を返す。"""
 	targets = [(LIVE_SOURCE, LIVE_PRODUCT, "templates", LIVE_PATTERNS, False)]
-	targets += [(TOOLS_SOURCE / name, product, "tools", TOOL_PATTERNS, True)
-		for name, product in TOOL_PRODUCTS.items()]
+	# External Tools は、リポジトリにフォルダがある IDE だけを対象にする
+	targets += [(TOOLS_SOURCE / ide.folder, ide.product, "tools", TOOL_PATTERNS, True)
+		for ide in IDES if (TOOLS_SOURCE / ide.folder).is_dir()]
 	for source, product, subfolder, patterns, substitute in targets:
 		config = latest_config(config_root, product)
 		if config is None:
