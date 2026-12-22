@@ -74,7 +74,7 @@ IDEは、これらのモジュールとJUnitなどのライブラリの定義を
 | library.test | library/java/test | library.main、JUnit                     |
 
 - リンクは、Gradleツールウィンドウ（右端の象のアイコン）の+（Link Gradle Project）で、library/java/build.gradle.ktsを選んで行います。モジュールがおかしくなったときは、libraryを右クリックしてUnlink Gradle Projectを選び、リンクし直します。
-- AtCoderのコンテストのモジュール、yukicoderのモジュール、ルートのモジュール、toolsのモジュールは、library.mainに依存します。解答から`lib.*`をimportできるのはこの依存によります。ICPCのモジュールは、libを使う場合に依存を入れます。AOJ（JDK 11）・paiza（JDK 18）・Codeforces（JDK 21）のモジュールは、JDK 24のlibraryをビルドできないため依存しません。
+- AtCoderのコンテストのモジュール、yukicoderのモジュール、ルートのモジュール、toolsのモジュールは、library.mainに依存します。解答から`lib.*`をimportできるのはこの依存によります。ICPCとCodeforcesのモジュールは、libを使う場合に依存を入れます。AOJ（JDK 11）・paiza（JDK 18）のモジュールは、JDK 24のlibraryをビルドできないため依存しません。
 - JUnitなどの依存のバージョンは、library/javaの`gradle/libs.versions.toml`で決まります。IDE側にバージョンを書きません。
 - build.gradle.ktsやlibs.versions.tomlを変えたら、Gradleツールウィンドウ（右端の象のアイコン）のReload All Gradle Projectsで読み込み直します。
 - Settings → Build, Execution, Deployment → Build Tools → Gradleで、Gradle JVMをProject SDK（jdk24.0.2）、Build and run usingとRun tests usingを「IntelliJ IDEA」にします。リンクし直すと既定値（Gradle）に戻るため、設定し直します。コマンドラインのgradlewはJAVA_HOMEのJDKで動きます。
@@ -152,7 +152,7 @@ PyCharmの「CP Python」は、現在のファイルをWSLのCPython・PyPy・Co
 - スクリプトはフォルダの実態を優先します。コンテストのフォルダ、`src/java`、source root付きの`.iml`のうち、無いものだけを作り、既にあるものは上書きせずに使います。そのうえで、.ide/idea/.idea/modules.xmlに登録が無ければ登録します。フォルダが別の場所へ移っていて古い登録が残っている場合や、`src/java`が無いのに登録が残っている場合は、その登録を一度消して登録し直します。IDEAに登録が反映されない場合は、プロジェクトを再読み込みします。
 - 置き場所は、`abc`・`arc`・`agc`・`awc`・`ahc`ならコンテスト番号から50回ごとのフォルダ（1回目から始まり、例：abc484は`atcoder/abc/451-500`）、それ以外は`atcoder/other`です。数値prefixのコンテスト名は、AWCを4桁、その他を3桁にそろえます。Javaファイルは`src/java`でIDEAのFile → New → Java Classから作成し、IDEAのテンプレートを使います。
 - ICPC、AOJ、paiza、Codeforcesの新しいコンテストのモジュールは、.ide/idea/.idea/modules.xmlへ手動で登録します。パスは$PROJECT_DIR$/../../から始めます。
-- JDK 24を使うモジュール（AtCoder、yukicoder、ICPC）は、JDKをプロジェクト設定から継承します（`<orderEntry type="inheritedJdk" />`）。libを使うモジュールには、依存として`<orderEntry type="module" module-name="library.main" />`を入れます。AtCoderとyukicoderのモジュールはスクリプトがどちらも入れます。AOJ・paiza・Codeforcesのモジュールは言語レベルがJDK 24より低いため、JDKを明示し、libへの依存も入れません。
+- JDK 24を使うモジュール（AtCoder、yukicoder、ICPC）は、JDKをプロジェクト設定から継承します（`<orderEntry type="inheritedJdk" />`）。libを使うモジュールには、依存として`<orderEntry type="module" module-name="library.main" />`を入れます。AtCoderとyukicoderのモジュールはスクリプトがどちらも入れます。AOJ・paiza・Codeforcesのモジュールは言語レベルがJDK 24より低いため、JDKを明示します。AOJ・paizaにはlibへの依存を入れません。Codeforcesには入れられますが、JDK 21のままでは、libのクラスを使う解答をIDEAでビルドできません。
 - CLion：.ide/clionを開き、CMakeの設定を[CMAKE_SETUP.md](CMAKE_SETUP.md)の表と照らし合わせます。
 - CLion：EditorConfigプラグイン（JetBrains公式）を入れます。IDEAとPyCharmには同梱されているが、CLionには入っていないため、入れないと.editorconfigが無視されます。Settings → Plugins → MarketplaceでEditorConfigを検索してInstallし、IDEを再起動します。導入後、PythonやCMakeのファイルを開き、右下の字下げ表示が「Tab」になることを確かめます。
 - PyCharm：.ide/pycharmを開きます。pyproject.tomlからプロジェクト構成を自動生成するWorkspaceモードは無効にします。.ide/pycharm/.idea/pyProjectModel.xmlのusePyprojectTomlをfalseにします。Settings → Project Structureの切り替えと同じ設定です。有効にすると、モジュールが作り直されて除外設定が失われることがあり、パッケージの導入やpyproject.tomlへの追記も自動で提案されます。

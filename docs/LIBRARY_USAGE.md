@@ -30,7 +30,9 @@ tools/local-runner/bin/lr.cmd setheader java templates/header/java.txt
 
 JDK 24のモジュール（AtCoder・yukicoder・ICPC）では、通常のJavaと同じように、`import lib.ds.unionfind.UnionFind;`や`import lib.io.*;`の形でimportします。実際の解答例は[ABC040 D](../atcoder/abc/001-050/abc040/src/java/D.java)を参照してください。
 
-言語レベルが24より低いモジュール（AOJ=11、paiza=18、Codeforces=21）はlibraryに依存できないため、importせずにライブラリのコードを解答へ貼り付けます。クラスは解答クラスの中の`private static`の入れ子クラスにします。staticメソッドだけのクラスは、使うメソッドだけを解答クラスへコピーします。Java 11で使えない記法は書き換えます。CodeforcesではJava 17互換の`lib.io.compat17`を貼ります。AOJ・paizaの入出力は、libraryを使わず標準のScannerとPrintWriterを使います。
+Codeforces（言語レベル21）のモジュールでも、入出力以外のクラスをimportできます。入出力は、`lib.io.compat17`のコードが大きすぎるため使わず、標準のScannerとPrintWriterを使います。無名変数（`_`）を使うクラス（`lib.ds.map`の`IntPairIntMap`など4つと、`lib.ds.trie`の3つ。2026-12-22確認）は、Java 21ではコンパイルできません。
+
+AOJ（言語レベル11）とpaiza（18）のモジュールはlibraryに依存できないため、importせずにライブラリのコードを解答へ貼り付けます。クラスは解答クラスの中の`private static`の入れ子クラスにします。staticメソッドだけのクラスは、使うメソッドだけを解答クラスへコピーします。Java 11で使えない記法は書き換えます。入出力は、libraryを使わず標準のScannerとPrintWriterを使います。
 
 雛形は[templates/java/README.md](../templates/java/README.md)の表から選びます。IDEへの登録は[IDE_SETUP.md](IDE_SETUP.md#テンプレートと共通設定の同期)の同期で行います。`lib.*`に対して補完、定義ジャンプ、Find Usages、Renameが利用できます。
 

@@ -15,7 +15,7 @@
 
 Classは標準の「Java Class」テンプレートを上書きするため、`File → New → Java Class` でこの雛形が使われます。
 
-Class・Class17・ICPC・Judgeは `lib.*` をimportします。libraryに依存できないモジュール（AOJ・paiza・Codeforces）では、importせず使う部分を解答へ貼り付けます。詳細は [LIBRARY_USAGE.md](../../docs/LIBRARY_USAGE.md#サイトごとの使い分け) を参照してください。
+Class・Class17・ICPC・Judgeは `lib.*` をimportします。libraryに依存できないモジュール（AOJ・paiza）では、importせず使う部分を解答へ貼り付けます。Codeforcesでは、`lib.io.compat17`の入出力を標準のScannerとPrintWriterに書き換えます。詳細は [LIBRARY_USAGE.md](../../docs/LIBRARY_USAGE.md#サイトごとの使い分け) を参照してください。
 
 ## ライブラリのテスト用
 
