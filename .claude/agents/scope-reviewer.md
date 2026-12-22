@@ -30,7 +30,7 @@ hooks:
     - すべての差分：判断済みの事項（本体は `docs/DECISIONS.md`、`tools` は `tools/docs/DECISIONS.md`）
     - 本体の文書（`AGENTS.md`、`README.md`、`docs/`、`templates/*/README.md`）：`docs/WRITING_RULES.md`（表記、コードブロック、公開文書の規則）
     - README、Release の文、設定画面の説明：`docs/WRITING_RULES.md` の「読者と公開文書」
-    - `tools/userscripts/CpToolkit/`：`tools/userscripts/CpToolkit/DEVELOPMENT.md` の「版の付け方」
+    - `tools/userscripts/CpToolkit/`：`tools/userscripts/CpToolkit/DEVELOPMENT.md` の「バージョンの付け方」
     - 補助：作者の環境には、Claude のメモリ（`~/.claude/projects/<このリポジトリのフォルダ名>/memory/`、`MEMORY.md` が目次）もある。読めるときだけ、`frozen-decisions.md` などを補助に読む。読めなくても、報告に書くだけでよい。
 4. 追加・訂正を反映した依頼のうち、今回のコミットで扱う項目に不足があれば挙げる。除外された作業は不足に数えない。
 

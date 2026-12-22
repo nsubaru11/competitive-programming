@@ -35,7 +35,7 @@ description: "本体と submodule（tools、library/java、library/cpp）でコ�
 
 ## 4. CP Toolkit のバージョン
 
-`tools/userscripts/CpToolkit/dist/CpToolkit.user.js` が変わるコミットでは、[DEVELOPMENT.md](../../../tools/userscripts/CpToolkit/DEVELOPMENT.md) の「版の付け方」を読む。前回の push 以降でまだ上げていなければ、`meta.json` の `version` を上げてビルドし直す。上げない場合（動作が変わらない整形など）は、その理由をコミットメッセージに書く。
+`tools/userscripts/CpToolkit/dist/CpToolkit.user.js` が変わるコミットでは、[DEVELOPMENT.md](../../../tools/userscripts/CpToolkit/DEVELOPMENT.md) の「バージョンの付け方」を読む。前回の push 以降でまだ上げていなければ、`meta.json` の `version` を上げてビルドし直す。上げない場合（動作が変わらない整形など）は、その理由をコミットメッセージに書く。
 
 ## 5. コミットする
 
