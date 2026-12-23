@@ -1,6 +1,6 @@
 import {blocksOf, fullCode, lineCount, type CodeBlock} from "../domain/code";
 import {libraryQuery, phraseQuery} from "../domain/query";
-import type {Solution} from "../domain/solution";
+import type {SearchData, Solution} from "../domain/solution";
 import {codeView} from "./code-view";
 import {copyButton} from "./copy-button";
 import {h} from "./dom";
@@ -16,13 +16,13 @@ const FOLDED = {imports: "import など", shared: "テンプレートの共通�
 export type BodyOptions = {
 	/** コードの中で目立たせる言葉。 */
 	readonly words: readonly string[];
-	/** 索引の shared。 */
-	readonly shared: readonly string[];
+	readonly data: SearchData;
 	readonly highlighter: Highlighter;
 };
 
-function siteLink(href: string, label: string): HTMLElement {
-	return h("a", {class: "button", href, target: "_blank", rel: "noopener"}, label);
+/** ほかのサイトを、新しいタブで開くリンク。 */
+function siteLink(href: string, label: string, isButton = true): HTMLElement {
+	return h("a", {class: isButton && "button", href, target: "_blank", rel: "noopener"}, label);
 }
 
 /** ほかの解答を探すリンク。 */
@@ -30,9 +30,20 @@ function searchLink(query: string, label: string): HTMLElement {
 	return h("a", {href: hashOf({query})}, label);
 }
 
+/** 解答について分かっていることを並べた行。1つも無ければ null。 */
+function factsLine({difficulty, solved, libraries}: Solution, {guides}: SearchData): HTMLElement | null {
+	const guideLinks = libraries.filter(name => name in guides).map(name => siteLink(guides[name]!, name, false));
+	const facts: HTMLElement[] = [];
+	if (difficulty !== null) facts.push(h("span", {}, `難易度 ${difficulty}`));
+	if (solved !== "") facts.push(h("span", {}, `解いた日 ${solved}`));
+	if (guideLinks.length > 0) facts.push(h("span", {}, "ライブラリの説明：", ...guideLinks.flatMap((link, i) => i === 0 ? [link] : ["、", link])));
+	return facts.length === 0 ? null : h("p", {class: "facts"}, ...facts);
+}
+
 /** 開いた解答の中身。問題などへのリンク、分かっていること、コード、関連する解答へのリンクを並べる。 */
-export function solutionBody({path, contest, url, editorial, difficulty, solved, libraries, language, code}: Solution, {words, shared, highlighter}: BodyOptions): HTMLElement {
-	const facts = [difficulty === null ? "" : `難易度 ${difficulty}`, solved === "" ? "" : `解いた日 ${solved}`].filter(fact => fact !== "");
+export function solutionBody(solution: Solution, {words, data, highlighter}: BodyOptions): HTMLElement {
+	const {path, contest, url, editorial, libraries, language, code} = solution;
+	const {shared} = data;
 	const blockView = ({kind, text}: CodeBlock): HTMLElement => {
 		// 共通部分は検索の対象にしていないので、言葉を目立たせない
 		const createView = (): HTMLElement => codeView(text, language, kind === "shared" ? [] : words, highlighter);
@@ -44,7 +55,7 @@ export function solutionBody({path, contest, url, editorial, difficulty, solved,
 			editorial === "" ? null : siteLink(editorial, "解説を開く"),
 			siteLink(SOURCE + path.split("/").map(encodeURIComponent).join("/"), "GitHub で開く"),
 			copyButton("コードをコピー", () => fullCode(code, shared))),
-		facts.length === 0 ? null : h("p", {class: "facts"}, ...facts.map(fact => h("span", {}, fact))),
+		factsLine(solution, data),
 		h("div", {class: "code"}, ...blocksOf(code, shared).map(blockView)),
 		h("p", {class: "chips"},
 			searchLink(phraseQuery(contest), `${contest} の解答`),

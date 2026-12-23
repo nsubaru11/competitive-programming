@@ -1,5 +1,6 @@
 import type {Term} from "../domain/query";
 import type {Entry} from "../domain/search";
+import type {SearchData} from "../domain/solution";
 import {h} from "./dom";
 import {createHighlighter} from "./highlighter";
 import {solutionRow} from "./solution-row";
@@ -14,8 +15,7 @@ export interface SolutionList {
 	show(entries: readonly Entry[], terms: readonly Term[]): void;
 }
 
-/** shared は、索引の共通部分。 */
-export function createSolutionList(shared: readonly string[]): SolutionList {
+export function createSolutionList(data: SearchData): SolutionList {
 	const highlighter = createHighlighter();
 	const list = h("div", {class: "list"});
 	const more = h("button", {type: "button", class: "button more"});
@@ -24,7 +24,7 @@ export function createSolutionList(shared: readonly string[]): SolutionList {
 
 	const addRows = (): void => {
 		const shown = list.children.length;
-		list.append(...entries.slice(shown, shown + PAGE).map(entry => solutionRow(entry, {terms, shared, highlighter})));
+		list.append(...entries.slice(shown, shown + PAGE).map(entry => solutionRow(entry, {terms, data, highlighter})));
 		const rest = entries.length - list.children.length;
 		more.hidden = rest === 0;
 		more.textContent = `続きを表示（残り ${rest.toLocaleString()}件）`;

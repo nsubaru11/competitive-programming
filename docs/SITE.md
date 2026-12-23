@@ -15,8 +15,10 @@
 サイトは次の順に作る。
 
 1. `build-solution-index.py` が、Git で管理している解答と AtCoder Problems の一覧から、索引（`out/solution-index.json`）を作る。
-2. `tools/site` の処理が、`site/data/` と `site/search/` からページを作り、索引と一緒に並べる。索引の形は、`site/search/data.ts` が確かめる。
-3. ブラウザが索引を1回だけ読み、その中を検索する。検索した言葉は、どこにも送らない。
+2. `tools/site` の処理が、`site/data/` と `site/search/` からページを作る。検索の画面が読むデータは `site/search/data.ts` が作り、索引の形を確かめて、使ったライブラリの説明の URL を足す。
+3. ブラウザがデータを1回だけ読み、その中を検索する。検索した言葉は、どこにも送らない。
+
+説明の URL は、submodule の `library/java` のサイトを作り、そのクラスの一覧から読む。一覧に無いクラスには、リンクを付けない。Java のライブラリで説明の場所が変わったときは、`library/java` の参照を更新して公開するまで、古い場所へのリンクが残る。
 
 ## 手元での表示
 
@@ -38,12 +40,12 @@ submodule を取得し、`tools` で `bun install` を実行しておく（[最�
 
 ## 検査
 
-| コマンド                                                | 確かめること                             |
-|---------------------------------------------------------|------------------------------------------|
-| `python -m unittest discover -s scripts -p "test_*.py"` | 索引を作る処理                           |
-| `bun test site/search`                                  | 検索の決まりと、URL の読み書き           |
-| `bun run --cwd tools/site tsc -b ../../site`            | 画面のコードの型                         |
-| `bun tools/site/build.ts --root .`                      | ページを作れること、リンク切れ、索引の形 |
+| コマンド                                                | 確かめること                                         |
+|---------------------------------------------------------|------------------------------------------------------|
+| `python -m unittest discover -s scripts -p "test_*.py"` | 索引を作る処理                                       |
+| `bun test site/search`                                  | 検索の決まり、URL の読み書き、クラスの一覧の読み取り |
+| `bun run --cwd tools/site tsc -b ../../site`            | 画面のコードの型                                     |
+| `bun tools/site/build.ts --root .`                      | ページを作れること、リンク切れ、索引の形             |
 
 画面の見た目と操作は、テストで確かめていない。変えたときは、PC とスマートフォンの幅、明るい配色と暗い配色をブラウザで見る。
 
@@ -71,15 +73,16 @@ submodule を取得し、`tools` で `bun install` を実行しておく（[最�
 
 ## 変え方
 
-| 変えるもの                   | 場所                                                                                                        |
-|------------------------------|-------------------------------------------------------------------------------------------------------------|
-| トップページの文章とリンク   | `site/data/`                                                                                                |
-| ジャッジサイトの名前の付け方 | `scripts/solution_index/naming.py` の `SolutionNames`（足すまでは、フォルダとファイルの名前がそのまま出る） |
-| 解答の言語                   | `scripts/solution_index/index.py` の `LANGUAGES` と `SOLUTION`、色付けは `site/search/domain/tokens.ts`     |
-| 絞り込みの条件               | `site/search/domain/` の `conditions.ts` と `search.ts`（画面で直す場所は、型検査が知らせる）               |
-| 並べ方                       | `site/search/domain/order.ts` の `ORDERS`                                                                   |
-| 検索の書き方                 | `site/search/domain/query.ts`（画面の説明と例は `site/search/ui/query-guide.ts`）                           |
-| ページの枠と配色             | `tools/site/`（`tools` を公開してから、本体の submodule の参照を更新する）                                  |
+| 変えるもの                   | 場所                                                                                                                          |
+|------------------------------|-------------------------------------------------------------------------------------------------------------------------------|
+| トップページの文章とリンク   | `site/data/`                                                                                                                  |
+| ジャッジサイトの名前の付け方 | `scripts/solution_index/naming.py` の `SolutionNames`（足すまでは、フォルダとファイルの名前がそのまま出る）                   |
+| 解答の言語                   | `scripts/solution_index/index.py` の `LANGUAGES` と `SOLUTION`、色付けは `site/search/domain/tokens.ts`                       |
+| 絞り込みの条件               | `site/search/domain/` の `conditions.ts` と `search.ts`（画面で直す場所は、型検査が知らせる）                                 |
+| 並べ方                       | `site/search/domain/order.ts` の `ORDERS`                                                                                     |
+| 検索の書き方                 | `site/search/domain/query.ts`（画面の説明と例は `site/search/ui/query-guide.ts`）                                             |
+| ライブラリの説明へのリンク   | `site/search/data.ts` と `site/search/domain/library-guides.ts`（`tools` がクラスの一覧の HTML を変えたら、読み方を合わせる） |
+| ページの枠と配色             | `tools/site/`（`tools` を公開してから、本体の submodule の参照を更新する）                                                    |
 
 ## 公開
 

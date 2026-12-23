@@ -3,7 +3,7 @@ import {isEmpty, NO_CONDITIONS} from "./domain/conditions";
 import {ORDERS} from "./domain/order";
 import {parseQuery} from "./domain/query";
 import {entryOf, search} from "./domain/search";
-import type {SolutionIndex} from "./domain/solution";
+import type {SearchData} from "./domain/solution";
 import {conditionsFrom, hashOf} from "./ui/location";
 import {createSearchForm, type Option} from "./ui/search-form";
 import {createSolutionList} from "./ui/solution-list";
@@ -19,23 +19,24 @@ let onInput = (): void => {};
 const form = createSearchForm(() => onInput());
 const linked = conditionsFrom(location.hash) ?? NO_CONDITIONS;
 
-/** サイトを作るときに data.ts が用意した索引を読む。URL は、このスクリプトを読み込む要素に書いてある。 */
-async function loadIndex(): Promise<SolutionIndex> {
+/** サイトを作るときに data.ts が用意したデータを読む。URL は、このスクリプトを読み込む要素に書いてある。 */
+async function loadData(): Promise<SearchData> {
 	const response = await fetch(document.querySelector<HTMLScriptElement>("script[data-json]")!.dataset.json!);
 	if (!response.ok) throw new Error(`HTTP ${response.status}`);
-	return await response.json() as SolutionIndex;
+	return await response.json() as SearchData;
 }
 
 function optionOf({value, name, count}: Choice): Option {
 	return {value, label: `${name}（${count.toLocaleString()}）`};
 }
 
-/** 読み込んだ索引で、検索できるようにする。 */
-function start({shared, solutions}: SolutionIndex): void {
+/** 読み込んだデータで、検索できるようにする。 */
+function start(data: SearchData): void {
+	const {solutions} = data;
 	const entries = solutions.map(entryOf);
 	const choices = choicesOf(solutions);
-	const startView = createStartView(entries, shared, choices);
-	const results = createSolutionList(shared);
+	const startView = createStartView(entries, data, choices);
+	const results = createSolutionList(data);
 
 	const render = (): void => {
 		const conditions = form.conditions;
@@ -79,7 +80,7 @@ form.fill(linked);
 statusBar.show("解答を読み込んでいます…", false);
 app.replaceChildren(form.element, statusBar.element);
 try {
-	start(await loadIndex());
+	start(await loadData());
 } catch (error) {
 	statusBar.showError(`解答を読み込めませんでした。ページを再読み込みしてください。（${error instanceof Error ? error.message : String(error)}）`);
 }

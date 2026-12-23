@@ -3,6 +3,7 @@ import type {Conditions} from "../domain/conditions";
 import {sortBy} from "../domain/order";
 import {libraryQuery} from "../domain/query";
 import type {Entry} from "../domain/search";
+import type {SearchData} from "../domain/solution";
 import {colorMark} from "./difficulty-mark";
 import {h} from "./dom";
 import {hashOf} from "./location";
@@ -29,17 +30,17 @@ function linkList(title: string, links: readonly HTMLElement[], limit = links.le
 	return h("section", {}, h("h2", {}, title), list);
 }
 
-function recentSolutions(entries: readonly Entry[], shared: readonly string[]): HTMLElement {
-	const list = createSolutionList(shared);
+function recentSolutions(entries: readonly Entry[], data: SearchData): HTMLElement {
+	const list = createSolutionList(data);
 	list.show(sortBy("new", entries).slice(0, RECENT), []);
 	return h("section", {}, h("h2", {}, "最近解いた問題"), list.element, h("p", {class: "chips"}, h("a", {href: hashOf({order: "new"})}, "もっと見る")));
 }
 
-/** まだ何も探していないときの画面。探し方の入口と、最近の解答を並べる。shared は、索引の共通部分。 */
-export function createStartView(entries: readonly Entry[], shared: readonly string[], {groups, colors, libraries}: Choices): HTMLElement {
+/** まだ何も探していないときの画面。探し方の入口と、最近の解答を並べる。 */
+export function createStartView(entries: readonly Entry[], data: SearchData, {groups, colors, libraries}: Choices): HTMLElement {
 	return h("div", {class: "start"},
 		linkList("コンテストから探す", groups.map(choice => choiceLink(choice, {group: choice.value}))),
 		linkList("難易度から探す", colors.map(choice => choiceLink(choice, {color: choice.value}, colorMark(choice.value)))),
 		linkList("使ったライブラリから探す", libraries.map(choice => choiceLink(choice, {query: libraryQuery(choice.value)})), LIBRARIES),
-		recentSolutions(entries, shared));
+		recentSolutions(entries, data));
 }

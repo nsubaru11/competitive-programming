@@ -5,5 +5,5 @@
 		"types": ["../../../tools/site/node_modules/bun-types"]
 	},
 	"include": ["./**/*.ts", "../data.ts"],
-	"references": [{"path": "../domain"}, {"path": ".."}]
+	"references": [{"path": "../domain"}, {"path": ".."}, {"path": "../../../tools/site/generator"}]
 }

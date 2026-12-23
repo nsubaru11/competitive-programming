@@ -32,3 +32,9 @@ export type SolutionIndex = {
 	readonly shared: readonly string[];
 	readonly solutions: readonly Solution[];
 };
+
+/** 検索の画面が読むデータ。サイトを作るときに、data.ts が作る。 */
+export type SearchData = SolutionIndex & {
+	/** 解答で使ったライブラリのクラスの名前と、その説明の URL。説明が無いクラスは入らない。 */
+	readonly guides: Readonly<Record<string, string>>;
+};
