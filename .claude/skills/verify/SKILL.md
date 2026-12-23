@@ -1,6 +1,6 @@
 ---
 name: verify
-description: "変更した場所ごとの検証コマンドの一覧。Java の解答とライブラリ、tools（Local Runner、UserScript）、C++、Python の変更を確かめるときに使う。"
+description: "変更した場所ごとの検証コマンドの一覧。Java の解答とライブラリ、tools（Local Runner、UserScript）、C++、Python、解答を検索するサイトの変更を確かめるときに使う。"
 ---
 
 # 検証の方法
@@ -34,6 +34,10 @@ description: "変更した場所ごとの検証コマンドの一覧。Java の�
 - 静的解析：ルートの `.venv`（uv で管理）。`uv sync` のあと `uv run python <ファイル>`。
 - 実行：WSL の CPython・PyPy・Codon。
 - 報告には、どちらの環境で確かめたかを書く。
+
+## サイト
+
+`site/` か `scripts/solution_index/` を変えたときは、[SITE.md](../../../docs/SITE.md#検査) の「検査」のコマンドを本体のルートで実行する。画面を変えたときは、PC とスマートフォンの幅、明るい配色と暗い配色をブラウザで見る。
 
 ## 検証の落とし穴
 

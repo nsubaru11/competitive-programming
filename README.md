@@ -7,6 +7,8 @@
 
 競技プログラミングの解答、ライブラリ、テンプレート、補助ツールのソースコードを管理するリポジトリです。
 
+公開している解答は、[サイト](https://nsubaru11.github.io/competitive-programming/)で検索できます。
+
 - Author: nsubaru（[AtCoder](https://atcoder.jp/users/nsubaru) / [Codeforces](https://codeforces.com/profile/nsubaru)）
 
 ## 関連リポジトリ
@@ -38,6 +40,7 @@ competitive-programming/
 │   ├── shared/       # 共通TypeScript
 │   ├── local-runner/
 │   └── userscripts/
+├── site/             # 解答を検索するサイト
 ├── scripts/          # リポジトリ管理用スクリプト
 ├── cmake/            # CMakeの設定
 ├── .ide/             # IDEごとのプロジェクト（各IDEはここから開く）

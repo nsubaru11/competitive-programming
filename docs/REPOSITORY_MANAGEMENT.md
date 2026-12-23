@@ -47,7 +47,7 @@ push の順番は、submodule が先、本体が後。本体を先に push す�
 
 ## GitHub Actions
 
-各リポジトリで検証を完結させる。本体の [Repository checks](../.github/workflows/repository.yml) は、スクリプトの構文、共有 XML、README と docs の相対リンク、一時フォルダでのテンプレート同期、CMake の構成と C++ テンプレートのビルドを確認する。解答のビルドや個人の IDE 設定の変更は行わない。
+各リポジトリで検証を完結させる。本体の [Repository checks](../.github/workflows/repository.yml) は、スクリプトの構文、共有 XML、README と docs の相対リンク、一時フォルダでのテンプレート同期、CMake の構成と C++ テンプレートのビルドを確認する。解答のビルドや個人の IDE 設定の変更は行わない。[サイトの公開](SITE.md#公開)は、解答の変更でも起動する。
 
 - [Java](../library/java/test/README.md#github-actions) は Gradle のテストと Qodana の静的解析を独立して実行する。
 - [C++](../library/cpp/README.md#github-actions) は変更されたヘッダーと対応する利用例を検査する。
@@ -87,7 +87,7 @@ Claude Code の設定は `.claude/` にある。構成は [.claude/README.md](..
 - CMake：`cmake_minimum_required(VERSION 4.0)`。
 - GCC 15.2、PyPy、Codon（WSL の実行環境）：手動で導入していて、固定の仕組みは無い。
 
-hook と、本体の `scripts/` のスクリプトは、Python の標準ライブラリで書く（T-01）。依存が必要になったら、`uv run --script` を使う。
+hook と、本体の `scripts/` のスクリプトは、Python の標準ライブラリで書く（T-01）。ブラウザで動く `site/` だけは TypeScript で書き、`tools` の Bun と型検査を使う。依存が必要になったら、`uv run --script` を使う。
 
 ## 最初にすること
 

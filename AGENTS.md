@@ -32,6 +32,7 @@
 | テンプレートの用途と書き方                                     | [templates/java/README.md](templates/java/README.md)、[templates/python/README.md](templates/python/README.md)、[templates/cpp/README.md](templates/cpp/README.md) |
 | テンプレートとIDE設定の同期（scripts/sync-jetbrains.py）       | [docs/IDE_SETUP.md](docs/IDE_SETUP.md#テンプレートと共通設定の同期)                                                                                                |
 | Live Templateの一覧とグループ分け                              | [jetbrains/README.md](jetbrains/README.md)                                                                                                                         |
+| 解答を検索するサイト（作り、手元での表示、検査、公開）         | [docs/SITE.md](docs/SITE.md)                                                                                                                                       |
 | 変更した場所ごとの検証コマンド                                 | [.claude/skills/verify/SKILL.md](.claude/skills/verify/SKILL.md)                                                                                                   |
 | tools の品質の計測と評価、変更後の流れ                         | [tools/docs/QUALITY_REVIEW.md](tools/docs/QUALITY_REVIEW.md)                                                                                                       |
 | 文書の表記、コードブロック、公開文書の規則                     | [docs/WRITING_RULES.md](docs/WRITING_RULES.md)                                                                                                                     |

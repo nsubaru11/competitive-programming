@@ -1,0 +1,93 @@
+# サイト
+
+解答を検索するサイト（<https://nsubaru11.github.io/competitive-programming/>）の作り、手元での表示、検査、公開をまとめる。この形にした理由は [DECISIONS.md](DECISIONS.md) の R-05 にある。
+
+## 構成
+
+| 場所                                                         | 内容                                                                            |
+|--------------------------------------------------------------|---------------------------------------------------------------------------------|
+| `scripts/build-solution-index.py`、`scripts/solution_index/` | 検索の索引を作る処理                                                            |
+| `site/data/`                                                 | サイトの名前、リンク、トップページの文章                                        |
+| `site/search/`                                               | 検索の画面（検索の決まりは `domain/`、画面の部品は `ui/`）                      |
+| `tools/site/`                                                | ページの枠、配色、ページを作る処理（submodule。ほかのリポジトリのサイトと共通） |
+| `.github/workflows/pages.yml`                                | 公開の workflow                                                                 |
+
+サイトは次の順に作る。
+
+1. `build-solution-index.py` が、Git で管理している解答と AtCoder Problems の一覧から、索引（`out/solution-index.json`）を作る。
+2. `tools/site` の処理が、`site/data/` と `site/search/` からページを作り、索引と一緒に並べる。索引の形は、`site/search/data.ts` が確かめる。
+3. ブラウザが索引を1回だけ読み、その中を検索する。検索した言葉は、どこにも送らない。
+
+## 手元での表示
+
+submodule を取得し、`tools` で `bun install` を実行しておく（[最初にすること](REPOSITORY_MANAGEMENT.md#最初にすること)）。コマンドは、どれも本体のルートで実行する。
+
+1. 索引を作る。解答か索引の処理を変えたときは、作り直す。
+
+    ```powershell
+    python scripts/build-solution-index.py
+    ```
+
+2. サイトを `http://localhost:4173/competitive-programming/` に表示する。`site/` の変更は、ページを再読み込みすると反映される。
+
+    ```powershell
+    bun tools/site/dev.ts --root .
+    ```
+
+スマートフォンで見る方法など、共通の処理の使い方は [tools のサイトの開発](../tools/site/DEVELOPMENT.md)にある。
+
+## 検査
+
+| コマンド                                                | 確かめること                             |
+|---------------------------------------------------------|------------------------------------------|
+| `python -m unittest discover -s scripts -p "test_*.py"` | 索引を作る処理                           |
+| `bun test site/search`                                  | 検索の決まりと、URL の読み書き           |
+| `bun run --cwd tools/site tsc -b ../../site`            | 画面のコードの型                         |
+| `bun tools/site/build.ts --root .`                      | ページを作れること、リンク切れ、索引の形 |
+
+画面の見た目と操作は、テストで確かめていない。変えたときは、PC とスマートフォンの幅、明るい配色と暗い配色をブラウザで見る。
+
+## 索引の決まり
+
+- 対象は、Git で管理しているファイルのうち、`<サイト>/…/<コンテスト>/src/<言語>/` にある解答だけ。手元にだけある解答は入らない。
+- コンテストと問題の名前は、フォルダとファイルの名前から決める。`C_2` は、C 問題の別の解答とみなす。
+- AtCoder の題名、難易度、問題と解説の URL は、AtCoder Problems の一覧から引く。載っていないコンテストには付けない。新しいコンテストは、一覧に載った後の公開で付く。
+- 難易度は、AtCoder Problems の画面と同じ値にする。400 より低い値は、負にならないように直す。AHC には付けない。
+- 解いた日は、題に `Solved` か `Resolved` を含むコミットで、そのファイルを足した日（大文字と小文字は区別しない）。名前を変えたファイルにも引き継ぐ。ほかの題で足した解答の日付は、不明とする。
+- 解いた日を調べるために、Git の履歴をすべて使う。途中までしか取得していなければ、索引作りは失敗する。
+- テンプレートが `region` と `endregion` のコメントで囲んだ部分は、どの解答にもある共通部分とみなす。検索の対象から外し、画面では畳む。先頭に並ぶ `import` なども、6行以上あれば画面では畳むが、検索の対象には残す。
+- 使ったライブラリは、`import` したパッケージのクラスのうち、コードに名前が出てくるもの。入出力（`lib.io`）は含めない。
+
+## 検索の決まり
+
+- 空白で区切った言葉をすべて含む解答を探す。大文字と小文字、全角と半角は区別しない。
+- 英字1文字は、問題の記号とみなす（`abc450 e`）。
+- `"` で囲んだ言葉は、空白や記号も含めて、そのまま探す（`"int[] dp"`）。
+- `lib:` を付けると、使ったライブラリのクラスを探す（`lib:UnionFind`）。
+- `-` を付けると、その言葉に当たった解答を除く（`gcd -lib:MathUtils`、`-"int[] dp"`）。数字やほかの記号が続く `-` は、コードの一部とみなして、そのまま探す（`-1`、`->`）。
+- 標準の並び順では、言葉がすべて名前（コンテスト、問題、題名、言語、ライブラリ）に当たった解答を、コードを含めて当たった解答より先に並べる。
+- 並べ替えたときは、難易度や解いた日が分からない解答を最後に並べる。同じ日に解いた解答は、難しいものを先に並べる。
+- 条件は URL の `#` の後ろに書くので、URL を開くと同じ結果になる。公開した URL が使えなくならないように、条件の名前（`site/search/ui/location.ts`）は変えない。
+
+## 変え方
+
+| 変えるもの                   | 場所                                                                                                        |
+|------------------------------|-------------------------------------------------------------------------------------------------------------|
+| トップページの文章とリンク   | `site/data/`                                                                                                |
+| ジャッジサイトの名前の付け方 | `scripts/solution_index/naming.py` の `SolutionNames`（足すまでは、フォルダとファイルの名前がそのまま出る） |
+| 解答の言語                   | `scripts/solution_index/index.py` の `LANGUAGES` と `SOLUTION`、色付けは `site/search/domain/tokens.ts`     |
+| 絞り込みの条件               | `site/search/domain/` の `conditions.ts` と `search.ts`（画面で直す場所は、型検査が知らせる）               |
+| 並べ方                       | `site/search/domain/order.ts` の `ORDERS`                                                                   |
+| 検索の書き方                 | `site/search/domain/query.ts`（画面の説明と例は `site/search/ui/query-guide.ts`）                           |
+| ページの枠と配色             | `tools/site/`（`tools` を公開してから、本体の submodule の参照を更新する）                                  |
+
+## 公開
+
+解答、`site/`、索引を作る処理、submodule の参照のどれかを `main` に push すると、[pages.yml](../.github/workflows/pages.yml) が検査とサイト作りを行い、すべて成功したときだけ公開する。GitHub の Actions の画面から、手動でも実行できる。
+
+失敗したときは、前に公開したサイトが残る。AtCoder Problems を読めなかったときも失敗するので、時間を置いて、Actions の画面から実行し直す。
+
+GitHub の設定は、次のとおり。
+
+- Settings → Pages の Source を「GitHub Actions」にする。
+- Settings → Environments の `github-pages` は、`main` からだけ公開できるようにする。

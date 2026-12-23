@@ -9,7 +9,7 @@ JetBrains の IDE では、`.ide` 内にある各 IDE 用のフォルダを開�
 | IDEA     | .ide/idea     | competitive-programming | Java、library/java、toolsのJava |
 | CLion    | .ide/clion    | competitive-programming | C++（CMake）                    |
 | PyCharm  | .ide/pycharm  | competitive-programming | Python                          |
-| WebStorm | .ide/webstorm | competitive-programming | toolsのTypeScript               |
+| WebStorm | .ide/webstorm | competitive-programming | toolsとsiteのTypeScript         |
 
 ルートを IDE で開くと、そこに `.idea` が作られます。作られた場合はIDEを閉じてから削除します。他のIDEの設定には影響しません。
 ほかのIDEを使う場合は、[IDEを追加する手順](#ideを追加する手順)に従います。
