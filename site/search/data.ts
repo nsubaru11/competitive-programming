@@ -20,7 +20,7 @@ async function buildGuides(root: string): Promise<ReadonlyMap<string, string>> {
 	return new Map([...readGuides(String(files.get(CLASSES)))].map(([name, href]) => [name, new URL(href, info.url).href]));
 }
 
-/** 作るのに数秒かかるので、手元で表示している間は使い回す。 */
+/** 作るのに1秒近くかかるので、手元で表示している間は使い回す。 */
 let guides: Promise<ReadonlyMap<string, string>> | undefined;
 
 /** root は、リポジトリのルート。 */

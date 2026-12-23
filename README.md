@@ -39,7 +39,8 @@ competitive-programming/
 ├── tools/            # 補助ツール（submodule）
 │   ├── shared/       # 共通TypeScript
 │   ├── local-runner/
-│   └── userscripts/
+│   ├── userscripts/
+│   └── site/         # 案内サイト、サイトを作る処理
 ├── site/             # 解答を検索するサイト
 ├── scripts/          # リポジトリ管理用スクリプト
 ├── cmake/            # CMakeの設定
