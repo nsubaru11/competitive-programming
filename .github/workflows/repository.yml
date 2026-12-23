@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths: &paths
       - "scripts/**"
+      - ".claude/hooks/**"
       - "templates/**"
       - "jetbrains/**"
       - "README.md"
@@ -49,6 +50,8 @@ jobs:
                   if not url.scheme and not url.netloc and url.path and not (file.parent / unquote(url.path)).exists():
                       raise SystemExit(f"{file}: missing link target {link}")
           PY
+      - name: Test the git guard hook
+        run: python3 -m unittest discover -s .claude/hooks -p "test_*.py"
       - name: Verify template sync in temporary IDE directories
         run: |
           config="$RUNNER_TEMP/jetbrains"
