@@ -1,7 +1,6 @@
 """Git で管理している解答を、1つの索引にまとめる。"""
 from pathlib import Path
 import re
-import subprocess
 
 from solution_index.code import split_template, used_classes
 
@@ -9,15 +8,10 @@ LANGUAGES = {"java": "Java", "cpp": "C++", "python": "Python"}
 SOLUTION = re.compile(r"(?P<folders>[^./][^/]*/.+)/src/(?P<language>java|cpp|python)/(?P<name>[^/]+)\.(?:java|cpp|py)")
 
 
-def tracked_files(root):
-	"""Git で管理しているファイルのパス。手元にだけある解答を、索引に入れないために使う。"""
-	output = subprocess.run(["git", "-C", root, "ls-files", "-z"], capture_output=True, check=True).stdout
-	return output.decode("utf-8").split("\0")[:-1]
-
-
-def build_index(root, files, names, packages):
+def build_index(root, files, *, names, packages, dates):
 	"""files のうちの解答から、索引を作る。
 
+	names は解答の呼び方、packages はライブラリのパッケージごとのクラス、dates は解いた日。
 	共通部分の文字は shared に1つずつ置き、解答からは番号で指す。どの解答も同じ内容を持つので、大きさが約4分の1になる。
 	"""
 	shared = {}
@@ -36,6 +30,9 @@ def build_index(root, files, names, packages):
 			"variant": name.variant,
 			"title": name.title,
 			"url": name.url,
+			"editorial": name.editorial,
+			"difficulty": name.difficulty,
+			"solved": dates.get(path, ""),
 			"keys": name.keys,
 			"language": LANGUAGES[match["language"]],
 			"libraries": used_classes(code, packages),

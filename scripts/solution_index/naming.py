@@ -18,6 +18,10 @@ class SolutionName:
 	variant: str = ""
 	title: str = ""
 	url: str = ""
+	# 解説の URL
+	editorial: str = ""
+	# AtCoder の難易度。分からなければ None
+	difficulty: int | None = None
 	# 画面には出さないが、検索では当たる言葉
 	keys: tuple[str, ...] = ()
 	order: tuple = ()
@@ -73,13 +77,17 @@ def _atcoder(atcoder_problems, series, contest, name):
 	else:
 		contest_name = atcoder_problems.contest_title(contest) or contest
 	is_series = series in ATCODER_SERIES
+	url = f"https://atcoder.jp/contests/{contest}/tasks/{task.id}" if task else ""
 	return SolutionName(
 		group=series.upper() if is_series else "AtCoder のほかのコンテスト",
 		contest=contest_name,
 		problem=problem,
 		variant=variant,
 		title=task.title if task else "",
-		url=f"https://atcoder.jp/contests/{contest}/tasks/{task.id}" if task else "",
+		url=url,
+		editorial=f"{url}/editorial" if url else "",
+		# 点数を競う AHC の値は、ほかの問題の難易度と比べられない
+		difficulty=task.difficulty if task and series != "ahc" else None,
 		keys=(*keys, task.id) if task else tuple(keys),
 		order=(ATCODER_SERIES.index(series) if is_series else len(ATCODER_SERIES), -number, contest),
 	)

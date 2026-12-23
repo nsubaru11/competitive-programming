@@ -13,12 +13,20 @@ ATCODER_PROBLEMS = AtCoderProblems(
 		{"id": "abc450_e", "name": "Fibonacci String"},
 		{"id": "arc071_a", "name": "怪文書"},
 		{"id": "typical90_a", "name": "Yokan Party"},
+		{"id": "ahc063_a", "name": "Colorful Ouroboros"},
 	],
 	pairs=[
 		{"contest_id": "abc450", "problem_id": "abc450_e", "problem_index": "E"},
 		{"contest_id": "abc058", "problem_id": "arc071_a", "problem_index": "C"},
 		{"contest_id": "typical90", "problem_id": "typical90_a", "problem_index": "001"},
+		{"contest_id": "ahc063", "problem_id": "ahc063_a", "problem_index": "A"},
 	],
+	models={
+		"abc450_e": {"difficulty": 1234},
+		"arc071_a": {"difficulty": -400},
+		"typical90_a": {"is_experimental": True},
+		"ahc063_a": {"difficulty": 3850},
+	},
 )
 
 
@@ -35,6 +43,7 @@ class SolutionNamesTest(unittest.TestCase):
 			"atcoder/abc/401-450/abc450/E",
 			group="ABC", contest="ABC450", problem="E", variant="", title="Fibonacci String",
 			url="https://atcoder.jp/contests/abc450/tasks/abc450_e",
+			editorial="https://atcoder.jp/contests/abc450/tasks/abc450_e/editorial",
 		)
 		self.assertIn("abc450_e", self.names.of("atcoder/abc/401-450/abc450/E").keys)
 
@@ -53,10 +62,17 @@ class SolutionNamesTest(unittest.TestCase):
 			url="https://atcoder.jp/contests/typical90/tasks/typical90_a",
 		)
 
+	def test_atcoder_difficulty(self):
+		self.assert_name("atcoder/abc/401-450/abc450/E", difficulty=1234)
+		# 低い値は、AtCoder Problems の画面と同じように、負にならない値に直す
+		self.assert_name("atcoder/abc/051-100/abc058/C", difficulty=54)
+		self.assert_name("atcoder/other/typical90/Q001", difficulty=None)
+		self.assert_name("atcoder/ahc/051-100/ahc063/A", title="Colorful Ouroboros", difficulty=None)
+
 	def test_atcoder_contest_that_is_not_listed(self):
 		self.assert_name(
 			"atcoder/other/wcpc2025/A",
-			contest="wcpc2025", problem="A", title="", url="",
+			contest="wcpc2025", problem="A", title="", url="", editorial="", difficulty=None,
 			keys=("wcpc2025", "wcpc2025A"),
 		)
 

@@ -1,6 +1,6 @@
 """サイトの検索で使う解答の索引を作り、out/solution-index.json に書き出す。
 
-AtCoder の題名は、AtCoder Problems が公開している一覧から読む。読めなければ、何も書き出さずに失敗する。
+AtCoder の題名と難易度は、AtCoder Problems が公開している一覧から読む。読めなければ、何も書き出さずに失敗する。
 """
 import json
 from pathlib import Path
@@ -8,8 +8,9 @@ import sys
 
 from solution_index.atcoder_problems import fetch_atcoder_problems
 from solution_index.code import library_packages
-from solution_index.index import build_index, tracked_files
+from solution_index.index import build_index
 from solution_index.naming import SolutionNames
+from solution_index.repository import is_shallow, solved_dates, tracked_files
 
 REPO = Path(__file__).resolve().parents[1]
 LIBRARY = REPO / "library/java/src"
@@ -20,7 +21,16 @@ def main():
 	packages = library_packages(LIBRARY)
 	if not packages:
 		sys.exit("library/java が空です。git submodule update --init library/java を実行してください。")
-	index = build_index(REPO, tracked_files(REPO), SolutionNames(fetch_atcoder_problems()), packages)
+	if is_shallow(REPO):
+		sys.exit("解いた日を調べるための履歴が足りません。git fetch --unshallow を実行してください。")
+	files = tracked_files(REPO)
+	index = build_index(
+		REPO,
+		files,
+		names=SolutionNames(fetch_atcoder_problems()),
+		packages=packages,
+		dates=solved_dates(REPO, files),
+	)
 	solutions = index["solutions"]
 	if not solutions:
 		sys.exit("解答が見つかりません。")

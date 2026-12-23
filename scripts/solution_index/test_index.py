@@ -1,11 +1,10 @@
 """index.py のテスト。実行の方法は docs/SITE.md に書いている。"""
 from pathlib import Path
-import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 
 from solution_index.atcoder_problems import AtCoderProblems
-from solution_index.index import build_index, tracked_files
+from solution_index.index import build_index
 from solution_index.naming import SolutionNames
 
 TEMPLATE = "// region Fast IO\nclass In {}\n// endregion\n"
@@ -20,6 +19,7 @@ class BuildIndexTest(unittest.TestCase):
 			contests=[],
 			problems=[{"id": "abc450_e", "name": "Fibonacci String"}],
 			pairs=[{"contest_id": "abc450", "problem_id": "abc450_e", "problem_index": "E"}],
+			models={"abc450_e": {"difficulty": 1234}},
 		))
 
 	def write(self, path, code):
@@ -37,21 +37,18 @@ class BuildIndexTest(unittest.TestCase):
 			self.write(".ide/idea/src/java/A.java", ""),
 			self.write("atcoder/abc/401-450/abc450/src/java/data.txt", ""),
 		]
-		index = build_index(self.root, files, self.names, {})
+		index = build_index(self.root, files, names=self.names, packages={}, dates={files[1]: "2026-03-14"})
 		self.assertEqual(index["shared"], [TEMPLATE])
 		self.assertEqual([(s["path"], s["language"], s["code"]) for s in index["solutions"]], [
 			("atcoder/abc/401-450/abc450/src/cpp/D.cpp", "C++", ["int d;\n", 0]),
 			("atcoder/abc/401-450/abc450/src/java/E.java", "Java", ["int e; // 解答\n", 0]),
 			("aoj/itp1/topic01/src/python/A.py", "Python", ["print('Hello World')\n"]),
 		])
-		self.assertEqual(index["solutions"][1]["title"], "Fibonacci String")
-
-	def test_tracked_files_exclude_untracked_solutions(self):
-		published = self.write("atcoder/other/競技/src/java/A.java", "")
-		subprocess.run(["git", "init", "--quiet", self.root], check=True)
-		subprocess.run(["git", "-C", self.root, "add", "."], check=True)
-		self.write("atcoder/other/競技/src/java/B.java", "")
-		self.assertEqual(tracked_files(self.root), [published])
+		self.assertEqual([(s["title"], s["difficulty"], s["solved"]) for s in index["solutions"]], [
+			("", None, ""),
+			("Fibonacci String", 1234, "2026-03-14"),
+			("", None, ""),
+		])
 
 
 if __name__ == "__main__":
