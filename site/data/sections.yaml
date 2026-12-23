@@ -10,10 +10,11 @@
         - {label: GitHub, href: https://github.com/nsubaru11/competitive-programming-tools}
     - id: java-library
       name: Java のライブラリ
-      kind: GitHub
+      kind: サイト
       summary: 解答で使っている、アルゴリズムとデータ構造を Java で実装したクラスです。
       links:
-        - {label: GitHub で開く, href: https://github.com/nsubaru11/competitive-programming-java-library}
+        - {label: サイトを開く, href: https://nsubaru11.github.io/competitive-programming-java-library/}
+        - {label: GitHub, href: https://github.com/nsubaru11/competitive-programming-java-library}
     - id: cpp-library
       name: C++ のライブラリ
       kind: GitHub
