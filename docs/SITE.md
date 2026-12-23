@@ -83,7 +83,7 @@ submodule を取得し、`tools` で `bun install` を実行しておく（[最�
 
 ## 公開
 
-解答、`site/`、索引を作る処理、submodule の参照のどれかを `main` に push すると、[pages.yml](../.github/workflows/pages.yml) が検査とサイト作りを行い、すべて成功したときだけ公開する。GitHub の Actions の画面から、手動でも実行できる。
+解答、`site/`、索引を作る処理、submodule（`tools` と `library/java`）の参照のどれかを `main` に push すると、[pages.yml](../.github/workflows/pages.yml) が検査とサイト作りを行い、すべて成功したときだけ公開する。GitHub の Actions の画面から、手動でも実行できる。PR と、`main` ではないブランチでは、検査とサイト作りだけを行い、公開しない。
 
 失敗したときは、前に公開したサイトが残る。AtCoder Problems を読めなかったときも失敗するので、時間を置いて、Actions の画面から実行し直す。
 

@@ -5,7 +5,7 @@ description: AtCoder などの問題を解いたコードを、問題の名前�
 url: https://nsubaru11.github.io/competitive-programming/
 repository: https://github.com/nsubaru11/competitive-programming
 # トップページで動く検索
-app: {folder: site/search, connect: []}
+app: {folder: site/search}
 footer:
   - {label: ソースコード, href: https://github.com/nsubaru11/competitive-programming}
   - {label: 外部との通信, href: site/data/top.md#外部との通信}
