@@ -16,8 +16,9 @@ const URL_DELAY = 300;
 const app = document.querySelector("#app")!;
 const statusBar = createStatusBar();
 let onInput = (): void => {};
+let onLink = (): void => {};
 const form = createSearchForm(() => onInput());
-const linked = conditionsFrom(location.hash) ?? NO_CONDITIONS;
+let linked = NO_CONDITIONS;
 
 /** サイトを作るときに data.ts が用意したデータを読む。URL は、このスクリプトを読み込む要素に書いてある。 */
 async function loadData(): Promise<SearchData> {
@@ -28,6 +29,15 @@ async function loadData(): Promise<SearchData> {
 
 function optionOf({value, name, count}: Choice): Option {
 	return {value, label: `${name}（${count.toLocaleString()}）`};
+}
+
+/** URL に条件があれば、入力欄に入れて探す。読み込んでいる間は選択肢がまだ無いので、linked にも残す。 */
+function openLinked(): void {
+	const conditions = conditionsFrom(location.hash);
+	if (!conditions) return;
+	linked = conditions;
+	form.fill(conditions);
+	onLink();
 }
 
 /** 読み込んだデータで、検索できるようにする。 */
@@ -54,15 +64,12 @@ function start(data: SearchData): void {
 		clearTimeout(timer);
 		timer = setTimeout(() => history.replaceState(null, "", hashOf(form.conditions) || location.pathname), URL_DELAY);
 	};
-	addEventListener("hashchange", () => {
-		const conditions = conditionsFrom(location.hash);
-		if (!conditions) return;
+	onLink = () => {
 		clearTimeout(timer);
-		form.fill(conditions);
 		render();
 		// 下のほうのリンクで条件を変えたときも、結果の先頭から見えるようにする
 		if (form.element.getBoundingClientRect().top < 0) form.element.scrollIntoView();
-	});
+	};
 
 	form.offer({
 		group: choices.groups.map(optionOf),
@@ -76,7 +83,8 @@ function start(data: SearchData): void {
 	render();
 }
 
-form.fill(linked);
+addEventListener("hashchange", openLinked);
+openLinked();
 statusBar.show("解答を読み込んでいます…", false);
 app.replaceChildren(form.element, statusBar.element);
 try {
