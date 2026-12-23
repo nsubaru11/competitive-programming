@@ -13,16 +13,19 @@
 
 ## 初回セットアップ
 
-ライブラリとLocal Runnerはsubmoduleとして、`library/java`と`tools`に置いています。リポジトリのルートで実行します。
+ライブラリはsubmoduleとして`library/java`に置いています。Local Runnerは、Releaseの配布物を`.competitive-programming`（Gitの管理外）に展開して使います。IDEの[External Tools](IDE_SETUP.md#external-tools)も、ここの実行ファイルを呼びます。`tools`のsubmoduleにあるのは、開発用のソースです。
+
+1. リポジトリのルートで`git submodule update --init --recursive`を実行し、submoduleを取得します。
+2. ルートに`.competitive-programming`フォルダを作り、その中で[Local Runnerの導入](../tools/local-runner/README.md#導入)の手順に従って、配布物の展開とPATHへの登録を行います。
+3. 新しいターミナルを開き、リポジトリのルートで次のコマンドを実行します。
 
 ```powershell
-git submodule update --init --recursive
-tools/local-runner/bin/lr.cmd setlib library/java/src/lib
-tools/local-runner/bin/lr.cmd setheader java templates/header/java.txt
+lr setlib library/java/src/lib
+lr setheader java templates/header/java.txt
 ```
 
 - `lr setlib`には`library/java/src/lib`を指定します。`src/patterns`は読む・写経する資料なので、展開の対象に含めません。
-- 提出コードで入出力のクラスを末尾に並べるため、`tools/local-runner.settings.json`の`languages.java.libraryLast`に`lib.io`を書きます。
+- 提出コードで入出力のクラスを末尾に並べるため、`.competitive-programming/competitive-programming-tools/local-runner.settings.json`の`languages.java.libraryLast`に`lib.io`を書きます。
 - 読み込まれているかは`lr status`で確かめます。
 - 提出コードの先頭に付けるヘッダーは`templates/header/java.txt`です。設定の仕組みは[提出用ヘッダー](../tools/local-runner/README.md#提出用ヘッダー)を参照してください。
 
