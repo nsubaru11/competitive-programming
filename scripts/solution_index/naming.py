@@ -10,7 +10,7 @@ NUMBERED_CONTEST = re.compile(r"(abc|arc|agc|ahc|awc)(\d+)")
 @dataclass(frozen=True)
 class SolutionName:
 	"""1つの解答の呼び方。"""
-	# 絞り込みに使う、コンテストの種類
+	# 絞り込みに使う、コンテストの種類。公開した URL にも入るので、変えない
 	group: str
 	contest: str
 	problem: str

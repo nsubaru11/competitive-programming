@@ -69,7 +69,7 @@ submodule を取得し、`tools` で `bun install` を実行しておく（[最�
 - `-` を付けると、その言葉に当たった解答を除く（`gcd -lib:MathUtils`、`-"int[] dp"`）。数字やほかの記号が続く `-` は、コードの一部とみなして、そのまま探す（`-1`、`->`）。
 - 標準の並び順では、言葉がすべて名前（コンテスト、問題、題名、言語、ライブラリ）に当たった解答を、コードを含めて当たった解答より先に並べる。
 - 並べ替えたときは、難易度や解いた日が分からない解答を最後に並べる。同じ日に解いた解答は、難しいものを先に並べる。
-- 条件は URL の `#` の後ろに書くので、URL を開くと同じ結果になる。公開した URL が使えなくならないように、条件の名前（`site/search/ui/location.ts`）は変えない。
+- 条件は URL の `#` の後ろに書くので、URL を開くと同じ結果になる。公開した URL が使えなくならないように、条件の名前（`site/search/ui/location.ts`）は変えない。コンテストの種類は、画面に出す名前（`scripts/solution_index/naming.py` の `group`）がそのまま値になるので、この名前も変えない。
 
 ## 変え方
 
@@ -83,6 +83,8 @@ submodule を取得し、`tools` で `bun install` を実行しておく（[最�
 | 検索の書き方                 | `site/search/domain/query.ts`（画面の説明と例は `site/search/ui/query-guide.ts`）                                             |
 | ライブラリの説明へのリンク   | `site/search/data.ts` と `site/search/domain/library-guides.ts`（`tools` がクラスの一覧の HTML を変えたら、読み方を合わせる） |
 | ページの枠と配色             | `tools/site/`（`tools` を公開してから、本体の submodule の参照を更新する）                                                    |
+
+`site/` の TypeScript は、[tools の書き方](../tools/docs/DEVELOPMENT.md#typescript)に合わせる。エラーの文言だけは、`scripts/` と同じく日本語で書く。
 
 ## 公開
 
