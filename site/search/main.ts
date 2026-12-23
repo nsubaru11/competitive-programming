@@ -1,22 +1,23 @@
-import {isEmpty, type Conditions} from "./domain/conditions";
-import {countNames} from "./domain/counts";
+import {choicesOf, type Choice} from "./domain/choices";
+import {isEmpty, NO_CONDITIONS} from "./domain/conditions";
+import {ORDERS} from "./domain/order";
 import {parseQuery} from "./domain/query";
 import {entryOf, search} from "./domain/search";
 import type {SolutionIndex} from "./domain/solution";
-import {h} from "./ui/dom";
 import {conditionsFrom, hashOf} from "./ui/location";
-import {createResults} from "./ui/results";
-import {createSearchForm} from "./ui/search-form";
-import {createShortcuts} from "./ui/shortcuts";
+import {createSearchForm, type Option} from "./ui/search-form";
+import {createSolutionList} from "./ui/solution-list";
+import {createStartView} from "./ui/start-view";
+import {createStatusBar} from "./ui/status-bar";
 
 /** 入力が止まってから、URL を書き換えるまでの時間（ミリ秒）。Safari は、短い間に何度も書き換えるとエラーにする。 */
 const URL_DELAY = 300;
 
 const app = document.querySelector("#app")!;
-const status = h("p", {class: "status", role: "status"}, "解答を読み込んでいます…");
+const statusBar = createStatusBar();
 let onInput = (): void => {};
 const form = createSearchForm(() => onInput());
-const linked: Conditions = conditionsFrom(location.hash) ?? {query: "", group: "", language: ""};
+const linked = conditionsFrom(location.hash) ?? NO_CONDITIONS;
 
 /** サイトを作るときに data.ts が用意した索引を読む。URL は、このスクリプトを読み込む要素に書いてある。 */
 async function loadIndex(): Promise<SolutionIndex> {
@@ -25,21 +26,25 @@ async function loadIndex(): Promise<SolutionIndex> {
 	return await response.json() as SolutionIndex;
 }
 
+function optionOf({value, name, count}: Choice): Option {
+	return {value, label: `${name}（${count.toLocaleString()}）`};
+}
+
 /** 読み込んだ索引で、検索できるようにする。 */
 function start({shared, solutions}: SolutionIndex): void {
 	const entries = solutions.map(entryOf);
-	const groups = countNames(solutions.map(({group}) => group));
-	const shortcuts = createShortcuts(groups, countNames(solutions.flatMap(({libraries}) => libraries)));
-	const results = createResults(shared);
+	const choices = choicesOf(solutions);
+	const startView = createStartView(entries, shared, choices);
+	const results = createSolutionList(shared);
 
 	const render = (): void => {
 		const conditions = form.conditions;
 		const isStart = isEmpty(conditions);
 		const found = isStart ? [] : search(entries, conditions);
 		results.show(found, parseQuery(conditions.query));
-		shortcuts.hidden = !isStart;
-		if (isStart) status.textContent = `${solutions.length.toLocaleString()}件の解答`;
-		else status.textContent = found.length === 0 ? "見つかりませんでした。" : `${found.length.toLocaleString()}件`;
+		startView.hidden = !isStart;
+		if (isStart) statusBar.show(`${solutions.length.toLocaleString()}件の解答`, false);
+		else statusBar.show(found.length === 0 ? "見つかりませんでした。" : `${found.length.toLocaleString()}件`, true);
 	};
 
 	let timer = 0;
@@ -54,20 +59,27 @@ function start({shared, solutions}: SolutionIndex): void {
 		clearTimeout(timer);
 		form.fill(conditions);
 		render();
+		// 下のほうのリンクで条件を変えたときも、結果の先頭から見えるようにする
+		if (form.element.getBoundingClientRect().top < 0) form.element.scrollIntoView();
 	});
 
-	form.offer(groups, countNames(solutions.map(({language}) => language)));
+	form.offer({
+		group: choices.groups.map(optionOf),
+		color: choices.colors.map(optionOf),
+		language: choices.languages.map(optionOf),
+		order: ORDERS.map(({id, name}) => ({value: id, label: name})),
+	});
 	// 読み込んでいる間に入力した言葉を残す
 	form.fill({...linked, query: form.conditions.query});
-	app.append(shortcuts, results.element);
+	app.append(startView, results.element);
 	render();
 }
 
 form.fill(linked);
-app.replaceChildren(form.element, status);
+statusBar.show("解答を読み込んでいます…", false);
+app.replaceChildren(form.element, statusBar.element);
 try {
 	start(await loadIndex());
 } catch (error) {
-	status.classList.add("error");
-	status.textContent = `解答を読み込めませんでした。ページを再読み込みしてください。（${error instanceof Error ? error.message : String(error)}）`;
+	statusBar.showError(`解答を読み込めませんでした。ページを再読み込みしてください。（${error instanceof Error ? error.message : String(error)}）`);
 }

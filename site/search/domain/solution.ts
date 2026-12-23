@@ -10,9 +10,14 @@ export type Solution = {
 	readonly problem: string;
 	/** 同じ問題の別の解答を区別する名前。無ければ空。 */
 	readonly variant: string;
-	/** 問題の題名と URL。分からなければ空。 */
+	/** 問題の題名と URL、解説の URL。分からなければ空。 */
 	readonly title: string;
 	readonly url: string;
+	readonly editorial: string;
+	/** 難易度（AtCoder Problems の推定値）。分からなければ null。 */
+	readonly difficulty: number | null;
+	/** 解いた日（2026-12-21 の形）。分からなければ空。 */
+	readonly solved: string;
 	/** 画面には出さないが、検索では当たる言葉。 */
 	readonly keys: readonly string[];
 	readonly language: string;

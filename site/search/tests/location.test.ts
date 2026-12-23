@@ -1,15 +1,16 @@
 import {expect, test} from "bun:test";
+import {NO_CONDITIONS} from "../domain/conditions";
 import {conditionsFrom, hashOf} from "../ui/location";
 
 test("条件を URL に書き、同じ条件に戻す", () => {
-	const conditions = {query: 'abc450 "a & b" 木', group: "AtCoder のほかのコンテスト", language: "C++"};
+	const conditions = {query: 'abc450 "a & b" -木', group: "AtCoder のほかのコンテスト", color: "cyan", language: "C++", order: "new"};
 	expect(conditionsFrom(hashOf(conditions))).toEqual(conditions);
 	expect(hashOf({group: "ABC"})).toBe("#type=ABC");
 });
 
 test("条件が無ければ、URL に何も書かない", () => {
-	expect(hashOf({query: "", group: "", language: ""})).toBe("");
-	expect(conditionsFrom("")).toEqual({query: "", group: "", language: ""});
+	expect(hashOf(NO_CONDITIONS)).toBe("");
+	expect(conditionsFrom("")).toEqual(NO_CONDITIONS);
 });
 
 test("見出しへのリンクは、条件とみなさない", () => {

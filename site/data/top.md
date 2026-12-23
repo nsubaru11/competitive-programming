@@ -8,4 +8,4 @@
 
 ソースコードは [GitHub](https://github.com/nsubaru11/competitive-programming) で公開しています。ライセンスは [0BSD](../../LICENSE) です。
 
-AtCoder の問題の題名は、[AtCoder Problems](https://kenkoooo.com/atcoder/) が公開しているデータを使っています。
+AtCoder の問題の題名と難易度は、[AtCoder Problems](https://kenkoooo.com/atcoder/) が公開しているデータを使っています。
