@@ -27,6 +27,10 @@ async function loadData(): Promise<SearchData> {
 	return await response.json() as SearchData;
 }
 
+function messageOf(error: unknown): string {
+	return error instanceof Error ? error.message : String(error);
+}
+
 function optionOf({value, name, count}: Choice): Option {
 	return {value, label: `${name}（${count.toLocaleString()}）`};
 }
@@ -87,8 +91,14 @@ addEventListener("hashchange", openLinked);
 openLinked();
 statusBar.show("解答を読み込んでいます…", false);
 app.replaceChildren(form.element, statusBar.element);
+const data = await loadData().catch((error: unknown) => {
+	statusBar.showError(`解答を読み込めませんでした。ページを再読み込みしてください。（${messageOf(error)}）`);
+	return null;
+});
 try {
-	start(await loadData());
+	if (data) start(data);
 } catch (error) {
-	statusBar.showError(`解答を読み込めませんでした。ページを再読み込みしてください。（${error instanceof Error ? error.message : String(error)}）`);
+	statusBar.showError(`検索の画面を表示できませんでした。再読み込みしても続くときは、GitHub の Issue で知らせてください。（${messageOf(error)}）`);
+	// 読み込みの失敗と違って不具合なので、調べられるように、スタックを console に残す
+	throw error;
 }

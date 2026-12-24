@@ -99,3 +99,9 @@ test("解答を読み込めなければ、再読み込みを勧める", async ()
 	await load(new Response("", {status: 503}));
 	expect(statusText()).toBe("解答を読み込めませんでした。ページを再読み込みしてください。（HTTP 503）");
 });
+
+test("画面を作る処理の不具合は、読み込みの失敗と分けて知らせ、例外を残す", async () => {
+	const load = await open();
+	await expect(load(Response.json({}))).rejects.toThrow(TypeError);
+	expect(statusText()).toStartWith("検索の画面を表示できませんでした。再読み込みしても続くときは、GitHub の Issue で知らせてください。（");
+});
