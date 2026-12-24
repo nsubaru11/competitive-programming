@@ -6,7 +6,7 @@
 
 本体は、解答、テンプレート、IDE の設定を持つ。独立して公開、開発する部品を、3つの submodule に分けている。
 
-- `tools`：Local Runner と CP Toolkit。Bun のワークスペース。
+- `tools`：Local Runner、UserScript、案内サイト。Bun のワークスペース。
 - `library/java`：Java のライブラリ。Gradle。
 - `library/cpp`：C++ のライブラリ。CMake。
 

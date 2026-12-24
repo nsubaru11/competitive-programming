@@ -17,7 +17,7 @@
 
 - [Java Library](https://github.com/nsubaru11/competitive-programming-java-library)：Javaのアルゴリズム・データ構造（`library/java`）
 - [C++ Library](https://github.com/nsubaru11/competitive-programming-cpp-library)：C++のアルゴリズム・データ構造（`library/cpp`）
-- [Tools](https://github.com/nsubaru11/competitive-programming-tools)：解答を手元で実行・判定・提出する Local Runner と、ジャッジサイトの補助機能を足す CP Toolkit（`tools`）
+- [Tools](https://github.com/nsubaru11/competitive-programming-tools)：解答を手元で実行・判定・提出する Local Runner、ジャッジサイトの機能を補う UserScript（CP Toolkit、AtCoder Rival AC Notifier）、ブラウザで動くツールの solve-times（`tools`）
 
 submoduleを含めた取得方法と運用は、[docs/REPOSITORY_MANAGEMENT.md](docs/REPOSITORY_MANAGEMENT.md) を参照してください。
 
