@@ -5,11 +5,12 @@ on:
     branches: [main]
     paths: &paths
       - "scripts/**"
-      - ".claude/hooks/**"
+      - ".claude/**"
       - "templates/**"
       - "jetbrains/**"
-      - "README.md"
+      - "*.md"
       - "docs/**"
+      - ".github/copilot-instructions.md"
       - "CMakeLists.txt"
       - "cmake/**"
       - ".ide/clion/CMakeLists.txt"
@@ -44,7 +45,10 @@ jobs:
 
           for file in Path("jetbrains").rglob("*.xml"):
               ElementTree.parse(file)
-          for file in [Path("README.md"), *Path("docs").rglob("*.md")]:
+          documents = [*Path(".").glob("*.md"), Path(".github/copilot-instructions.md")]
+          for folder in (".claude", "docs", "jetbrains", "templates"):
+              documents += Path(folder).rglob("*.md")
+          for file in documents:
               for link in re.findall(r"\]\(([^)\s]+)\)", file.read_text(encoding="utf-8")):
                   url = urlsplit(link)
                   if not url.scheme and not url.netloc and url.path and not (file.parent / unquote(url.path)).exists():
