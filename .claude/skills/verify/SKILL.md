@@ -23,7 +23,7 @@ description: "変更した場所ごとの検証コマンドの一覧。Java の�
 
 ## tools
 
-[tools/AGENTS.md](../../../tools/AGENTS.md) の「検証」に従う。
+[tools/AGENTS.md](../../../tools/AGENTS.md) の「検証」に従う。PATH の `lr` は `.competitive-programming/` に展開した配布物で、`tools` の未公開の変更が入っていないので、変更の確認には使わない。
 
 ## C++
 
@@ -44,5 +44,5 @@ description: "変更した場所ごとの検証コマンドの一覧。Java の�
 - 検証のコマンドを `| tail` などでつなぐと、失敗しても終了コードが 0 になり、`&&` の先のコミットまで進む（型エラーを見落としてコミットしたことがある）。`set -o pipefail` を付けるか、検証とコミットを別のコマンドにする。
 - Bash のヒアドキュメントは、バックスラッシュを変換し、日本語を含むと失敗することがある。一括編集のスクリプトは、Write で作って実行する。
 - Git Bash から `wsl.exe` を呼ぶと、`/mnt/c/...` が Windows のパスに書き換わり、`$変数` も消える。スクリプトを一時フォルダに Write し、PowerShell から `wsl.exe -- bash "<パス>"` で実行する。
-- `tools` の `node_modules` は、ワークスペースの解決に必要。消すとランナーが動かない（`bun install` で戻す）。
+- `tools` の `node_modules` は、ワークスペースの解決に必要。消すと、ビルドもテストも動かない（`bun install` で戻す）。
 - 新しいコンテストの IDEA のモジュールは、AtCoder なら `scripts/new-atcoder-module.py`、yukicoder なら `scripts/new-yukicoder-module.py` で登録する。ICPC、AOJ、paiza、Codeforces は手動で登録する（`.ide/idea/.idea/modules.xml`）。別の環境では、`.ide/idea/.idea/misc.xml` の `<output url="file://$PROJECT_DIR$/../../out" />` も要る。
