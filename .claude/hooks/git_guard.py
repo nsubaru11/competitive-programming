@@ -14,8 +14,9 @@ from pathlib import Path
 
 PROJECT_DIR = Path(__file__).resolve().parents[2]
 TOOLS_DIR = PROJECT_DIR / "tools"
-CP_TOOLKIT_DIST = "userscripts/CpToolkit/dist/CpToolkit.user.js"
-CP_TOOLKIT_META = "userscripts/CpToolkit/meta.json"
+# 公開中の状態。新しい作業ブランチには upstream が無いので、push 先ではなく、これと比べる
+PUBLISHED = "origin/main"
+USERSCRIPT_DISTS = ":(glob)userscripts/*/dist/*.user.js"
 
 SEPARATORS = ("&&", "||", "|&", ";", "|", "&", "\n")
 CHANGE_DIRECTORY = {"cd", "chdir", "pushd", "sl", "set-location", "push-location"}
@@ -248,28 +249,30 @@ def same_directory(left: Path, right: Path) -> bool:
 		return False
 
 
-def cp_toolkit_warning(directory: Path) -> str:
-	"""本体か tools の push で、配布物が変わったのにバージョンが同じなら注意文を返す。"""
+def userscript_version(revision: str, folder: str) -> str | None:
+	meta = git_output(TOOLS_DIR, "show", f"{revision}:{folder}/meta.json")
+	try:
+		return json.loads(meta or "")["version"]
+	except (ValueError, KeyError, TypeError):
+		return None
+
+
+def userscript_warning(directory: Path) -> str:
+	"""本体か tools の push で、公開中と配布物が違うのにバージョンが同じ UserScript があれば、注意文を返す。"""
 	top = git_output(directory, "rev-parse", "--show-toplevel")
 	if top is None or not any(same_directory(Path(top), d) for d in (PROJECT_DIR, TOOLS_DIR)):
 		return ""
-	upstream = git_output(TOOLS_DIR, "rev-parse", "--abbrev-ref", "@{upstream}")
-	if upstream is None:
-		return ""
-	changed = git_output(TOOLS_DIR, "diff", "--name-only", upstream, "HEAD", "--", CP_TOOLKIT_DIST)
-	if not changed:
-		return ""
-	versions = []
-	for revision in (upstream, "HEAD"):
-		meta = git_output(TOOLS_DIR, "show", f"{revision}:{CP_TOOLKIT_META}")
-		try:
-			versions.append(json.loads(meta or "")["version"])
-		except (ValueError, KeyError, TypeError):
-			return ""
-	if versions[0] != versions[1]:
+	changed = git_output(TOOLS_DIR, "diff", "--name-only", PUBLISHED, "HEAD", "--", USERSCRIPT_DISTS)
+	same: list[str] = []
+	for dist in (changed or "").splitlines():
+		folder = dist.split("/dist/")[0]
+		version = userscript_version("HEAD", folder)
+		if version is not None and version == userscript_version(PUBLISHED, folder):
+			same.append(f"{folder.split('/')[-1]}（{version}）")
+	if not same:
 		return ""
 	return (
-		f"注意: CP Toolkit の配布物が変わっていますが、バージョンは {versions[1]} のままです。"
+		f"注意: 配布物が公開中のものと違うのに、バージョンが同じ UserScript があります。{'、'.join(same)}です。"
 		"動作が変わる変更なら、push の前に meta.json の version を上げてビルドし直します。"
 	)
 
@@ -298,7 +301,7 @@ def decide_pre(segments: list[list[str]], cwd: Path) -> tuple[str, str] | None:
 		elif subcommand == "push":
 			reason = check_force_push(arguments)
 			if not reason and not ask:
-				warning = cp_toolkit_warning(target)
+				warning = userscript_warning(target)
 				ask = "push の前の確認です。" + warning
 		else:
 			reason = ""

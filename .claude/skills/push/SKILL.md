@@ -31,18 +31,20 @@ disable-model-invocation: true
 - 秘密情報：`git diff @{upstream}..HEAD` に、セッション、パスワード、トークン、メールアドレスがない。
 - 公開できないファイル：`paiza/skill-check/`、`paiza/other/`、ICPC の問題データと問題 PDF が含まれていない。
 - 開催中のコンテスト：解答のコミットがあれば、そのコンテストが終了している。当日のコンテストは、コンテストのページで終了時刻を確かめる。
-- CP Toolkit：`tools` で `userscripts/CpToolkit/dist/CpToolkit.user.js` が変わっているなら、`meta.json` の `version` が上がっていて、上げた位置が変更の種類に合っている。版の付け方は [DEVELOPMENT.md](../../../tools/userscripts/CpToolkit/DEVELOPMENT.md) の「バージョンの付け方」に従う。
-- ブラウザでの確認：CP Toolkit の画面や動きが変わるなら、[tools/AGENTS.md](../../../tools/AGENTS.md) の「ブラウザでの確認」を済ませている。
+- UserScript のバージョン：`tools` で `userscripts/*/dist/` の配布物が公開中（`origin/main`）と違うなら、そのスクリプトの `meta.json` の `version` が上がっていて、上げた位置が変更の種類に合っている。どのスクリプトも、CP Toolkit の [DEVELOPMENT.md](../../../tools/userscripts/CpToolkit/DEVELOPMENT.md) の「バージョンの付け方」に従う。
+- ブラウザでの確認：UserScript の画面や動きが変わるなら、[tools/AGENTS.md](../../../tools/AGENTS.md) の「ブラウザでの確認」を済ませている。
 
 ## 3. submodule を push する
 
 まだ push していないコミットがある submodule だけを、`git -C tools push` のように push する。拒否されたら（リモートが先に進んでいるなど）、そこで止めて報告する。
 
-`tools` は、版のブランチ（`cp-toolkit/<版>` など）の push と公開を分ける。新しいブランチは `git -C tools push -u origin <ブランチ>` で push し、これは公開にならない。公開を頼まれたときだけ、次の順で `main` を進める。
+`tools` は、作業ブランチ（`cp-toolkit/<バージョン>` など）の push と公開を分ける。新しいブランチは `git -C tools push -u origin <ブランチ>` で push し、これは公開にならない。`main` を push すると、UserScript と案内サイトが公開される。公開を頼まれたときだけ、次の順で `main` を進める。
 
-1. `git -C tools switch main`
-2. `git -C tools merge --ff-only <ブランチ>`（fast-forward できなければ、止めて報告する）
-3. `git -C tools push`
+1. 公開する範囲に Local Runner の新しいバージョンがあれば、先に [Local Runner の開発文書](../../../tools/local-runner/docs/DEVELOPMENT.md) の「タグの作成から公開まで」に従い、Release を公開する。`main` を先に進めると、まだ配布していない機能の説明がサイトに載る。
+2. `git -C tools switch main`
+3. `git -C tools merge --ff-only <ブランチ>`（fast-forward できなければ、止めて報告する）
+4. `git -C tools push`
+5. 公開した作業ブランチを、[tools/AGENTS.md](../../../tools/AGENTS.md) の「Git」に従って、リモートとローカルから削除する。
 
 ## 4. 本体の参照を更新する
 

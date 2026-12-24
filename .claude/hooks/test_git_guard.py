@@ -4,6 +4,7 @@
 	python -m unittest discover -s .claude/hooks -p "test_*.py" -v
 """
 
+import json
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -98,10 +99,42 @@ class CheckForcePushTest(unittest.TestCase):
 		self.assertEqual(git_guard.check_force_push(["--follow-tags"]), "")
 
 
+class UserscriptWarningTest(unittest.TestCase):
+	def warn(self, versions: dict[str, tuple[str, str | None]], top: Path = git_guard.TOOLS_DIR) -> str:
+		"""versions は、公開中と配布物が違う UserScript の、公開中と今のバージョン。"""
+
+		def output(_directory: Path, *arguments: str) -> str | None:
+			if arguments[0] == "rev-parse":
+				return str(top)
+			if arguments[0] == "diff":
+				self.assertIn("origin/main", arguments)
+				return "\n".join(f"userscripts/{name}/dist/{name}.user.js" for name in versions)
+			revision, path = arguments[1].split(":")
+			version = versions[path.split("/")[1]][0 if revision == "origin/main" else 1]
+			return None if version is None else json.dumps({"version": version})
+
+		with mock.patch.object(git_guard, "git_output", side_effect=output):
+			return git_guard.userscript_warning(CWD)
+
+	def test_warns_about_every_script_with_the_same_version(self) -> None:
+		warning = self.warn({"A": ("1.0.0", "1.0.0"), "B": ("2.0.0", "2.0.1"), "C": ("3.1.0", "3.1.0")})
+		self.assertIn("A（1.0.0）、C（3.1.0）", warning)
+		self.assertNotIn("B（", warning)
+
+	def test_no_warning(self) -> None:
+		self.assertEqual(self.warn({}), "")
+		self.assertEqual(self.warn({"A": ("1.0.0", "1.0.1")}), "")
+		self.assertEqual(self.warn({"A": ("1.0.0", None)}), "")
+
+	def test_ignores_other_repositories(self) -> None:
+		other = git_guard.PROJECT_DIR / "library"
+		self.assertEqual(self.warn({"A": ("1.0.0", "1.0.0")}, other), "")
+
+
 class DecidePreTest(unittest.TestCase):
 	def decide(self, command: str):
 		# push のときの git の呼び出しを避ける
-		with mock.patch.object(git_guard, "cp_toolkit_warning", return_value=""):
+		with mock.patch.object(git_guard, "userscript_warning", return_value=""):
 			return git_guard.decide_pre(segments(command), CWD)
 
 	def test_no_decision_for_other_commands(self) -> None:

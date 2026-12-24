@@ -33,9 +33,9 @@ description: "本体と submodule（tools、library/java、library/cpp）でコ�
 - 追加する差分に、セッション、パスワード、トークン、メールアドレスがないか読んで確かめる。中身を読まずに追加しない。
 - `.atcoder/`、`.aoj/`、`.codeforces/`、`.icpc/`、`.env`、`paiza/skill-check/`、`paiza/other/`、ICPC の問題データと問題 PDF は追加しない。
 
-## 4. CP Toolkit のバージョン
+## 4. UserScript のバージョン
 
-`tools/userscripts/CpToolkit/dist/CpToolkit.user.js` が変わるコミットでは、[DEVELOPMENT.md](../../../tools/userscripts/CpToolkit/DEVELOPMENT.md) の「バージョンの付け方」を読む。前回の push 以降でまだ上げていなければ、`meta.json` の `version` を上げてビルドし直す。上げない場合（動作が変わらない整形など）は、その理由をコミットメッセージに書く。
+`tools/userscripts/*/dist/` の配布物が変わるコミットでは、CP Toolkit の [DEVELOPMENT.md](../../../tools/userscripts/CpToolkit/DEVELOPMENT.md) の「バージョンの付け方」を読む（どのスクリプトも同じ）。公開中（`origin/main`）からまだ上げていなければ、そのスクリプトの `meta.json` の `version` を上げてビルドし直す。上げない場合（動作が変わらない整形など）は、その理由をコミットメッセージに書く。
 
 ## 5. コミットする
 
