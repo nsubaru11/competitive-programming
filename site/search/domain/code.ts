@@ -6,7 +6,12 @@ export type CodeBlock = {
 	/** own は自分で書いた部分、imports は先頭に並ぶ import など、shared はテンプレートの共通部分。 */
 	readonly kind: "own" | "imports" | "shared";
 	readonly text: string;
+	/** text の最初の行が、元のファイルの何行目か。 */
+	readonly firstLine: number;
 };
+
+/** 元のファイルでの行番号を付けた行。 */
+export type CodeLine = {readonly number: number; readonly text: string};
 
 /** 先頭に並ぶ import など。間の空行も含める。 */
 const IMPORTS = /^(?:(?:(?:import|from) |#include).*\n|[ \t]*\n)+/;
@@ -35,11 +40,15 @@ export function fullCode(code: readonly CodePart[], shared: readonly string[]): 
 
 /** コードを、読むときに畳む部分と、畳まない部分に分けて並べる。続いている共通部分は、1つにまとめる。 */
 export function blocksOf(code: readonly CodePart[], shared: readonly string[]): readonly CodeBlock[] {
-	const blocks: {readonly kind: CodeBlock["kind"]; text: string}[] = [];
+	const blocks: {readonly kind: CodeBlock["kind"]; text: string; readonly firstLine: number}[] = [];
+	let line = 1;
 	const add = (kind: CodeBlock["kind"], text: string): void => {
 		const last = blocks.at(-1);
-		if (last?.kind === kind) last.text += text;
-		else if (text.trim() !== "") blocks.push({kind, text});
+		const isBlank = text.trim() === "";
+		// 空行だけの部分は、行番号がずれないように、前のまとまりに含める
+		if (last && (last.kind === kind || isBlank)) last.text += text;
+		else if (!isBlank) blocks.push({kind, text, firstLine: line});
+		line += text.split("\n").length - 1;
 	};
 	for (const [i, part] of code.entries()) {
 		if (typeof part === "number") {
@@ -53,7 +62,18 @@ export function blocksOf(code: readonly CodePart[], shared: readonly string[]): 
 	return blocks;
 }
 
-/** words のどれかを含む行を、先頭から limit 行まで選ぶ。words は normalize でそろえてあるものとする。 */
-export function linesWith(words: readonly string[], code: string, limit: number): readonly string[] {
-	return code.split("\n").filter(line => words.some(word => normalize(line).includes(word))).slice(0, limit).map(line => line.trim());
+/** 自分で書いた部分の行を、元のファイルでの行番号を付けて並べる。 */
+function ownLines(code: readonly CodePart[], shared: readonly string[]): readonly CodeLine[] {
+	let next = 1;
+	return code.flatMap(part => {
+		const first = next;
+		const lines = (typeof part === "number" ? shared[part] ?? "" : part).split("\n");
+		next += lines.length - 1;
+		return typeof part === "number" ? [] : lines.map((text, i) => ({number: first + i, text: text.trim()}));
+	});
+}
+
+/** 自分で書いた部分から、words のどれかを含む行を、先頭から limit 行まで選ぶ。words は normalize でそろえてあるものとする。 */
+export function linesWith(words: readonly string[], code: readonly CodePart[], shared: readonly string[], limit: number): readonly CodeLine[] {
+	return ownLines(code, shared).filter(({text}) => words.some(word => normalize(text).includes(word))).slice(0, limit);
 }
