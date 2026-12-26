@@ -18,6 +18,7 @@ description: "本体と submodule（tools、library/java、library/cpp）でコ�
 
 - 手順1で選んだ差分を読み、依頼にない変更が混ざっていないか確かめる。追跡済みファイルは `git diff HEAD -- <対象パス>` でステージ済みの変更も含めて確認し、対象の未追跡ファイルは中身を読む。
 - 差分が3ファイル以内で、追加と削除の合計が50行以内なら、自分で読むだけにして `scope-reviewer` を省く（2026-11-29 の利用者の判断）。コンテストの解答と、submodule の参照だけの更新でも省く。
+- 利用者が読む文（README、サイトの説明、画面の文言など）が差分にあれば、`scope-reviewer` を省くときも、`tools/docs/USER_TEXT.md` の手順で一文ずつ見直す。
 - それより大きい差分は、次のどれかに当たるなら `scope-reviewer` に照合させる。
     - 複数のファイルにわたる変更
     - `library/` と `tools/` のソースの変更
