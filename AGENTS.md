@@ -57,6 +57,7 @@
 - インデントは原則タブ。書式は `.editorconfig` と `.clang-format` に従う。`templates/` 内は整形しない。
 - ルートの `README.md` は概要・フォルダ構成・使用バージョンだけを短く保つ。手順や仕様は `docs/` に置く。
 - セッションやパスワードはサイトごとの `.atcoder/`・`.aoj/`・`.codeforces/`・`.icpc/` に置き、ソースに書かない。これらと `.env` はGitの管理外。
+- AtCoderに関する手元だけの資料（取得した問題文や解説、ラベル付けの作業の結果など）は、`.claude/local/` ではなく、リポジトリの `.atcoder/` に置く。セッションやパスワードなど、AIが読み書きしてはいけないものは `.atcoder/.secret/` に分ける。
 - paizaのスキルチェック（`paiza/skill-check/`・`paiza/other/`）と、ICPCの問題データ・問題PDFはGitに入れない。
 
 ## Git
