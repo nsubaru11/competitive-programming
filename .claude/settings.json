@@ -1,14 +1,14 @@
 {
 	"permissions": {
 		"deny": [
-			"Read(/.atcoder/**)",
+			"Read(/.atcoder/.secret/**)",
 			"Read(/.aoj/**)",
 			"Read(/.codeforces/**)",
 			"Read(/.icpc/**)",
 			"Read(.env)",
 			"Read(.env.*)",
 			"Read(session.txt)",
-			"Edit(/.atcoder/**)",
+			"Edit(/.atcoder/.secret/**)",
 			"Edit(/.aoj/**)",
 			"Edit(/.codeforces/**)",
 			"Edit(/.icpc/**)",
