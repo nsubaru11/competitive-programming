@@ -87,6 +87,8 @@ submodule を取得し、`tools` で `bun install` を実行しておく（[最�
 
 `site/` の TypeScript は、[tools の書き方](../tools/docs/DEVELOPMENT.md#typescript)に合わせる。エラーの文言だけは、`scripts/` と同じく日本語で書く。
 
+定期的な取得、ほかのサイトからの取得、ブラウザへの保存を足すときは、[tools の「複数タブでの処理」](../tools/docs/DEVELOPMENT.md#複数タブでの処理)に従う。
+
 ## 公開
 
 解答、`site/`、索引を作る処理、submodule（`tools` と `library/java`）の参照のどれかを `main` に push すると、[pages.yml](../.github/workflows/pages.yml) が検査とサイト作りを行い、すべて成功したときだけ公開する。GitHub の Actions の画面から、手動でも実行できる。PR と、`main` ではないブランチでは、検査とサイト作りだけを行い、公開しない。
