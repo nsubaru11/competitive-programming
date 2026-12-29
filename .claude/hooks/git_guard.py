@@ -14,6 +14,7 @@ from pathlib import Path
 
 PROJECT_DIR = Path(__file__).resolve().parents[2]
 TOOLS_DIR = PROJECT_DIR / "tools"
+SUBMODULES = ("library/cpp", "library/java", "tools")
 # 公開中の状態。新しい作業ブランチには upstream が無いので、push 先ではなく、これと比べる
 PUBLISHED = "origin/main"
 USERSCRIPT_DISTS = ":(glob)userscripts/*/dist/*.user.js"
@@ -277,6 +278,24 @@ def userscript_warning(directory: Path) -> str:
 	)
 
 
+def submodule_warning(directory: Path) -> str:
+	"""本体の push で、公開前のコミットか古いコミットを submodule の参照に記録していれば、注意文を返す。"""
+	top = git_output(directory, "rev-parse", "--show-toplevel")
+	if top is None or not same_directory(Path(top), PROJECT_DIR):
+		return ""
+	warning = ""
+	for path in SUBMODULES:
+		before = git_output(PROJECT_DIR, "rev-parse", f"{PUBLISHED}:{path}")
+		after = git_output(PROJECT_DIR, "rev-parse", f"HEAD:{path}")
+		if before is None or after is None or before == after:
+			continue
+		if git_output(PROJECT_DIR / path, "merge-base", "--is-ancestor", after, PUBLISHED) is None:
+			warning += f"注意: 本体が参照する {path} のコミットが、公開中の main に含まれていません。"
+		elif git_output(PROJECT_DIR / path, "merge-base", "--is-ancestor", before, after) is None:
+			warning += f"注意: 本体が参照する {path} のコミットが、公開中の本体が参照するものより古くなっています。"
+	return warning
+
+
 def decide_pre(segments: list[list[str]], cwd: Path) -> tuple[str, str] | None:
 	"""(判定, 理由) を返す。判定しない場合は None。"""
 	directory = cwd
@@ -301,7 +320,7 @@ def decide_pre(segments: list[list[str]], cwd: Path) -> tuple[str, str] | None:
 		elif subcommand == "push":
 			reason = check_force_push(arguments)
 			if not reason and not ask:
-				warning = userscript_warning(target)
+				warning = userscript_warning(target) + submodule_warning(target)
 				ask = "push の前の確認です。" + warning
 		else:
 			reason = ""

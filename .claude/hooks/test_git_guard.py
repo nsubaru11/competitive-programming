@@ -131,10 +131,45 @@ class UserscriptWarningTest(unittest.TestCase):
 		self.assertEqual(self.warn({"A": ("1.0.0", "1.0.0")}, other), "")
 
 
+class SubmoduleWarningTest(unittest.TestCase):
+	def warn(self, ancestors: set[tuple[str, str]], after: str = "new", top: Path = git_guard.PROJECT_DIR) -> str:
+		"""tools の参照だけを old から after に変えた push。ancestors は、祖先と子孫の組。"""
+
+		def output(directory: Path, *arguments: str) -> str | None:
+			if arguments[:2] == ("rev-parse", "--show-toplevel"):
+				return str(top)
+			if arguments[0] == "rev-parse":
+				revision, path = arguments[1].split(":")
+				return after if (revision, path) == ("HEAD", "tools") else "old"
+			self.assertEqual(directory, git_guard.TOOLS_DIR)
+			return "" if arguments[2:] in ancestors else None
+
+		with mock.patch.object(git_guard, "git_output", side_effect=output):
+			return git_guard.submodule_warning(CWD)
+
+	def test_published_and_newer(self) -> None:
+		self.assertEqual(self.warn({("new", "origin/main"), ("old", "new")}), "")
+
+	def test_unchanged(self) -> None:
+		self.assertEqual(self.warn(set(), after="old"), "")
+
+	def test_warns_about_unpublished_commit(self) -> None:
+		self.assertIn("tools のコミットが、公開中の main に含まれていません", self.warn({("old", "new")}))
+
+	def test_warns_about_older_commit(self) -> None:
+		self.assertIn("より古くなっています", self.warn({("new", "origin/main"), ("new", "old")}))
+
+	def test_ignores_submodules(self) -> None:
+		self.assertEqual(self.warn(set(), top=git_guard.TOOLS_DIR), "")
+
+
 class DecidePreTest(unittest.TestCase):
 	def decide(self, command: str):
 		# push のときの git の呼び出しを避ける
-		with mock.patch.object(git_guard, "userscript_warning", return_value=""):
+		with (
+			mock.patch.object(git_guard, "userscript_warning", return_value=""),
+			mock.patch.object(git_guard, "submodule_warning", return_value=""),
+		):
 			return git_guard.decide_pre(segments(command), CWD)
 
 	def test_no_decision_for_other_commands(self) -> None:

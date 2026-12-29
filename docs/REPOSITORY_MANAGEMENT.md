@@ -45,7 +45,7 @@ git pull --ff-only
 git submodule update --init --recursive
 ```
 
-`git submodule update` は、記録と異なるコミットにいる submodule を、記録したコミットへ移す。ブランチにいた submodule は、ブランチから外れる。submodule で開発を続けているときは、代わりにその submodule の中で `git pull --ff-only` を実行する。
+`git submodule update` は、記録と異なるコミットにいる submodule を、記録したコミットへ移す。ブランチにいた submodule は、ブランチから外れる。submodule で開発を続けているときは、2行目を実行しない。その submodule の中では `git pull --ff-only` を実行し、ほかの submodule は `git submodule update --init <submodule>` で1つずつ更新する。
 
 ### submodule の編集を始める
 
@@ -64,7 +64,7 @@ git submodule update --init --recursive
 
 push の順番は、submodule が先、本体が後。本体を先に push すると、他の人が clone したときに、存在しないコミットを指してしまう。`push.recurseSubmodules=check` を設定しておくと、先に push していない submodule があれば git が止める。手順は [push の skill](../.claude/skills/push/SKILL.md) にある。
 
-`push.recurseSubmodules=check` は、作業ブランチだけに push したコミットも通す。本体の [サイト](SITE.md) は記録した `tools` の処理で作るので、`tools` の作業ブランチだけを push したときは、本体の参照を更新しない。
+`push.recurseSubmodules=check` は、作業ブランチだけに push したコミットも通す。本体の [サイト](SITE.md) は記録した `tools` の処理で作るので、`tools` の作業ブランチだけを push したときは、本体の参照を更新しない。公開前のコミットか古いコミットを参照したまま本体を push しようとすると、Claude Code の hook が確認の画面で知らせる。
 
 本体の `git status` に `M tools` と出るのは、`tools` のコミットが記録と異なるという意味で、通常の状態。
 
