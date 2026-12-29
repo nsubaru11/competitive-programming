@@ -14,6 +14,10 @@ on:
       - "CMakeLists.txt"
       - "cmake/**"
       - ".ide/clion/CMakeLists.txt"
+      # submodule の参照。文書から submodule の見出しへのリンクを確かめる
+      - "library/cpp"
+      - "library/java"
+      - "tools"
       - ".github/workflows/repository.yml"
   pull_request:
     paths: *paths
@@ -34,26 +38,20 @@ jobs:
         with:
           persist-credentials: false
           submodules: true
-      - name: Check scripts, JetBrains XML and local documentation links
+      - name: Check scripts and JetBrains XML
         run: |
           python3 -m compileall -q scripts
           python3 - <<'PY'
-          import re
           from pathlib import Path
-          from urllib.parse import unquote, urlsplit
           from xml.etree import ElementTree
 
           for file in Path("jetbrains").rglob("*.xml"):
               ElementTree.parse(file)
-          documents = [*Path(".").glob("*.md"), Path(".github/copilot-instructions.md")]
-          for folder in (".claude", "docs", "jetbrains", "templates"):
-              documents += Path(folder).rglob("*.md")
-          for file in documents:
-              for link in re.findall(r"\]\(([^)\s]+)\)", file.read_text(encoding="utf-8")):
-                  url = urlsplit(link)
-                  if not url.scheme and not url.netloc and url.path and not (file.parent / unquote(url.path)).exists():
-                      raise SystemExit(f"{file}: missing link target {link}")
           PY
+      - name: Test the scripts
+        run: python3 -m unittest discover -s scripts -p "test_*.py"
+      - name: Check local documentation links
+        run: python3 scripts/check-doc-links.py
       - name: Test the git guard hook
         run: python3 -m unittest discover -s .claude/hooks -p "test_*.py"
       - name: Verify template sync in temporary IDE directories

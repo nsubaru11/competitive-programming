@@ -34,6 +34,11 @@ description: "変更した場所ごとの検証コマンドの一覧。Java の�
 - 静的解析：ルートの `.venv`（uv で管理）。`uv sync` のあと `uv run python <ファイル>`。
 - 実行：WSL の CPython・PyPy・Codon。
 - 報告には、どちらの環境で確かめたかを書く。
+- 本体の `scripts/`：ルートで `python -m unittest discover -s scripts -p "test_*.py"`。
+
+## 文書
+
+本体の文書を変えたときは、ルートで `python scripts/check-doc-links.py` を実行する。submodule の見出しは、本体が記録したコミットの内容と照合するので、手元の submodule にある見出しでも「missing heading」になることがある。
 
 ## サイト
 
