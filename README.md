@@ -56,4 +56,4 @@ competitive-programming/
 | C++    | GCC 15.2.0（WSL、AtCoderはGNU C++23）                                       |
 | Python | CPython 3.13.7 / PyPy 3.11-v7.3.20 / Codon 0.19.3（WSL）                    |
 
-ライセンスは [0BSD](LICENSE) です。各submoduleには、それぞれのリポジトリのライセンスが適用されます。
+ライセンスは [0BSD](LICENSE) です。問題の題名と難易度は、0BSD の対象外です。各submoduleには、それぞれのリポジトリのライセンスが適用されます。
