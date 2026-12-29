@@ -48,12 +48,19 @@ disable-model-invocation: true
 
 ## 4. 本体の参照を更新する
 
-`git status --short` に submodule の変更（`M tools` など）があれば、その submodule だけを名指しで `git add` し、コミットする。
+`git status --short` に submodule の変更（`M tools` など）があれば、その submodule だけを名指しで `git add` し、コミットする。追加する前に、submodule ごとに次の2つを確かめる（`tools` の例）。
+
+- 公開済み：`git -C tools merge-base --is-ancestor HEAD origin/main` が終了コード 0 になる。1 なら、作業ブランチだけにあるコミットなので、参照を更新しない。本体の Pages は、参照した `tools` の処理でサイトを作る。
+- 今の記録より新しい：`git -C tools merge-base --is-ancestor <記録したコミット> HEAD` が終了コード 0 になる。記録したコミットは、本体の `git rev-parse HEAD:tools` で分かる。0 以外なら、手元が古いか、履歴が分かれているので、参照を更新しない。[REPOSITORY_MANAGEMENT.md](../../../docs/REPOSITORY_MANAGEMENT.md) の「既にある clone を新しくする」を案内する。
+
+更新しなかった submodule は、理由を手順6で報告する。ほかの submodule の更新と、本体の push は続けてよい。
 
 - メッセージは `chore: tools を更新`。複数あるときは `chore: library/java、tools を更新` のように `、` でつなぐ。
 - ほかの未コミットの変更は含めない。
 
 ## 5. 本体を push する
+
+先に `python scripts/check-doc-links.py` を実行する。submodule の見出しが無いと出たら、公開前の submodule にだけある見出しを本体の文書が参照している。push せずに報告し、submodule を先に公開するか、このまま push するかを利用者に尋ねる。
 
 `git push` を実行する。
 

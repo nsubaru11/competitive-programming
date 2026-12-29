@@ -12,6 +12,8 @@
 
 submodule は、それぞれ単独で clone して使える公開リポジトリで、AGENTS.md も自己完結している。本体は、各 submodule の特定のコミットを記録する（gitlink）。submodule の開発が進んでも、本体が参照を更新するまで、本体の見る内容は変わらない。
 
+本体の文書から submodule の文書へは、相対リンクで案内する。手元で開くためのリンクで、GitHub の画面では開けない（404 になる）。GitHub で読むときは、submodule のリポジトリを直接開く。
+
 この形は、Git の用語では「スーパープロジェクトと submodule」、運用の呼び方では「メタリポジトリ」や「調整型のポリリポ」と呼ぶ。
 
 ## 取得
@@ -29,25 +31,46 @@ git submodule update --init --recursive
 取得できたかは `git submodule status` で確かめる。各行の先頭の記号は次のとおり。
 
 - 記号なし：本体の記録と同じコミットがチェックアウトされている。
-- `+`：本体の記録と異なるコミットがチェックアウトされている。submodule の中で新しいコミットを作ったあとなどに出る。
+- `+`：本体の記録と異なるコミットがチェックアウトされている。submodule の中で新しいコミットを作ったあとと、本体だけを新しくして submodule が古いままのときに出る。
 - `-`：初期化されていない。中身が空になる。
 
 submodule が空だと、`tools` と `library` の AGENTS.md も存在しない。AI が指示を読めない原因になるので、作業の前に確かめる。
+
+### 既にある clone を新しくする
+
+本体と submodule を続けて新しくする。本体だけを新しくすると、submodule が古いまま残り、その状態で参照をコミットすると、本体の記録が古いコミットへ戻る。
+
+```powershell
+git pull --ff-only
+git submodule update --init --recursive
+```
+
+`git submodule update` は、記録と異なるコミットにいる submodule を、記録したコミットへ移す。ブランチにいた submodule は、ブランチから外れる。submodule で開発を続けているときは、代わりにその submodule の中で `git pull --ff-only` を実行する。
+
+### submodule の編集を始める
+
+取得した直後の submodule は、どのブランチにも属さない状態（detached HEAD）で、記録したコミットを開いている。読むだけなら、このままでよい。この状態でコミットすると、次の `git submodule update` のあとに、どのブランチからもたどれなくなる。編集の前に、次の順でブランチへ移る。
+
+1. `git -C <submodule> status -sb` で、今のブランチと未コミットの変更を見る。ブランチにいれば、そのまま続ける。
+2. ブランチにいなければ、`git -C <submodule> fetch` のあと、`library/java` と `library/cpp` は `git -C <submodule> switch main` で `main` へ移る（リモートより古ければ `git pull --ff-only` で進める）。`tools` は作業ブランチへ移る。無ければ、`git -C tools switch -c <ブランチ> origin/main` で作る（[tools/AGENTS.md](../tools/AGENTS.md) の「Git」）。
+3. ブランチの先端が本体の記録より進んでいることがある。`git submodule status` の `+` で分かる。編集は先端から始める。
 
 ## 更新と push
 
 1. submodule の中で変更をコミットする（メッセージは、それぞれの AGENTS.md の「Git」に従う）。
 2. submodule を push する。
-3. 本体で、submodule の参照を更新するコミットを作る（`chore: tools を更新`）。
+3. 本体で、submodule の参照を更新するコミットを作る（`chore: tools を更新`）。参照するのは、submodule の `origin/main` に含まれ、今の記録より新しいコミットだけにする。
 4. 本体を push する。
 
 push の順番は、submodule が先、本体が後。本体を先に push すると、他の人が clone したときに、存在しないコミットを指してしまう。`push.recurseSubmodules=check` を設定しておくと、先に push していない submodule があれば git が止める。手順は [push の skill](../.claude/skills/push/SKILL.md) にある。
+
+`push.recurseSubmodules=check` は、作業ブランチだけに push したコミットも通す。本体の [サイト](SITE.md) は記録した `tools` の処理で作るので、`tools` の作業ブランチだけを push したときは、本体の参照を更新しない。
 
 本体の `git status` に `M tools` と出るのは、`tools` のコミットが記録と異なるという意味で、通常の状態。
 
 ## GitHub Actions
 
-各リポジトリで検証を完結させる。本体の [Repository checks](../.github/workflows/repository.yml) は、スクリプトの構文、hook のテスト、共有 XML、文書の相対リンク、一時フォルダでのテンプレート同期、CMake の構成と C++ テンプレートのビルドを確認する。解答のビルドや個人の IDE 設定の変更は行わない。[サイトの公開](SITE.md#公開)は、解答の変更でも起動する。
+各リポジトリで検証を完結させる。本体の [Repository checks](../.github/workflows/repository.yml) は、スクリプトの構文とテスト、hook のテスト、共有 XML、文書の相対リンクと見出し、一時フォルダでのテンプレート同期、CMake の構成と C++ テンプレートのビルドを確認する。submodule へのリンクは、本体が記録したコミットの内容と照合する。手元では `python scripts/check-doc-links.py` で確かめられる。解答のビルドや個人の IDE 設定の変更は行わない。[サイトの公開](SITE.md#公開)は、解答の変更でも起動する。
 
 - [Java](../library/java/test/README.md#github-actions) は Gradle のテストと Qodana の静的解析を独立して実行する。
 - [C++](../library/cpp/README.md#github-actions) は変更されたヘッダーと対応する利用例を検査する。
