@@ -82,7 +82,7 @@ def dictionary_xml(words):
 	lines += ["    </words>", "  </dictionary>", "</component>"]
 	return ("\n".join(lines) + "\n").encode("utf-8")
 
-def settings_plan():
+def settings_plan(notes):
 	result = {}
 	targets = sorted(path for path in IDE_ROOT.glob("*/.idea") if path != SETTINGS_SOURCE)
 	for target in targets:
@@ -90,9 +90,13 @@ def settings_plan():
 			for source in (SETTINGS_SOURCE / name).rglob("*"):
 				if source.is_file():
 					result[target / source.relative_to(SETTINGS_SOURCE)] = source.read_bytes()
-			for existing in (target / name).rglob("*"):
-				if existing.is_file() and not (SETTINGS_SOURCE / existing.relative_to(target)).is_file():
-					result[existing] = None
+			extra = [existing for existing in (target / name).rglob("*")
+				if existing.is_file() and not (SETTINGS_SOURCE / existing.relative_to(target)).is_file()]
+			# 同期元のフォルダが無いのは、IDEA をまだ設定していないとき。空のフォルダは、すべて消した結果とみなす
+			if extra and not (SETTINGS_SOURCE / name).is_dir():
+				notes.append(".ide/idea/.idea/" + name + " が無いため、" + target.parent.name + " の " + name + " を削除しない")
+				continue
+			result.update(dict.fromkeys(extra))
 	current = {}
 	for project in [SETTINGS_SOURCE, *targets]:
 		path = project / DICTIONARY
@@ -135,7 +139,7 @@ def main():
 	if args.pull:
 		plan = pull_plan(args.config_root, latest_config, args.prune, notes)
 	else:
-		plan = {**template_plan(args.config_root, args.prune, notes), **settings_plan(),
+		plan = {**template_plan(args.config_root, args.prune, notes), **settings_plan(notes),
 			**push_plan(args.config_root, latest_config, args.prune, notes)}
 	changes = []
 	for path, desired in plan.items():

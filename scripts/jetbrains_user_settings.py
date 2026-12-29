@@ -108,7 +108,9 @@ def pull_plan(config_root, latest_config, prune, notes):
 				notes.append(name + " にユーザーのホームのパスがあるため、取り込まない")
 				continue
 			add(result, source / name, text)
-		if prune:
+		if prune and not target.is_dir():
+			notes.append(target.parent.name + " に " + target.name + " フォルダが無いため、" + source.name + " のファイルを削除しない")
+		elif prune:
 			for name, path in managed_files(source, patterns).items():
 				if name not in found:
 					result[path] = None

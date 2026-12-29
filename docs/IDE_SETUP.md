@@ -96,7 +96,7 @@ scripts/sync-jetbrains.pyが、次の4つをまとめて同期します。通常
 - 対象のIDEと、テンプレートのフォルダとの対応は、scripts/jetbrains_ides.pyにまとめています。
 - テンプレートはフォルダでIDEが決まり、ファイル名がテンプレート名になります。templates/javaのClass.javaだけはIDE標準のテンプレートを上書きするため、fileTemplates/internalに置きます。READMEとtemplates/headerは同期しません。
 - Java以外のテンプレートは、#や$を含む行をVelocityが解釈しないよう、そのまま出力される形に変換して書き込みます。
-- codeStyles・inspectionProfiles・scopesは.ide/ideaと同じ内容にそろえ、.ide/ideaにないファイルは削除します。コードスタイルなどはIntelliJ IDEAで変更してから同期します。
+- codeStyles・inspectionProfiles・scopesは.ide/ideaと同じ内容にそろえ、.ide/ideaにないファイルは削除します。.ide/idea/.ideaにフォルダ自体が無いときは、IDEAをまだ設定していないとみなし、削除しません。`--pull` と `--prune` を併せたときも、IDEの設定にtemplatesやtoolsのフォルダが無ければ、リポジトリのファイルを削除しません。コードスタイルなどはIntelliJ IDEAで変更してから同期します。
 - dictionariesは全IDEの単語を合わせて、すべてに書き込みます。単語がそろっていれば書き換えません。
 
 実行はリポジトリのルートで `.venv\Scripts\python.exe scripts\sync-jetbrains.py` とします。
