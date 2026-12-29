@@ -44,9 +44,9 @@ def document(path, commits):
 	for folder, commit in commits.items():
 		if path == folder or path.startswith(folder + "/"):
 			name = commit + ":" + path[len(folder) + 1:]
-			if git("cat-file", "-e", name, folder=REPO / folder) is None:
-				return False, None
-			return True, git("show", name, folder=REPO / folder) if path.endswith(".md") else None
+			markdown = path.endswith(".md")
+			output = git(*(("show",) if markdown else ("cat-file", "-e")), name, folder=REPO / folder)
+			return output is not None, output if markdown else None
 	target = REPO / path
 	return target.exists(), target.read_text(encoding="utf-8") if target.is_file() and target.suffix == ".md" else None
 

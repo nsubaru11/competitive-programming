@@ -1,6 +1,6 @@
 ---
 name: verify
-description: "変更した場所ごとの検証コマンドの一覧。Java の解答とライブラリ、tools（Local Runner、UserScript）、C++、Python、解答を検索するサイトの変更を確かめるときに使う。"
+description: "変更した場所ごとの検証コマンドの一覧。Java の解答とライブラリ、tools（Local Runner、UserScript）、C++、Python、本体の文書、解答を検索するサイトの変更を確かめるときに使う。"
 ---
 
 # 検証の方法
