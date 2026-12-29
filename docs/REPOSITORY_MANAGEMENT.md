@@ -53,7 +53,13 @@ push の順番は、submodule が先、本体が後。本体を先に push す�
 - [C++](../library/cpp/README.md#github-actions) は変更されたヘッダーと対応する利用例を検査する。
 - [tools](../tools/docs/DEVELOPMENT.md#github-actions) は通常の検査、性能計測、配布を分ける。
 
-各リポジトリの Action はコミット SHA で固定し、Dependabot の更新候補は月1回にまとめる。
+各リポジトリの Action はコミット SHA で固定し、Dependabot の更新候補は月1回にまとめる。Dependabot が知らせるのは Action だけなので、候補を見るときに次の依存も確かめる。
+
+- 本体：`uv.lock` と `.python-version`。`contest` のパッケージは AtCoder に合わせて固定しているので、更新の有無ではなく脆弱性だけを調べる（`uv audit`）。
+- `library/java`：Gradle Wrapper と、[libs.versions.toml](../library/java/gradle/libs.versions.toml) の JUnit と JaCoCo。
+- `tools`：[依存の定期確認](../tools/docs/DEVELOPMENT.md#依存の定期確認)。
+
+照会に失敗したものは、「問題なし」とせずに分けて残す。
 
 ## 知識の置き場所
 
@@ -81,9 +87,9 @@ Claude Code の設定は `.claude/` にある。構成は [.claude/README.md](..
 
 ツールのバージョンは、各ツールの標準の仕組みで固定する（[DECISIONS.md](DECISIONS.md) の T-02）。
 
-- Python：`.python-version`、`uv.lock`、`pyproject.toml` の `requires-python`。`uv sync` で、固定した環境になる。
+- Python：`.python-version`、`uv.lock`、`pyproject.toml` の `requires-python`。`uv sync` で、固定した環境になる。静的解析だけに使うので、3.13 系の最新の修正版にする。WSL の CPython は AtCoder に合わせて 3.13.7 のままにする。
 - Bun：`tools/package.json` の `packageManager`。CI の workflow は `bun-version` を省き、`setup-bun` が `packageManager` を読む。`bun run check:docs` が、食い違いと `packageManager` の欠落を見つける。
-- JDK：`library/java` の Gradle の toolchain が、JDK 24 を要求する。見つからないと、ビルドが失敗する。
+- JDK：`library/java` の Gradle の toolchain が、JDK 24 を要求する。見つからないと、ビルドが失敗する。CI は、Gradle の起動と Local Runner のビルドに、長期サポート版の JDK 25 を使う。
 - CMake：`cmake_minimum_required(VERSION 4.0)`。
 - GCC 15.2、PyPy、Codon（WSL の実行環境）：手動で導入していて、固定の仕組みは無い。
 
