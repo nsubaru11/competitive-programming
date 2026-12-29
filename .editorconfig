@@ -23,6 +23,8 @@ trim_trailing_whitespace = true
 indent_style = space
 indent_size = 2
 insert_final_newline = false
+trim_trailing_whitespace = false
+ij_formatter_enabled = false
 
 [*.java]
 ij_continuation_indent_size = 8
@@ -121,12 +123,9 @@ max_line_length = off
 indent_style = space
 indent_size = 2
 
-# TOMLは、uvが書く形式に合わせて空白4つにする。uv.lockはuvが生成するため整形しない。
+# TOMLは、uvが書く形式に合わせて空白4つにする。
 [*.toml]
 indent_style = space
-
-[uv.lock]
-ij_formatter_enabled = false
 
 # Markdownの改行記法と、入出力データの末尾空白を保持する。
 [*.{md,txt,in,out,ans}]
@@ -171,3 +170,39 @@ ij_formatter_enabled = false
 [templates/python/Debug.py]
 ij_python_blank_lines_around_top_level_classes_functions = 0
 ij_python_keep_blank_lines_in_declarations = 0
+
+# 次のファイルは原文や生成されたままの形を保つため、整形も行末の空白の削除もしない。
+# 「/」を含むパターンは、このファイルのあるフォルダからのパスになる。名前だけのパターンとは、1つの波括弧にまとめない。
+
+# ライセンスの原文と、第三者の著作権表示。
+[{LICENSE,NOTICES.txt,THIRD_PARTY_NOTICES.md}]
+ij_formatter_enabled = false
+trim_trailing_whitespace = false
+
+[tools/{LICENSES,local-runner/release/licenses}/**]
+ij_formatter_enabled = false
+trim_trailing_whitespace = false
+
+# コマンドやスクリプトが書き出すファイル。UserScriptの配布物は、CIがビルドの結果との一致を調べる。
+[{bun.lock,uv.lock}]
+ij_formatter_enabled = false
+trim_trailing_whitespace = false
+
+[tools/userscripts/*/{dist,dist-dev}/**]
+ij_formatter_enabled = false
+trim_trailing_whitespace = false
+
+[tools/{local-runner/data/atcoder-task-exceptions.json,scripts/quality-baseline.json,site/apps/problem-atlas/data/problems.jsonl}]
+ij_formatter_enabled = false
+trim_trailing_whitespace = false
+
+# 性能を測ったときの記録。末尾に改行のないファイルもある。
+[tools/userscripts/CpToolkit/bench/reports/**.json]
+ij_formatter_enabled = false
+trim_trailing_whitespace = false
+insert_final_newline = false
+
+# Gradleが生成するラッパー。
+[library/java/{gradlew,gradlew.bat,gradle/wrapper/**}]
+ij_formatter_enabled = false
+trim_trailing_whitespace = false

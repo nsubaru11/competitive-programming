@@ -54,7 +54,8 @@ C++とPythonも、Javaに近い書式にそろえます。
 - インデントは4幅のタブ、行の長さは120。折り返した行の字下げは、Java・C++・Pythonが8（タブ2つ分）、CMake・TypeScriptなどそれ以外が4（タブ1つ分）。括弧の位置には揃えません。
 - 波括弧は文の末尾に置き、`} else {` の形にします。`case` は字下げし、C++のnamespaceは字下げしません。
 - 三項演算子を折り返すときは、`?` と `:` を行頭に置きます。
-- CMakeとPowerShellは、.editorconfigのタブ指定を受け取らないため、codeStylesに直接タブを指定しています。TOMLは空白4つ（uvの形式に合わせる）とし、uv.lockは整形しません。
+- CMakeとPowerShellは、.editorconfigのタブ指定を受け取らないため、codeStylesに直接タブを指定しています。TOMLは空白4つ（uvの形式に合わせる）とします。
+- ライセンスの原文、第三者の著作権表示、コマンドが書き出すファイル（UserScriptの配布物、lockファイル、計測の記録など）は、元の形を保つため整形しません。対象は.editorconfigの`ij_formatter_enabled = false`で指定します。生成するファイルを増やしたら、.editorconfigにも足します。
 - .editorconfigの`ij_java_*`や`ij_python_*`は、その言語のプラグインがないIDEでは「The property is not supported」と警告されます。整形には影響しないため、検査EditorConfigKeyCorrectnessを無効にして出しません。
 - C++の整形は.clang-formatを正とします。CLionのコードスタイル（Project.xml）は、clang-formatを使えないときの補助で、同じ内容にそろえます。
 - C++のポインタと参照は、`T* a`、`T& a` の形にします。
