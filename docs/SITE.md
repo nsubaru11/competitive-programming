@@ -49,6 +49,8 @@ submodule を取得し、`tools` で `bun install` を実行しておく（[最�
 | `bun run --cwd tools/site tsc -b ../../site`            | 画面のコードの型                                                 |
 | `bun tools/site/build.ts --root .`                      | ページを作れること、リンク切れ、索引の形                         |
 
+索引を作る処理を変えたときは、検査の前に `python scripts/build-solution-index.py` で索引を作り直す。サイトは今ある索引を読むので、作り直さないと、変更前の索引で成功する。
+
 画面の見た目と、コードの表示やコピーは、テストで確かめていない。変えたときは、PC とスマートフォンの幅、明るい配色と暗い配色をブラウザで見る。
 
 ## 索引の決まり

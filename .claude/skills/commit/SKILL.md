@@ -23,6 +23,7 @@ description: "本体と submodule（tools、library/java、library/cpp）でコ�
     - 複数のファイルにわたる変更
     - `library/` と `tools/` のソースの変更
     - 文書の変更
+- レビュー担当の Bash は、hook で読み取り専用にしている。Claude Code でフォルダを信頼する確認を済ませていないと、この hook は動かない。済んでいるか分からないときは、差分の本文を渡し、Bash を使わずに照合するよう頼む。
 - レビュー担当には、次の情報を渡す。
     - 最初の依頼と、ユーザーが途中で承認・訂正した内容の原文。「その案で」のような返答には、承認された提案の該当部分も添える。
     - 対象のリポジトリと、今回コミットするファイル。ファイルの一部だけを含める場合は、その差分を渡す。
@@ -36,12 +37,14 @@ description: "本体と submodule（tools、library/java、library/cpp）でコ�
 
 ## 4. UserScript のバージョン
 
-`tools/userscripts/*/dist/` の配布物が変わるコミットでは、CP Toolkit の [DEVELOPMENT.md](../../../tools/userscripts/CpToolkit/DEVELOPMENT.md) の「バージョンの付け方」を読む（どのスクリプトも同じ）。公開中（`origin/main`）からまだ上げていなければ、そのスクリプトの `meta.json` の `version` を上げてビルドし直す。上げない場合（動作が変わらない整形など）は、その理由をコミットメッセージに書く。
+`tools/userscripts/*/dist/` の配布物が変わるコミットでは、CP Toolkit の [DEVELOPMENT.md](../../../tools/userscripts/CpToolkit/DEVELOPMENT.md) の「バージョンの付け方」を読む（どのスクリプトも同じ）。配布物が公開中（`origin/main`）と違えば、動作が変わらない整形でも `version` を上げる。公開中からまだ上げていなければ、そのスクリプトの `meta.json` の `version` を上げてビルドし直す。すでに上げてあれば、上げた位置が変更の種類に合うかを確かめ、重ねて上げない。配布物が公開中と同じなら上げない。
 
 ## 5. コミットする
 
+- 追加の前に `git diff --cached --name-only` を見る。対象にない変更がすでにステージされていれば、外さずに止めて、どう扱うか尋ねる。
 - `git add` はファイルを名指しする。`git add -A`、`git add .`、`git commit -a` は hook が拒否する。
-- 同じファイルに除外した変更がある場合は、対象の差分だけをステージし、`git diff --cached` がレビューした内容と一致することを確認する。
+- 同じファイルに除外した変更がある場合は、対象の差分だけをステージする。
+- コミットの直前に、パスを絞らない `git diff --cached` を見て、ステージの全体がレビューした内容と一致することを確かめる。一致しなければコミットしない。
 - `tools` は `main` に直接コミットせず、版のブランチでコミットする（[tools/AGENTS.md](../../../tools/AGENTS.md) の「Git」）。
 - submodule がブランチにいる（`git -C <submodule> branch --show-current` が空でない）ことを確かめる。空なら、[REPOSITORY_MANAGEMENT.md](../../../docs/REPOSITORY_MANAGEMENT.md) の「submodule の編集を始める」に従う。
 - submodule の変更は、submodule の中で先にコミットする。本体では、参照の更新を `chore: tools を更新` の形式で別のコミットにする。更新できる条件は、[push の skill](../push/SKILL.md) の手順4にある。
