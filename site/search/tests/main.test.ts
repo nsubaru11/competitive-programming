@@ -75,6 +75,18 @@ test("URL の条件を欄に入れて検索し、選択肢に無い値は使わ�
 	expect(statusText()).toBe("1件");
 });
 
+test("条件がある間は、読み込む前から結果の場所を空け、条件を消すとやめる", async () => {
+	const isReserved = (): boolean => document.querySelector("#app")!.classList.contains("searching");
+	const load = await open("#q=zzzz");
+	expect(isReserved()).toBe(true);
+	await load();
+	expect(isReserved()).toBe(true);
+	await follow("条件を消す");
+	expect(isReserved()).toBe(false);
+	enter("gcd");
+	expect(isReserved()).toBe(true);
+});
+
 test("入力するたびに検索し、入力が止まると条件を URL に書く", async () => {
 	const load = await open();
 	await load();

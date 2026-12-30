@@ -40,7 +40,8 @@
 
 .solutions { margin-top: 20px; }
 /* 索引を読み込む前後で、下の内容がなるべく動かないようにする */
-.solutions:not(:has(.start)) { min-height: 800px; }
+.solutions:not(.searching, :has(.start)) { min-height: 800px; }
+.solutions.searching { min-height: calc(100svh - 180px); }
 .solutions [hidden] { display: none; }
 .solutions input, .solutions select, .solutions button { color: inherit; font-family: inherit; line-height: inherit; }
 .solutions button { background: var(--button); cursor: pointer; }
@@ -129,7 +130,7 @@
 
 @media (max-width: 719px) {
 	.solutions { margin-top: 14px; }
-	.solutions:not(:has(.start)) { min-height: 1050px; }
+	.solutions:not(.searching, :has(.start)) { min-height: 1050px; }
 	/* 文字が 16px より小さいと、iPhone では選ぶときに画面が拡大する */
 	.search select { font-size: 16px; }
 	.search .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }

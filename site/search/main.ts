@@ -1,5 +1,5 @@
 import {choicesOf, type Choice} from "./domain/choices";
-import {isEmpty, NO_CONDITIONS} from "./domain/conditions";
+import {isEmpty, NO_CONDITIONS, type Conditions} from "./domain/conditions";
 import {ORDERS} from "./domain/order";
 import {parseQuery} from "./domain/query";
 import {entryOf, search} from "./domain/search";
@@ -36,12 +36,18 @@ function optionOf({value, name, count}: Choice): Option {
 	return {value, label: `${name}（${count.toLocaleString()}）`};
 }
 
+/** 結果が短くても下の内容が動かないように、条件があるときは、読み込む前から画面1つ分の場所を空ける。 */
+function reserveSpace(conditions: Conditions): void {
+	app.classList.toggle("searching", !isEmpty(conditions));
+}
+
 /** URL に条件があれば、入力欄に入れて探す。読み込んでいる間は選択肢がまだ無いので、linked にも残す。 */
 function openLinked(): void {
 	const conditions = conditionsFrom(location.hash);
 	if (!conditions) return;
 	linked = conditions;
 	form.fill(conditions);
+	reserveSpace(conditions);
 	onLink();
 }
 
@@ -59,6 +65,7 @@ function start(data: SearchData): void {
 		const found = isStart ? [] : search(entries, conditions);
 		results.show(found, parseQuery(conditions.query));
 		startView.hidden = !isStart;
+		reserveSpace(conditions);
 		if (isStart) statusBar.show(`${solutions.length.toLocaleString()}件の解答`, false);
 		else statusBar.show(found.length === 0 ? "見つかりませんでした。" : `${found.length.toLocaleString()}件`, true);
 	};
