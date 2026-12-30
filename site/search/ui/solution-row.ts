@@ -21,7 +21,7 @@ export type RowOptions = {
 function summaryOf({contest, problem, variant, title, difficulty, solved, libraries, language}: Solution, preview: readonly HTMLElement[]): HTMLElement {
 	return h("summary", {},
 		h("span", {class: "label"},
-			h("span", {class: "name"}, `${contest} `, h("b", {}, problem), variant === "" ? null : h("small", {}, `（${variant}）`)),
+			h("span", {class: "name"}, `${contest} `, h("b", {}, variant === "" ? problem : `${problem}_${variant}`)),
 			" ",
 			h("span", {class: "title"}, difficulty === null ? null : difficultyMark(difficulty), title)),
 		h("span", {class: "tags"}, ...libraries.map(name => h("span", {}, name)), h("span", {class: "language"}, language), solved === "" ? null : h("time", {}, solved)),

@@ -104,7 +104,6 @@
 .solution[open] > summary { background: var(--soft); }
 .solution .label { display: contents; }
 .solution .name { min-width: 92px; font-variant-numeric: tabular-nums; }
-.solution .name small { color: var(--sub); font-size: 13px; }
 .solution .tags { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 4px 6px; }
 .solution .tags span { padding: 0 8px; border: 1px solid var(--rule); border-radius: 99px; color: var(--sub); font-size: 12px; line-height: 1.7; white-space: nowrap; }
 .solution .tags .language { background: var(--soft); }

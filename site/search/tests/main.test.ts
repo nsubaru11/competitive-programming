@@ -123,6 +123,12 @@ test("操作していた要素が消えたら件数の知らせに移り、残�
 	expect(document.activeElement).toBe(queryInput());
 });
 
+test("別の解答を、ファイル名と同じ名前で並べる", async () => {
+	const load = await open("#q=abc450");
+	await load(Response.json({...DATA, solutions: [solutionOf(), solutionOf({variant: "2"})]}));
+	expect([...results().querySelectorAll(".name")].map(name => name.textContent)).toEqual(["ABC450 E", "ABC450 E_2"]);
+});
+
 test("続きを表示すると、足した最初の解答に移る", async () => {
 	const load = await open("#q=gcd");
 	await load(manySolutions(51));
