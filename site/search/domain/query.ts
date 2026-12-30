@@ -9,7 +9,7 @@ export type Term = {
 
 const LIBRARY = "lib:";
 /** 空白で区切った言葉か、" で囲んだ言葉。前の - は、除くことを表す。コードを探せるように、-1 や -> の - は言葉に含める。 */
-const TERM = /(?<minus>-(?=[\p{L}"]))?(?:"(?<phrase>[^"]*)(?:"|$)|(?<word>\S+))/gu;
+const TERM = /(?<minus>-(?=[\p{L}"]))?(?:"(?<phrase>[^"]*)(?<close>"|$)|(?<word>\S+))/gu;
 
 /** 大文字と小文字、全角と半角の違いをなくす。 */
 export function normalize(text: string): string {
@@ -25,11 +25,10 @@ function wordTerm(word: string): Omit<Term, "isExcluded"> {
 /** 入力を言葉に分ける。" で囲んだ言葉は、空白や記号も含めて、そのまま探す。閉じていない " は、最後まで続くとみなす。 */
 export function parseQuery(query: string): readonly Term[] {
 	return [...normalize(query).matchAll(TERM)]
-		.map(({groups}): Term => {
-			const {minus, phrase, word} = groups!;
-			return {...phrase === undefined ? wordTerm(word!) : {kind: "text", text: phrase}, isExcluded: minus !== undefined};
-		})
-		.filter(({text}) => text.trim() !== "");
+		.map(({groups}) => groups!)
+		// 囲んだ空白は探す。閉じていない " の後ろが空白だけなら、まだ入力していないとみなす
+		.filter(({phrase, close}) => phrase !== "" && (close === '"' || phrase?.trim() !== ""))
+		.map(({minus, phrase, word}): Term => ({...phrase === undefined ? wordTerm(word!) : {kind: "text", text: phrase}, isExcluded: minus !== undefined}));
 }
 
 /** 使ったライブラリのクラスで探す入力。 */

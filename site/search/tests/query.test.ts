@@ -23,6 +23,12 @@ test('" で囲んだ言葉は、空白や記号も含めて、そのまま探す
 	expect(terms(phraseQuery("競プロ典型 90 問"))).toEqual(["text 競プロ典型 90 問"]);
 });
 
+test('" で囲めば空白だけでも探し、空の " は言葉とみなさない', () => {
+	expect(terms('"    " abc')).toEqual(["text     ", "text abc"]);
+	expect(terms('-"  "')).toEqual(["!text   "]);
+	expect(terms('"" abc')).toEqual(["text abc"]);
+});
+
 test("- を付けた言葉は、除く言葉になる", () => {
 	expect(terms('gcd -lib:MathUtils -a -木 -"int[] dp"')).toEqual(["text gcd", "!library mathutils", "!problem a", "!text 木", "!text int[] dp"]);
 	expect(terms("return -1 i -> - a-b")).toEqual(["text return", "text -1", "problem i", "text ->", "text -", "text a-b"]);
@@ -31,6 +37,7 @@ test("- を付けた言葉は、除く言葉になる", () => {
 test("入力の途中で、閉じていない言葉も探せる", () => {
 	expect(terms('abc "int[] d')).toEqual(["text abc", "text int[] d"]);
 	expect(terms('abc "')).toEqual(["text abc"]);
+	expect(terms('abc "  ')).toEqual(["text abc"]);
 });
 
 test("lib: を付けると、使ったライブラリのクラスを探す", () => {

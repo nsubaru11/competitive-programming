@@ -43,7 +43,8 @@ test("元のファイルの全文に戻す", () => {
 
 test("言葉を含む行を、前から選ぶ", () => {
 	const code = ["\tint[] dp = new int[n];\nint a;\n", 0, "\tDP[0] = 1;\n\tdp[1] = 2;\n"];
-	expect(linesWith(["dp["], code, SHARED, 2)).toEqual([{number: 5, text: "DP[0] = 1;"}, {number: 6, text: "dp[1] = 2;"}]);
-	expect(linesWith(["int a", "dp["], code, SHARED, 2)).toEqual([{number: 2, text: "int a;"}, {number: 5, text: "DP[0] = 1;"}]);
+	expect(linesWith(["dp["], code, SHARED, 2)).toEqual([{number: 5, text: "\tDP[0] = 1;"}, {number: 6, text: "\tdp[1] = 2;"}]);
+	expect(linesWith(["int a", "dp["], code, SHARED, 2)).toEqual([{number: 2, text: "int a;"}, {number: 5, text: "\tDP[0] = 1;"}]);
 	expect(linesWith(["region"], code, SHARED, 2)).toEqual([]);
+	expect(linesWith(["    "], ["    \n    int a;\n"], SHARED, 2)).toEqual([{number: 2, text: "    int a;"}]);
 });

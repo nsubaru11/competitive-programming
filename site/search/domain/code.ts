@@ -69,11 +69,11 @@ function ownLines(code: readonly CodePart[], shared: readonly string[]): readonl
 		const first = next;
 		const lines = (typeof part === "number" ? shared[part] ?? "" : part).split("\n");
 		next += lines.length - 1;
-		return typeof part === "number" ? [] : lines.map((text, i) => ({number: first + i, text: text.trim()}));
+		return typeof part === "number" ? [] : lines.map((text, i) => ({number: first + i, text}));
 	});
 }
 
-/** 自分で書いた部分から、words のどれかを含む行を、先頭から limit 行まで選ぶ。words は normalize でそろえてあるものとする。 */
+/** 自分で書いた部分から、words のどれかを含む行を、先頭から limit 行まで選ぶ。空白だけの行は、見せても分からないので除く。words は normalize でそろえてあるものとする。 */
 export function linesWith(words: readonly string[], code: readonly CodePart[], shared: readonly string[], limit: number): readonly CodeLine[] {
-	return ownLines(code, shared).filter(({text}) => words.some(word => normalize(text).includes(word))).slice(0, limit);
+	return ownLines(code, shared).filter(({text}) => text.trim() !== "" && words.some(word => normalize(text).includes(word))).slice(0, limit);
 }
