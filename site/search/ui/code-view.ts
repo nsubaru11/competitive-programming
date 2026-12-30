@@ -1,16 +1,12 @@
 import {lineCount, type CodeBlock, type CodeLine} from "../domain/code";
+import {matchesOf} from "../domain/matches";
 import {tokensOf} from "../domain/tokens";
 import {h} from "./dom";
 import type {Highlighter} from "./highlighter";
 
 /** 言葉が出てくる場所を目立たせる。words は、domain/query.ts の normalize でそろえてあるものとする。 */
 function paintWords(node: Text, words: readonly string[], highlighter: Highlighter): void {
-	const text = node.data.toLowerCase();
-	// 小文字にすると長さが変わる文字があると、位置がずれるので付けない
-	if (text.length !== node.length) return;
-	for (const word of words) {
-		for (let i = text.indexOf(word); i >= 0; i = text.indexOf(word, i + word.length)) highlighter.paint("match", node, i, i + word.length);
-	}
+	for (const {start, end} of matchesOf(node.data, words)) highlighter.paint("match", node, start, end);
 }
 
 /** 検索に当たった行。 */
