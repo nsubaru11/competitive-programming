@@ -50,6 +50,15 @@ class BuildIndexTest(unittest.TestCase):
 			("", None, ""),
 		])
 
+	def test_decides_language_by_extension(self):
+		files = [
+			self.write("atcoder/abc/401-450/abc450/src/python/A.java", "int a;\n"),
+			self.write("atcoder/abc/401-450/abc450/src/java/B.cpp", "int b;\n"),
+			self.write("atcoder/abc/401-450/abc450/src/cpp/C.py", "c = 0\n"),
+		]
+		index = build_index(self.root, files, names=self.names, packages={}, dates={})
+		self.assertEqual([s["language"] for s in index["solutions"]], ["Java", "C++", "Python"])
+
 
 if __name__ == "__main__":
 	unittest.main()

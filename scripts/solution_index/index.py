@@ -4,8 +4,9 @@ import re
 
 from solution_index.code import split_template, used_classes
 
-LANGUAGES = {"java": "Java", "cpp": "C++", "python": "Python"}
-SOLUTION = re.compile(r"(?P<folders>[^./][^/]*/.+)/src/(?P<language>java|cpp|python)/(?P<name>[^/]+)\.(?:java|cpp|py)")
+# 拡張子ごとの、言語の名前
+LANGUAGES = {"java": "Java", "cpp": "C++", "py": "Python"}
+SOLUTION = re.compile(r"(?P<folders>[^./][^/]*/.+)/src/(?:java|cpp|python)/(?P<name>[^/]+)\.(?P<extension>java|cpp|py)")
 
 
 def build_index(root, files, *, names, packages, dates):
@@ -34,7 +35,7 @@ def build_index(root, files, *, names, packages, dates):
 			"difficulty": name.difficulty,
 			"solved": dates.get(path, ""),
 			"keys": name.keys,
-			"language": LANGUAGES[match["language"]],
+			"language": LANGUAGES[match["extension"]],
 			"libraries": used_classes(code, packages),
 			"code": [
 				shared.setdefault(text, len(shared)) if is_template else text
