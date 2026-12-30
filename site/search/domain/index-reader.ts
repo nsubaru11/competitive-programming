@@ -14,7 +14,6 @@ const FIELDS: {readonly [K in keyof Solution]: (value: unknown, sharedCount: num
 	url: isText,
 	editorial: isText,
 	difficulty: value => value === null || (Number.isInteger(value) && (value as number) >= 0),
-	solved: value => isText(value) && /^(?:\d{4}-\d{2}-\d{2})?$/.test(value as string),
 	keys: isTexts,
 	language: isText,
 	libraries: isTexts,

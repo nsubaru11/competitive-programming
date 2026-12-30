@@ -16,8 +16,6 @@ export type Solution = {
 	readonly editorial: string;
 	/** 難易度（AtCoder Problems の推定値）。分からなければ null。 */
 	readonly difficulty: number | null;
-	/** 解いた日（2026-12-21 の形）。分からなければ空。 */
-	readonly solved: string;
 	/** 画面には出さないが、検索では当たる言葉。 */
 	readonly keys: readonly string[];
 	readonly language: string;

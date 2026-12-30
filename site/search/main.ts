@@ -73,7 +73,7 @@ function start(data: SearchData): void {
 	const {solutions} = data;
 	const entries = entriesOf(data);
 	const choices = choicesOf(solutions);
-	const startView = createStartView(entries, data, choices);
+	const startView = createStartView(choices);
 	const results = createSolutionList(data);
 
 	const render = (): void => {

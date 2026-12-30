@@ -31,11 +31,10 @@ function searchLink(query: string, label: string): HTMLElement {
 }
 
 /** 解答について分かっていることを並べた行。1つも無ければ null。 */
-function factsLine({difficulty, solved, libraries}: Solution, {guides}: SearchData): HTMLElement | null {
+function factsLine({difficulty, libraries}: Solution, {guides}: SearchData): HTMLElement | null {
 	const guideLinks = libraries.filter(name => name in guides).map(name => siteLink(guides[name]!, name));
 	const facts: HTMLElement[] = [];
 	if (difficulty !== null) facts.push(h("span", {}, `難易度 ${difficulty}`));
-	if (solved !== "") facts.push(h("span", {}, `解いた日 ${solved}`));
 	if (guideLinks.length > 0) facts.push(h("span", {}, "ライブラリの説明：", ...guideLinks.flatMap((link, i) => i === 0 ? [link] : ["、", link])));
 	return facts.length === 0 ? null : h("p", {class: "facts"}, ...facts);
 }

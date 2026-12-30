@@ -5,9 +5,9 @@ import {entriesOf, placeOf, search} from "../domain/search";
 import {solutionOf} from "./solution";
 
 const ENTRIES = entriesOf({shared: ["// region Utils\nint gcd(int a, int b) {}\n// endregion\n"], solutions: [
-	solutionOf({problem: "A", keys: ["abc450_a"], title: "Dijkstra の迷路", difficulty: 399, solved: "2026-03-14", libraries: ["DirectedGraph"], code: ["int a; // 最短経路\n"]}),
-	solutionOf({problem: "E", difficulty: 1234, solved: "2026-03-14", code: ["void dijkstra() {}\n", 0]}),
-	solutionOf({problem: "E", variant: "2", difficulty: 1234, solved: "2026-04-01", libraries: ["UndirectedGraph"], language: "C++", code: [0, "PriorityQueue queue;\n"]}),
+	solutionOf({problem: "A", keys: ["abc450_a"], title: "Dijkstra の迷路", difficulty: 399, libraries: ["DirectedGraph"], code: ["int a; // 最短経路\n"]}),
+	solutionOf({problem: "E", difficulty: 1234, code: ["void dijkstra() {}\n", 0]}),
+	solutionOf({problem: "E", variant: "2", difficulty: 1234, libraries: ["UndirectedGraph"], language: "C++", code: [0, "PriorityQueue queue;\n"]}),
 	solutionOf({group: "ABC", contest: "ABC058", problem: "B", keys: ["abc058", "abc58", "abc58B"], title: "", code: ["char c = gcd(a, b);\n"]}),
 	solutionOf({group: "AOJ", contest: "AOJ", problem: "ITP1_3_C", keys: [], title: "", code: ["while (true) {}\n"]}),
 ]});
@@ -55,9 +55,8 @@ test("コンテストの種類、難易度の色、言語で絞り込む", () =>
 	expect(found("dijkstra", {group: "AOJ"})).toEqual([]);
 });
 
-test("並べ替えると、日付や難易度の分からない解答は最後になる", () => {
+test("並べ替えると、難易度の分からない解答は最後になる", () => {
 	const unknown = ["ABC058 B", "AOJ ITP1_3_C"];
-	expect(found("", {order: "new"})).toEqual(["ABC450 E2", "ABC450 E", "ABC450 A", ...unknown]);
 	expect(found("", {order: "hard"})).toEqual(["ABC450 E", "ABC450 E2", "ABC450 A", ...unknown]);
 	expect(found("", {order: "easy"})).toEqual(["ABC450 A", "ABC450 E", "ABC450 E2", ...unknown]);
 	expect(found("dijkstra", {order: "hard"})).toEqual(["ABC450 E", "ABC450 A"]);

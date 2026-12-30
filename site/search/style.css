@@ -40,7 +40,7 @@
 
 .solutions { margin-top: 20px; }
 /* 索引を読み込む前後で、下の内容がなるべく動かないようにする */
-.solutions:not(.searching, :has(.start)) { min-height: 800px; }
+.solutions:not(.searching, :has(.start)) { min-height: 480px; }
 .solutions.searching { min-height: calc(100svh - 180px); }
 .solutions [hidden] { display: none; }
 .solutions input, .solutions select, .solutions button { color: inherit; font-family: inherit; line-height: inherit; }
@@ -70,7 +70,6 @@
 
 /* 何も探していないときの画面 */
 .solutions .start h2 { margin: 20px 0 9px; color: var(--sub); font-size: 14px; }
-.start .solution-list + .chips { margin-top: 10px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
 .chips a, .chips button { padding: 5px 12px; background: var(--surface); border: 1px solid var(--rule); border-radius: 99px; color: inherit; font-size: 14px; line-height: 1.6; text-decoration: none; }
 .chips a:hover, .chips button:hover { border-color: var(--sub); }
@@ -107,7 +106,6 @@
 .solution .tags { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 4px 6px; }
 .solution .tags span { padding: 0 8px; border: 1px solid var(--rule); border-radius: 99px; color: var(--sub); font-size: 12px; line-height: 1.7; white-space: nowrap; }
 .solution .tags .language { background: var(--soft); }
-.solution .tags time { color: var(--sub); font-size: 12px; font-variant-numeric: tabular-nums; }
 .solution .hit { grid-column: 1 / -1; overflow: hidden; color: var(--sub); font: 13px/1.6 var(--mono); font-variant-ligatures: none; text-overflow: ellipsis; white-space: nowrap; }
 
 /* 開いた解答 */
@@ -129,7 +127,7 @@
 
 @media (max-width: 719px) {
 	.solutions { margin-top: 14px; }
-	.solutions:not(.searching, :has(.start)) { min-height: 1050px; }
+	.solutions:not(.searching, :has(.start)) { min-height: 745px; }
 	/* 文字が 16px より小さいと、iPhone では選ぶときに画面が拡大する */
 	.search select { font-size: 16px; }
 	.search .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }

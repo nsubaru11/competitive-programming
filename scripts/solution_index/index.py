@@ -9,10 +9,10 @@ LANGUAGES = {"java": "Java", "cpp": "C++", "py": "Python"}
 SOLUTION = re.compile(r"(?P<folders>[^./][^/]*/.+)/src/(?:java|cpp|python)/(?P<name>[^/]+)\.(?P<extension>java|cpp|py)")
 
 
-def build_index(root, files, *, names, packages, dates):
+def build_index(root, files, *, names, packages):
 	"""files のうちの解答から、索引を作る。
 
-	names は解答の呼び方、packages はライブラリのパッケージごとのクラス、dates は解いた日。
+	names は解答の呼び方、packages はライブラリのパッケージごとのクラス。
 	共通部分の文字は shared に1つずつ置き、解答からは番号で指す。どの解答も同じ内容を持つので、大きさが約4分の1になる。
 	"""
 	shared = {}
@@ -33,7 +33,6 @@ def build_index(root, files, *, names, packages, dates):
 			"url": name.url,
 			"editorial": name.editorial,
 			"difficulty": name.difficulty,
-			"solved": dates.get(path, ""),
 			"keys": name.keys,
 			"language": LANGUAGES[match["extension"]],
 			"libraries": used_classes(code, packages),

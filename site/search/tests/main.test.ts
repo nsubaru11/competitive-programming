@@ -86,9 +86,9 @@ test("読み込んでいる間に入力しなければ、URL を書き換えな�
 });
 
 test("URL の条件を欄に入れて検索し、選択肢に無い値は使わない", async () => {
-	const load = await open("#q=gcd&type=ARC&lang=Rust");
+	const load = await open("#q=gcd&type=ARC&lang=Rust&sort=new");
 	await load();
-	expect([queryInput().value, shownOption("コンテスト"), shownOption("言語")]).toEqual(["gcd", "ARC（1）", "言語：すべて"]);
+	expect([queryInput().value, shownOption("コンテスト"), shownOption("言語"), shownOption("並べ替え")]).toEqual(["gcd", "ARC（1）", "言語：すべて", "並べ替え：標準"]);
 	expect(statusText()).toBe("1件");
 });
 
@@ -142,8 +142,8 @@ test("条件を消すと、最初の画面に戻る", async () => {
 	expect(document.querySelector<HTMLElement>(".start")!.hidden).toBe(false);
 });
 
-/** 検索の結果の一覧。最初の画面にある、最近の解答の一覧とは別のもの。 */
-const results = (): HTMLElement => [...document.querySelectorAll<HTMLElement>(".solution-list")].at(-1)!;
+/** 検索の結果の一覧。 */
+const results = (): HTMLElement => document.querySelector<HTMLElement>(".solution-list")!;
 /** count 件の解答がある応答。 */
 const manySolutions = (count: number): Response => Response.json({...DATA, solutions: Array.from({length: count}, (_, i) => solutionOf({contest: `ABC${100 + i}`, code: ["gcd(a, b);\n"]}))});
 

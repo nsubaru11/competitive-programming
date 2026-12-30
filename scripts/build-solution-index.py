@@ -10,7 +10,7 @@ from solution_index.atcoder_problems import fetch_atcoder_problems
 from solution_index.code import library_packages
 from solution_index.index import build_index
 from solution_index.naming import SolutionNames
-from solution_index.repository import is_shallow, solved_dates, tracked_files
+from solution_index.repository import tracked_files
 
 REPO = Path(__file__).resolve().parents[1]
 LIBRARY = REPO / "library/java/src"
@@ -21,15 +21,11 @@ def main():
 	packages = library_packages(LIBRARY)
 	if not packages:
 		sys.exit("library/java が空です。git submodule update --init library/java を実行してください。")
-	if is_shallow(REPO):
-		sys.exit("解いた日を調べるための履歴が足りません。git fetch --unshallow を実行してください。")
-	files = tracked_files(REPO)
 	index = build_index(
 		REPO,
-		files,
+		tracked_files(REPO),
 		names=SolutionNames(fetch_atcoder_problems()),
 		packages=packages,
-		dates=solved_dates(REPO, files),
 	)
 	solutions = index["solutions"]
 	if not solutions:

@@ -7,13 +7,11 @@ type Order = {
 	readonly rankOf: (solution: Solution) => number;
 };
 
-/** 日付や難易度が分からない解答を、最後に並べる値。 */
+/** 難易度が分からない解答を、最後に並べる値。 */
 const LAST = Number.MIN_SAFE_INTEGER;
 
 /** 選べる並べ方。選ばなければ、検索で当たった順のままにする。 */
 export const ORDERS: readonly Order[] = [
-	// 日付はミリ秒の数なので、難易度を足しても日付の順は変わらない。同じ日に解いた中では、難しいものが先になる
-	{id: "new", name: "解いた日が新しい順", rankOf: ({solved, difficulty}) => solved === "" ? LAST : Date.parse(solved) + (difficulty ?? 0)},
 	{id: "hard", name: "難しい順", rankOf: ({difficulty}) => difficulty ?? LAST},
 	{id: "easy", name: "やさしい順", rankOf: ({difficulty}) => difficulty === null ? LAST : -difficulty},
 ];

@@ -37,17 +37,17 @@ class BuildIndexTest(unittest.TestCase):
 			self.write(".ide/idea/src/java/A.java", ""),
 			self.write("atcoder/abc/401-450/abc450/src/java/data.txt", ""),
 		]
-		index = build_index(self.root, files, names=self.names, packages={}, dates={files[1]: "2026-03-14"})
+		index = build_index(self.root, files, names=self.names, packages={})
 		self.assertEqual(index["shared"], [TEMPLATE])
 		self.assertEqual([(s["path"], s["language"], s["code"]) for s in index["solutions"]], [
 			("atcoder/abc/401-450/abc450/src/cpp/D.cpp", "C++", ["int d;\n", 0]),
 			("atcoder/abc/401-450/abc450/src/java/E.java", "Java", ["int e; // 解答\n", 0]),
 			("aoj/itp1/topic01/src/python/A.py", "Python", ["print('Hello World')\n"]),
 		])
-		self.assertEqual([(s["title"], s["difficulty"], s["solved"]) for s in index["solutions"]], [
-			("", None, ""),
-			("Fibonacci String", 1234, "2026-03-14"),
-			("", None, ""),
+		self.assertEqual([(s["title"], s["difficulty"]) for s in index["solutions"]], [
+			("", None),
+			("Fibonacci String", 1234),
+			("", None),
 		])
 
 	def test_decides_language_by_extension(self):
@@ -56,7 +56,7 @@ class BuildIndexTest(unittest.TestCase):
 			self.write("atcoder/abc/401-450/abc450/src/java/B.cpp", "int b;\n"),
 			self.write("atcoder/abc/401-450/abc450/src/cpp/C.py", "c = 0\n"),
 		]
-		index = build_index(self.root, files, names=self.names, packages={}, dates={})
+		index = build_index(self.root, files, names=self.names, packages={})
 		self.assertEqual([s["language"] for s in index["solutions"]], ["Java", "C++", "Python"])
 
 

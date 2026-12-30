@@ -12,7 +12,6 @@ export function solutionOf(changes: Partial<Solution> = {}): Solution {
 		url: "https://atcoder.jp/contests/abc450/tasks/abc450_e",
 		editorial: "https://atcoder.jp/contests/abc450/tasks/abc450_e/editorial",
 		difficulty: null,
-		solved: "",
 		keys: ["abc450", "abc450E", "abc450_e"],
 		language: "Java",
 		libraries: [],

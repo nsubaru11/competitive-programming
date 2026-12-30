@@ -3,7 +3,7 @@ import {NO_CONDITIONS} from "../domain/conditions";
 import {conditionsFrom, hashOf} from "../ui/location";
 
 test("条件を URL に書き、同じ条件に戻す", () => {
-	const conditions = {query: 'abc450 "a & b" -木', group: "AtCoder のほかのコンテスト", color: "cyan", language: "C++", order: "new"};
+	const conditions = {query: 'abc450 "a & b" -木', group: "AtCoder のほかのコンテスト", color: "cyan", language: "C++", order: "hard"};
 	expect(conditionsFrom(hashOf(conditions))).toEqual(conditions);
 	expect(hashOf({group: "ABC"})).toBe("#type=ABC");
 });
