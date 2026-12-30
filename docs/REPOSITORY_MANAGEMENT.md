@@ -64,13 +64,13 @@ git submodule update --init --recursive
 
 push の順番は、submodule が先、本体が後。本体を先に push すると、他の人が clone したときに、存在しないコミットを指してしまう。`push.recurseSubmodules=check` を設定しておくと、先に push していない submodule があれば git が止める。手順は [push の skill](../.claude/skills/push/SKILL.md) にある。
 
-`push.recurseSubmodules=check` は、作業ブランチだけに push したコミットも通す。本体の [サイト](SITE.md) は記録した `tools` の処理で作るので、`tools` の作業ブランチだけを push したときは、本体の参照を更新しない。公開前のコミットか古いコミットを参照したまま本体を push しようとすると、Claude Code の hook が確認の画面で知らせる。
+`push.recurseSubmodules=check` は、作業ブランチだけに push したコミットも通す。本体の [サイト](SITE.md) は記録した `tools` の処理で作るので、`tools` の作業ブランチだけを push したときは、本体の参照を更新しない。公開前のコミットか古いコミットを参照したまま本体を push しようとしたときと、それを確かめられなかったときは、Claude Code の hook が確認の画面で知らせる。
 
 本体の `git status` に `M tools` と出るのは、`tools` のコミットが記録と異なるという意味で、通常の状態。
 
 ## GitHub Actions
 
-各リポジトリで検証を完結させる。本体の [Repository checks](../.github/workflows/repository.yml) は、スクリプトの構文とテスト、hook のテスト、共有 XML、文書の相対リンクと見出し、一時フォルダでのテンプレート同期、CMake の構成と C++ テンプレートのビルドを確認する。submodule へのリンクは、本体が記録したコミットの内容と照合する。手元では `python scripts/check-doc-links.py` で確かめられる。解答のビルドや個人の IDE 設定の変更は行わない。[サイトの公開](SITE.md#公開)は、解答の変更でも起動する。
+各リポジトリで検証を完結させる。本体の [Repository checks](../.github/workflows/repository.yml) は、スクリプトの構文とテスト、hook のテスト、AI 向けの設定、共有 XML、文書の相対リンクと見出し、一時フォルダでのテンプレート同期、CMake の構成と C++ テンプレートのビルドを確認する。submodule へのリンクは、本体が記録したコミットの内容と照合する。手元では `python scripts/check-doc-links.py` で確かめられる。解答のビルドや個人の IDE 設定の変更は行わない。[サイトの公開](SITE.md#公開)は、解答の変更でも起動する。
 
 - [Java](../library/java/test/README.md#github-actions) は Gradle のテストと Qodana の静的解析を独立して実行する。
 - [C++](../library/cpp/README.md#github-actions) は変更されたヘッダーと対応する利用例を検査する。
@@ -94,7 +94,7 @@ AI や人が読む情報は、次の基準で置く。「誰に必要か」と�
 - 判断済みの事項：[DECISIONS.md](DECISIONS.md) と [tools/docs/DECISIONS.md](../tools/docs/DECISIONS.md)。
 - 機械で守れる規則：hook、テスト、検査のスクリプト（`bun run check:docs`）。文書には、機械で守れない判断だけを残す。
 - 作者個人の好み：Claude のメモリ、`CLAUDE.local.md`、`.claude/local/`。Git の管理外で、他の人には届かない。
-- 引き継ぎと一時のメモ：`.claude/local/handoff/`。作業が終わったら削除する。
+- 引き継ぎと一時のメモ：`.claude/local/handoff/`。作業が終わったら削除する。依頼の原文と承認された範囲、除外した作業、参照した判断の ID、済んだ確認とその環境、未確認のこと、次の作業を書く。
 
 submodule の AGENTS.md は、そのリポジトリだけを clone しても成り立つように書く。共通の規則（文書の書き方、コミットメッセージの形式）は、各 AGENTS.md に重複して持つ。共通の規則を変えたら、4つの AGENTS.md を見直す。
 
@@ -104,6 +104,11 @@ Claude Code の設定は `.claude/` にある。構成は [.claude/README.md](..
 
 - AGENTS.md が指示の本体。`CLAUDE.md` は `@AGENTS.md` を取り込むだけにして、内容を二重に持たない。
 - GitHub Copilot 向けの `.github/copilot-instructions.md` は、AGENTS.md への案内と、最小限の要点だけにする。複数の指示ファイルは、優先順位が決まらないまま併用されるので、同じ規則を複数のファイルに書かない。
+- 指示の読み込み方は AI によって違う（2026-12-30 に公式文書で確認）。どの AI でも、submodule を扱う前にその `AGENTS.md` を開き、手順は [AGENTS.md](../AGENTS.md) の「仕様の置き場所」の表からたどる。
+    - Claude Code：起動したフォルダとその上の `CLAUDE.md` を最初に読み、下のフォルダのものは、そこのファイルを読むときに読む。skill は説明文で選ぶが、`push` と `solved` は利用者が呼んだときだけ使う。
+    - Codex：リポジトリのルートから起動したフォルダまでの `AGENTS.md` だけを読む。`.claude/skills/` は自動では使わないので、[AGENTS.md](../AGENTS.md) の表から開く。
+    - GitHub Copilot：機能によって違う（[対応表](https://docs.github.com/en/copilot/reference/custom-instructions-support)）。Chat は `copilot-instructions.md` だけを読むことがある。
+- 指示の取り込み、skill の名前、hook の参照先は、`python scripts/check-ai-settings.py` で確かめる。
 - 指示と実装が食い違うときは、実装を正とし、文書を直す。
 
 ## ツールのバージョン

@@ -4,7 +4,7 @@
 
 - 競技プログラミングの解答・テンプレート・補助ツールのソースを管理する。継続的な開発は `library/`（Java・C++のsubmodule）と `tools/`（submodule）で行う。
 - 解答はコンテストごとの `src/<言語>/` に置く。JavaはコンテストごとのIDEAモジュール（`*.iml`）として扱う。
-- `library/java`・`library/cpp`・`tools` には個別の `AGENTS.md` がある。それぞれの作業ではそちらを優先する。
+- `library/java`・`library/cpp`・`tools` には個別の `AGENTS.md` がある。自動で読まれるとは限らないので、作業の前に開いて読み、そちらを優先する。
 
 ## 作業の進め方
 
@@ -13,7 +13,7 @@
 - 設定ファイルで扱える変更は直接行い、画面操作（Computer Use）はできるだけ使わない。画面での確認が必要な場合は、具体的な操作手順を示す。
 - 時間のかかるビルドや全件の実行は依頼されたときだけ行う。
 - コードと文書が食い違うときは、コードを正とし、文書を直す。
-- 判断済みの事項は [docs/DECISIONS.md](docs/DECISIONS.md) と [tools/docs/DECISIONS.md](tools/docs/DECISIONS.md) にある。提案の前に確かめ、覆す根拠があるときだけ理由を添えて示す。
+- 判断済みの事項は [docs/DECISIONS.md](docs/DECISIONS.md) と [tools/docs/DECISIONS.md](tools/docs/DECISIONS.md) にある。提案の前に、両方の見出しと本文を関連する語で検索し、見つけた項目を最後まで読む。覆す根拠があるときだけ理由を添えて示す。
 - 繰り返し使う規則と新しい判断は、Claudeのメモリではなく、このリポジトリの文書に記録する。メモリには作者個人の好みだけを入れる。
 
 ## 文書の書き方

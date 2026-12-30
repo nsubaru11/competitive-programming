@@ -42,9 +42,9 @@ AI のコーディングエージェント（Claude Code、Codex、Copilot な�
 - 領域ごとの指示：そのフォルダを触るときだけ必要な規則。サブフォルダの CLAUDE.md や AGENTS.md に置く。作業対象のフォルダに近いほど、読み込まれやすい。
 - 詳細の文書：仕様、設計、手順。入口からは1段のリンクで届くようにする。リンクが何段も連なる構造は、読まれなくなる。
 
-標準の形式は AGENTS.md。Linux Foundation の Agentic AI Foundation に寄贈され、多くのツールが対応している（[発表](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation)）。Claude Code は CLAUDE.md を読むので、`CLAUDE.md` に `@AGENTS.md` と1行だけ書き、内容を二重に持たない。
+標準の形式は AGENTS.md。Linux Foundation の Agentic AI Foundation に寄贈され、多くのツールが対応している（[発表](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation)）。読み込む範囲は製品で違う。Codex は、リポジトリのルートから起動したフォルダまでの AGENTS.md を読み、その下のフォルダのものは自動では読まない。Claude Code は CLAUDE.md を読むので、`CLAUDE.md` に `@AGENTS.md` と1行だけ書き、内容を二重に持たない。
 
-GitHub Copilot は、`.github/copilot-instructions.md` と AGENTS.md の両方を併用する。優先順位は定まっていない（[GitHub Docs](https://docs.github.com/en/copilot/reference/custom-instructions-support)）。同じ規則を複数のファイルに書くと、食い違ったときの挙動が決まらない。
+GitHub Copilot は、機能によって読むファイルが違う。`.github/copilot-instructions.md` だけを読む機能と、AGENTS.md も読む機能があり、併用したときの優先順位は多くの機能で定まっていない（[GitHub Docs](https://docs.github.com/en/copilot/reference/custom-instructions-support)）。同じ規則を複数のファイルに書くと、食い違ったときの挙動が決まらない。
 
 ### 読ませる仕組み
 
@@ -52,11 +52,11 @@ GitHub Copilot は、`.github/copilot-instructions.md` と AGENTS.md の両方�
 
 1. 入口に、規則そのものを短く書く。詳細だけをリンクにする。
 2. 作業する場所で読み込まれる指示にする。サブフォルダの CLAUDE.md は、そのフォルダのファイルを読むときに読み込まれる（[メモリの文書](https://code.claude.com/docs/en/memory)、バージョンによる差があるので `/memory` で確かめる）。`.claude/rules/` に `paths` を指定すると、該当するファイルを触るときだけ読み込まれる（同じ文書。書式の不具合の報告があるので、使う前に確かめる）。
-3. 手順を skill にする。説明文だけが常に読み込まれ、本文は必要なときに読み込まれる（[Anthropic の skill の文書](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices.md)）。
+3. 手順を skill にする。説明文だけが常に読み込まれ、本文は必要なときに読み込まれる。利用者だけが呼べる設定（`disable-model-invocation`）にした skill は、説明文も読み込まれず、AI が自分で選ぶことはない（[Anthropic の skill の文書](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices.md)）。
 4. 手順書に、「`bun run docs -- <作業名>` の出力を読む」のように、読む行為をコマンドにする。AI は、リンクを開くよりコマンドを実行する。確実さは未検証。
 5. hook や検査で、読まなかった結果を止める。
 
-`@` の取り込みは自動で読まれるが、深さに上限がある（4段か5段。公式の文書の間で記述が食い違う）。常に必要な短い文書だけを取り込む。
+`@` の取り込みは自動で読まれるが、深さは4段まで（[メモリの文書](https://code.claude.com/docs/en/memory)、2026-12-30 に確認）。常に必要な短い文書だけを取り込む。
 
 ### 言語
 
@@ -75,9 +75,10 @@ AI は指示に従うが、完全ではない。違反は、「関連する規�
 
 ### hook の注意
 
-hook は、ツールの実行の前後でコマンドを実行する仕組み。実行を止められるのは、終了コード 2（とJSONでの拒否）だけ。ほかの非ゼロの終了コードは、エラーを表示して実行を続ける（[hooks の公式ガイド](https://code.claude.com/docs/en/hooks-guide)）。
+hook は、ツールの実行の前後でコマンドを実行する仕組み。実行を止められるのは、終了コード 2（とJSONでの拒否）だけ。ほかの非ゼロの終了コード、起動の失敗、時間切れでは、エラーを表示して実行を続ける（[hooks の公式ガイド](https://code.claude.com/docs/en/hooks-guide)）。Claude Code 2.1.295 以降は、`onFailure` を `block` にすると、これらの場合にも止まる（[公式の説明](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails)）。
 
-- 安全のための hook は、「hook 自体が動かなかったとき」に止めるか通すかを決めて作る。このリポジトリでは、Python で書いた hook のファイルが見つからないとき、Python が終了コード 2 で終わるため、すべてのシェルのコマンドが止まった。逆に、終了コード 1 で終わる実装なら、hook が無効のまま実行が通る（要確認）。どちらにするかは、設計で決める。
+- 安全のための hook は、「hook 自体が動かなかったとき」に止めるか通すかを決めて作る。このリポジトリでは、Python で書いた hook のファイルが見つからないとき、Python が終了コード 2 で終わるため、すべてのシェルのコマンドが止まった。逆に、終了コード 1 で終わる実装では、hook が無効のまま実行が通る。どちらにするかを決めて、`onFailure` に書く。
+- subagent の定義に書いた hook は、フォルダを信頼する確認を済ませるまで動かない。動かないことを前提に、渡す情報と道具を決める手順も用意する。
 - hook のスクリプトの場所は、`${CLAUDE_PROJECT_DIR}` で指す。セッションの途中で作業フォルダを変えると、この変数が元のフォルダを指したままになることがある。
 - hook はツールを呼ぶたびに実行される。起動が遅い実装は、全体の速度に響く。依存を読み込まず、必要なときだけ読み込む。
 - hook の対象は、シェルを実行するすべてのツールにする。1つでも漏れると、そこから迂回できる。
