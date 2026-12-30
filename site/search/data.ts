@@ -16,7 +16,9 @@ const CLASSES = "classes/index.html";
 async function buildGuides(root: string): Promise<ReadonlyMap<string, string>> {
 	const library = join(root, LIBRARY);
 	const {info} = await readConfig(join(library, "site/data"));
-	const {files} = await buildSite(library);
+	const {files, problems} = await buildSite(library);
+	// 開けない説明へのリンクを、検索の画面に載せない
+	if (problems.length > 0) throw new Error(`${LIBRARY} のサイトに直すところがあります\n${problems.join("\n")}`);
 	return new Map([...readGuides(String(files.get(CLASSES)))].map(([name, href]) => [name, new URL(href, info.url).href]));
 }
 
