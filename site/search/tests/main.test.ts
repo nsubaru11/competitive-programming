@@ -71,7 +71,7 @@ test("読み込んでいる間に入力した言葉を、URL の条件と合わ�
 test("URL の条件を欄に入れて検索し、選択肢に無い値は使わない", async () => {
 	const load = await open("#q=gcd&type=ARC&lang=Rust");
 	await load();
-	expect([queryInput().value, shownOption("コンテスト"), shownOption("言語")]).toEqual(["gcd", "ARC（1）", "すべての言語"]);
+	expect([queryInput().value, shownOption("コンテスト"), shownOption("言語")]).toEqual(["gcd", "ARC（1）", "言語：すべて"]);
 	expect(statusText()).toBe("1件");
 });
 
@@ -92,6 +92,60 @@ test("条件を消すと、最初の画面に戻る", async () => {
 	await follow("条件を消す");
 	expect(statusText()).toBe("3件の解答");
 	expect(document.querySelector<HTMLElement>(".start")!.hidden).toBe(false);
+});
+
+/** 検索の結果の一覧。最初の画面にある、最近の解答の一覧とは別のもの。 */
+const results = (): HTMLElement => [...document.querySelectorAll<HTMLElement>(".solution-list")].at(-1)!;
+/** count 件の解答がある応答。 */
+const manySolutions = (count: number): Response => Response.json({...DATA, solutions: Array.from({length: count}, (_, i) => solutionOf({contest: `ABC${100 + i}`, code: ["gcd(a, b);\n"]}))});
+
+test("操作していた要素が消えたら件数の知らせに移り、残っていれば動かさない", async () => {
+	const load = await open("#q=gcd");
+	await load();
+	const clear = [...document.querySelectorAll("a")].find(link => link.textContent === "条件を消す")!;
+	clear.focus();
+	await follow("条件を消す");
+	expect(document.activeElement).toBe(document.querySelector(".status"));
+	queryInput().focus();
+	enter("dijkstra");
+	expect(document.activeElement).toBe(queryInput());
+});
+
+test("続きを表示すると、足した最初の解答に移る", async () => {
+	const load = await open("#q=gcd");
+	await load(manySolutions(51));
+	const more = results().querySelector<HTMLButtonElement>(".more")!;
+	more.focus();
+	more.click();
+	expect(document.activeElement).toBe(results().querySelectorAll("summary")[50]!);
+	expect(more.hidden).toBe(true);
+});
+
+test("Enter の後も、PC では入力欄に残り、画面のキーボードを使う端末では欄を離れる", async () => {
+	const load = await open();
+	await load();
+	for (const [isTouch, remains] of [[false, true], [true, false]] as const) {
+		window.matchMedia = (() => ({matches: isTouch})) as unknown as typeof window.matchMedia;
+		queryInput().focus();
+		queryInput().form!.requestSubmit();
+		expect(document.activeElement === queryInput()).toBe(remains);
+	}
+});
+
+test("コピーの成否をボタンの隣に残し、ボタンの名前は変えない", async () => {
+	const load = await open("#q=dijkstra");
+	await load();
+	const row = results().querySelector<HTMLDetailsElement>(".solution")!;
+	row.dispatchEvent(new Event("toggle"));
+	const button = row.querySelector<HTMLButtonElement>("button.button")!;
+	const name = button.textContent;
+	expect(name).toStartWith("コードをコピー（");
+	for (const [answer, message] of [[() => Promise.resolve(), "コピーしました。"], [() => Promise.reject(new Error("denied")), "コピーできませんでした。コードを選んでコピーしてください。"]] as const) {
+		Object.defineProperty(navigator, "clipboard", {configurable: true, value: {writeText: answer}});
+		button.click();
+		await Bun.sleep(0);
+		expect([button.textContent, row.querySelector(".copied")!.textContent]).toEqual([name, message]);
+	}
 });
 
 test("解答を読み込めなければ、再読み込みを勧める", async () => {

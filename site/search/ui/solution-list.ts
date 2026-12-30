@@ -29,7 +29,12 @@ export function createSolutionList(data: SearchData): SolutionList {
 		more.hidden = rest === 0;
 		more.textContent = `続きを表示（残り ${rest.toLocaleString()}件）`;
 	};
-	more.addEventListener("click", addRows);
+	more.addEventListener("click", () => {
+		const shown = list.children.length;
+		addRows();
+		// 続けて Tab を押したときに、足した分を飛び越さないようにする
+		list.children[shown]?.querySelector("summary")?.focus({preventScroll: true});
+	});
 	return {
 		element: h("div", {class: "solution-list"}, list, more),
 		show: (nextEntries, nextTerms) => {

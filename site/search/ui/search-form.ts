@@ -1,5 +1,5 @@
 import {NO_CONDITIONS, type Conditions} from "../domain/conditions";
-import {h} from "./dom";
+import {closeScreenKeyboard, h} from "./dom";
 
 type SelectName = Exclude<keyof Conditions, "query">;
 
@@ -14,12 +14,12 @@ export interface SearchForm {
 	fill(conditions: Conditions): void;
 }
 
-/** 選択欄の名前と、何も選んでいないときの表示。画面にも、この順に並べる。 */
+/** 選択欄の名前と、何も選んでいないときの表示。狭い画面で後ろが切れても分かるように、名前から書く。画面にも、この順に並べる。 */
 const SELECTS: Readonly<Record<SelectName, {readonly label: string; readonly unselected: string}>> = {
-	group: {label: "コンテスト", unselected: "すべてのコンテスト"},
-	color: {label: "難易度", unselected: "すべての難易度"},
-	language: {label: "言語", unselected: "すべての言語"},
-	order: {label: "並べ替え", unselected: "標準の並び順"},
+	group: {label: "コンテスト", unselected: "コンテスト：すべて"},
+	color: {label: "難易度", unselected: "難易度：すべて"},
+	language: {label: "言語", unselected: "言語：すべて"},
+	order: {label: "並べ替え", unselected: "並べ替え：標準"},
 };
 const NAMES = Object.keys(SELECTS) as readonly SelectName[];
 
@@ -36,8 +36,7 @@ export function createSearchForm(onChange: () => void): SearchForm {
 	for (const {select} of selects) select.addEventListener("change", onChange);
 	element.addEventListener("submit", event => {
 		event.preventDefault();
-		// スマートフォンの画面のキーボードを閉じ、結果が見えるようにする
-		query.blur();
+		closeScreenKeyboard(query);
 	});
 	return {
 		element,

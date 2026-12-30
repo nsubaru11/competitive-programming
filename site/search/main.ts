@@ -4,6 +4,7 @@ import {ORDERS} from "./domain/order";
 import {parseQuery} from "./domain/query";
 import {entryOf, search} from "./domain/search";
 import type {SearchData} from "./domain/solution";
+import {keepFocus} from "./ui/dom";
 import {conditionsFrom, hashOf} from "./ui/location";
 import {createSearchForm, type Option} from "./ui/search-form";
 import {createSolutionList} from "./ui/solution-list";
@@ -70,7 +71,7 @@ function start(data: SearchData): void {
 	};
 	onLink = () => {
 		clearTimeout(timer);
-		render();
+		keepFocus(statusBar.status, render);
 		// 下のほうのリンクで条件を変えたときも、結果の先頭から見えるようにする
 		if (form.element.getBoundingClientRect().top < 0) form.element.scrollIntoView();
 	};

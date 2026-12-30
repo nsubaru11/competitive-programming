@@ -48,8 +48,9 @@
 /* 入力欄と選択欄 */
 .search { display: grid; gap: 10px; }
 .search label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.search input, .search select { width: 100%; min-width: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; }
+.search input, .search select { width: 100%; min-width: 0; background: var(--surface); border: 1px solid var(--control); border-radius: 10px; }
 .search input { height: 48px; padding: 0 16px; font-size: 17px; }
+.search input::placeholder { color: var(--sub); opacity: 1; }
 .search select { height: 42px; padding: 0 10px; font-size: 15px; text-overflow: ellipsis; }
 .search .filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 
@@ -91,8 +92,13 @@
 .solution-list .list:not(:empty) { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; overflow: clip; }
 .solution-list .more { align-self: center; margin-top: 14px; }
 .solution + .solution { border-top: 1px solid var(--rule); }
-.solution > summary { display: grid; grid-template-columns: max-content minmax(0, 1fr) auto; align-items: baseline; gap: 2px 14px; padding: 11px 16px; font-size: 15px; line-height: 1.55; list-style: none; cursor: pointer; }
+.solution > summary { display: grid; grid-template-columns: 10px max-content minmax(0, 1fr) auto; align-items: baseline; gap: 2px 12px; padding: 11px 16px; font-size: 15px; line-height: 1.55; list-style: none; cursor: pointer; }
 .solution > summary::-webkit-details-marker { display: none; }
+/* 開閉の印 */
+.solution > summary::before { content: "▸"; content: "▸" / ""; color: var(--sub); font-size: 18px; line-height: 1; }
+.solution[open] > summary::before { content: "▾"; content: "▾" / ""; }
+/* 一覧の端で切れないように、枠を内側に描く */
+.solution > summary:focus-visible, .solution pre:focus-visible, .code summary:focus-visible { outline-offset: -3px; border-radius: 8px; }
 .solution > summary:hover { background: color-mix(in srgb, var(--soft) 55%, transparent); }
 .solution[open] > summary { background: var(--soft); }
 .solution .label { display: contents; }
@@ -108,13 +114,14 @@
 .solution .body { padding: 14px 16px 18px; border-top: 1px solid var(--rule); }
 .solution .actions { margin: 0 0 12px; }
 .solution .button { padding: 5px 14px; font-size: 14px; }
+.solution .copied { align-self: center; color: var(--sub); font-size: 14px; }
 .solution .facts { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 0 2px 10px; color: var(--sub); font-size: 14px; font-variant-numeric: tabular-nums; }
 .solution .code { background: var(--soft); border-radius: 8px; overflow: hidden; }
 .solution pre { display: flex; margin: 0; padding: 12px 0; background: inherit; font: 13px/1.55 var(--mono); font-variant-ligatures: none; tab-size: 4; overflow-x: auto; overflow-wrap: normal; }
 .solution pre code { flex: none; padding-right: 16px; font: inherit; }
 /* 行番号。横に送っても、左に残す */
 .solution pre::before { content: attr(data-lines); content: attr(data-lines) / ""; position: sticky; left: 0; flex: none; min-width: 3ch; padding: 0 14px 0 16px; background: inherit; color: var(--sub); text-align: right; }
-.solution .hit::before { content: attr(data-lines); content: attr(data-lines) / ""; display: inline-block; min-width: 3ch; margin-right: 12px; opacity: .75; text-align: right; }
+.solution .hit::before { content: attr(data-lines); content: attr(data-lines) / ""; display: inline-block; min-width: 3ch; margin-right: 12px; text-align: right; }
 .solution .code + .chips { margin-top: 12px; }
 .code details { background: color-mix(in srgb, var(--soft) 60%, var(--surface)); }
 .code details + pre, .code pre + details { border-top: 1px solid var(--rule); }
@@ -131,8 +138,9 @@
 	.guide dd + dt { margin-top: 8px; }
 	.chips { gap: 7px 6px; }
 	.chips a, .chips button { padding: 4px 10px; font-size: 13.5px; }
-	.solution > summary { grid-template-columns: minmax(0, 1fr); padding: 10px 14px; }
+	.solution > summary { grid-template-columns: 10px minmax(0, 1fr); gap: 2px 8px; padding: 10px 14px; }
 	.solution .label { display: block; }
+	.solution .tags { grid-column: 2; }
 	.solution .name { margin-right: 6px; }
 	.solution .tags { justify-content: flex-start; }
 	.solution .body { padding: 12px 0 14px; }

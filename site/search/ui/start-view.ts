@@ -24,7 +24,10 @@ function linkList(title: string, links: readonly HTMLElement[], limit = links.le
 	const list = h("p", {class: "chips"}, ...links.slice(0, limit));
 	if (links.length > limit) {
 		const more = h("button", {type: "button"}, "すべて表示");
-		more.addEventListener("click", () => list.replaceChildren(...links));
+		more.addEventListener("click", () => {
+			list.replaceChildren(...links);
+			links[limit]!.focus({preventScroll: true});
+		});
 		list.append(more);
 	}
 	return h("section", {}, h("h2", {}, title), list);
