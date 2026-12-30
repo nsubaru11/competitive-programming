@@ -1,10 +1,11 @@
 """Claude Code の PreToolUse hook。シェルで実行する git コマンドを検査する。
 
 使い方: python git_guard.py <pre|readonly>
-	pre       全体の add と commit、force push を拒否し、push はユーザーに確認する。
+	pre       全体の add と commit、force push、まとめた push を拒否し、push はユーザーに確認する。
 	readonly  読み取り専用の git コマンドだけを許可する（scope-reviewer 用）。
 
 入力は標準入力の JSON、判定は標準出力の JSON で返す。判定しない場合は何も出力しない。
+hook 自体が失敗したときに操作を止めるのは、呼び出す側の設定の `onFailure`。
 """
 
 import json
@@ -226,7 +227,8 @@ def resolve(base: Path, path: str) -> Path:
 	return candidate if candidate.is_absolute() else base / candidate
 
 
-def git_output(directory: Path, *arguments: str) -> str | None:
+def run_git(directory: Path, *arguments: str) -> tuple[int | None, str]:
+	"""(終了コード, 標準出力) を返す。起動できないときと時間切れでは、終了コードが None になる。"""
 	# push のときだけ使うので、起動を速くするためにここで読み込む
 	import subprocess
 
@@ -239,8 +241,8 @@ def git_output(directory: Path, *arguments: str) -> str | None:
 			timeout=10,
 		)
 	except (OSError, subprocess.TimeoutExpired):
-		return None
-	return result.stdout.strip() if result.returncode == 0 else None
+		return None, ""
+	return result.returncode, result.stdout.strip()
 
 
 def same_directory(left: Path, right: Path) -> bool:
@@ -250,56 +252,101 @@ def same_directory(left: Path, right: Path) -> bool:
 		return False
 
 
+def unverified(subject: str) -> str:
+	return f"注意: {subject}を確かめられませんでした。原因を調べるまで、push を保留してください。"
+
+
 def userscript_version(revision: str, folder: str) -> str | None:
-	meta = git_output(TOOLS_DIR, "show", f"{revision}:{folder}/meta.json")
+	"""読み取れなければ None を返す。"""
+	_, meta = run_git(TOOLS_DIR, "show", f"{revision}:{folder}/meta.json")
 	try:
-		return json.loads(meta or "")["version"]
+		return json.loads(meta)["version"]
 	except (ValueError, KeyError, TypeError):
 		return None
 
 
-def userscript_warning(directory: Path) -> str:
-	"""本体か tools の push で、公開中と配布物が違うのにバージョンが同じ UserScript があれば、注意文を返す。"""
-	top = git_output(directory, "rev-parse", "--show-toplevel")
-	if top is None or not any(same_directory(Path(top), d) for d in (PROJECT_DIR, TOOLS_DIR)):
-		return ""
-	changed = git_output(TOOLS_DIR, "diff", "--name-only", PUBLISHED, "HEAD", "--", USERSCRIPT_DISTS)
-	same: list[str] = []
-	for dist in (changed or "").splitlines():
-		folder = dist.split("/dist/")[0]
-		version = userscript_version("HEAD", folder)
-		if version is not None and version == userscript_version(PUBLISHED, folder):
-			same.append(f"{folder.split('/')[-1]}（{version}）")
-	if not same:
-		return ""
-	return (
-		f"注意: 配布物が公開中のものと違うのに、バージョンが同じ UserScript があります。{'、'.join(same)}です。"
-		"動作が変わる変更なら、push の前に meta.json の version を上げてビルドし直します。"
+def userscript_warning() -> str:
+	"""公開中と配布物が違うのにバージョンが同じ UserScript があれば、注意文を返す。"""
+	code, changed = run_git(
+		TOOLS_DIR, "diff", "--name-status", "--no-renames", PUBLISHED, "HEAD", "--", USERSCRIPT_DISTS
 	)
-
-
-def submodule_warning(directory: Path) -> str:
-	"""本体の push で、公開前のコミットか古いコミットを submodule の参照に記録していれば、注意文を返す。"""
-	top = git_output(directory, "rev-parse", "--show-toplevel")
-	if top is None or not same_directory(Path(top), PROJECT_DIR):
-		return ""
-	warning = ""
-	for path in SUBMODULES:
-		before = git_output(PROJECT_DIR, "rev-parse", f"{PUBLISHED}:{path}")
-		after = git_output(PROJECT_DIR, "rev-parse", f"HEAD:{path}")
-		if before is None or after is None or before == after:
+	if code != 0:
+		return unverified("UserScript の配布物と公開中のものの違い")
+	same: list[str] = []
+	unknown: list[str] = []
+	for line in changed.splitlines():
+		status, dist = line.split("\t", 1)
+		# 新しい UserScript と消した UserScript には、比べる相手が無い
+		if status in {"A", "D"}:
 			continue
-		if git_output(PROJECT_DIR / path, "merge-base", "--is-ancestor", after, PUBLISHED) is None:
-			warning += f"注意: 本体が参照する {path} のコミットが、公開中の main に含まれていません。"
-		elif git_output(PROJECT_DIR / path, "merge-base", "--is-ancestor", before, after) is None:
-			warning += f"注意: 本体が参照する {path} のコミットが、公開中の本体が参照するものより古くなっています。"
+		folder = dist.split("/dist/")[0]
+		name = folder.split("/")[-1]
+		version = userscript_version("HEAD", folder)
+		published = userscript_version(PUBLISHED, folder)
+		if version is None or published is None:
+			unknown.append(name)
+		elif version == published:
+			same.append(f"{name}（{version}）")
+	warning = unverified(f"UserScript のバージョン（{'、'.join(unknown)}）") if unknown else ""
+	if same:
+		warning += (
+			f"注意: 配布物が公開中のものと違うのに、バージョンが同じ UserScript があります。{'、'.join(same)}です。"
+			"公開する前に、meta.json の version を上げてビルドし直します。"
+		)
 	return warning
+
+
+def recorded_commits(revision: str) -> dict[str, str] | None:
+	"""本体が revision で記録している submodule のコミット。読み取れなければ None を返す。"""
+	code, tree = run_git(PROJECT_DIR, "ls-tree", revision, "--", *SUBMODULES)
+	if code != 0:
+		return None
+	entries = (line.split("\t", 1) for line in tree.splitlines())
+	return {path: fields.split()[2] for fields, path in entries}
+
+
+def is_ancestor(directory: Path, ancestor: str, descendant: str) -> bool | None:
+	"""判定できなければ None を返す。"""
+	code, _ = run_git(directory, "merge-base", "--is-ancestor", ancestor, descendant)
+	return {0: True, 1: False}.get(code)
+
+
+def submodule_warning() -> str:
+	"""公開前のコミットか古いコミットを submodule の参照に記録していれば、注意文を返す。"""
+	before = recorded_commits(PUBLISHED)
+	after = recorded_commits("HEAD")
+	if before is None or after is None:
+		return unverified("本体が参照する submodule のコミット")
+	warning = ""
+	for path, commit in after.items():
+		previous = before.get(path)
+		if commit == previous:
+			continue
+		is_published = is_ancestor(PROJECT_DIR / path, commit, PUBLISHED)
+		is_newer = True if previous is None else is_ancestor(PROJECT_DIR / path, previous, commit)
+		if is_published is False:
+			warning += f"注意: 本体が参照する {path} のコミットが、公開中の main に含まれていません。"
+		elif is_newer is False:
+			warning += f"注意: 本体が参照する {path} のコミットが、公開中の本体が参照するものより古いか、履歴が分かれています。"
+		elif is_published is None or is_newer is None:
+			warning += unverified(f"本体が参照する {path} のコミットが公開済みで新しいこと")
+	return warning
+
+
+def push_warning(directory: Path) -> str:
+	"""push するリポジトリに応じて、確かめた結果の注意文を返す。問題がなければ空の文字列。"""
+	code, top = run_git(directory, "rev-parse", "--show-toplevel")
+	if code != 0:
+		return unverified("push するリポジトリ")
+	if same_directory(Path(top), PROJECT_DIR):
+		return userscript_warning() + submodule_warning()
+	return userscript_warning() if same_directory(Path(top), TOOLS_DIR) else ""
 
 
 def decide_pre(segments: list[list[str]], cwd: Path) -> tuple[str, str] | None:
 	"""(判定, 理由) を返す。判定しない場合は None。"""
 	directory = cwd
-	ask = ""
+	pushes: list[Path] = []
 	for tokens in segments:
 		if tokens[0].lower() in CHANGE_DIRECTORY:
 			paths = [t for t in tokens[1:] if not t.startswith("-")]
@@ -319,14 +366,14 @@ def decide_pre(segments: list[list[str]], cwd: Path) -> tuple[str, str] | None:
 			reason = check_commit(arguments)
 		elif subcommand == "push":
 			reason = check_force_push(arguments)
-			if not reason and not ask:
-				warning = userscript_warning(target) + submodule_warning(target)
-				ask = "push の前の確認です。" + warning
+			pushes.append(target)
 		else:
 			reason = ""
 		if reason:
 			return "deny", reason
-	return ("ask", ask) if ask else None
+	if len(pushes) > 1:
+		return "deny", "push は1回ずつ実行する。前の push の後の状態を確かめてから、次の push の確認を出すため。"
+	return ("ask", "push の前の確認です。" + push_warning(pushes[0])) if pushes else None
 
 
 def decide_readonly(segments: list[list[str]]) -> tuple[str, str] | None:

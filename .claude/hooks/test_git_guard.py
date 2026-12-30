@@ -99,22 +99,24 @@ class CheckForcePushTest(unittest.TestCase):
 		self.assertEqual(git_guard.check_force_push(["--follow-tags"]), "")
 
 
-class UserscriptWarningTest(unittest.TestCase):
-	def warn(self, versions: dict[str, tuple[str, str | None]], top: Path = git_guard.TOOLS_DIR) -> str:
-		"""versions は、公開中と配布物が違う UserScript の、公開中と今のバージョン。"""
+GitResult = tuple[int | None, str]
 
-		def output(_directory: Path, *arguments: str) -> str | None:
-			if arguments[0] == "rev-parse":
-				return str(top)
+
+class UserscriptWarningTest(unittest.TestCase):
+	def warn(self, versions: dict[str, tuple[str | None, str | None]], status: str = "M", code: int | None = 0) -> str:
+		"""versions は、公開中と配布物が違う UserScript の、公開中と今のバージョン。None は、読み取りの失敗。"""
+
+		def run(directory: Path, *arguments: str) -> GitResult:
+			self.assertEqual(directory, git_guard.TOOLS_DIR)
 			if arguments[0] == "diff":
 				self.assertIn("origin/main", arguments)
-				return "\n".join(f"userscripts/{name}/dist/{name}.user.js" for name in versions)
+				return code, "\n".join(f"{status}\tuserscripts/{name}/dist/{name}.user.js" for name in versions)
 			revision, path = arguments[1].split(":")
 			version = versions[path.split("/")[1]][0 if revision == "origin/main" else 1]
-			return None if version is None else json.dumps({"version": version})
+			return (128, "") if version is None else (0, json.dumps({"version": version}))
 
-		with mock.patch.object(git_guard, "git_output", side_effect=output):
-			return git_guard.userscript_warning(CWD)
+		with mock.patch.object(git_guard, "run_git", side_effect=run):
+			return git_guard.userscript_warning()
 
 	def test_warns_about_every_script_with_the_same_version(self) -> None:
 		warning = self.warn({"A": ("1.0.0", "1.0.0"), "B": ("2.0.0", "2.0.1"), "C": ("3.1.0", "3.1.0")})
@@ -124,52 +126,94 @@ class UserscriptWarningTest(unittest.TestCase):
 	def test_no_warning(self) -> None:
 		self.assertEqual(self.warn({}), "")
 		self.assertEqual(self.warn({"A": ("1.0.0", "1.0.1")}), "")
-		self.assertEqual(self.warn({"A": ("1.0.0", None)}), "")
 
-	def test_ignores_other_repositories(self) -> None:
-		other = git_guard.PROJECT_DIR / "library"
-		self.assertEqual(self.warn({"A": ("1.0.0", "1.0.0")}, other), "")
+	def test_added_and_deleted_scripts_have_nothing_to_compare(self) -> None:
+		self.assertEqual(self.warn({"A": (None, "1.0.0")}, status="A"), "")
+		self.assertEqual(self.warn({"A": ("1.0.0", None)}, status="D"), "")
+
+	def test_reports_what_could_not_be_checked(self) -> None:
+		for code in (128, None):
+			with self.subTest(code=code):
+				self.assertIn("配布物と公開中のものの違いを確かめられませんでした", self.warn({}, code=code))
+		self.assertIn("バージョン（A、B）を確かめられませんでした", self.warn({"A": ("1.0.0", None), "B": (None, "1.0.0")}))
 
 
 class SubmoduleWarningTest(unittest.TestCase):
-	def warn(self, ancestors: set[tuple[str, str]], after: str = "new", top: Path = git_guard.PROJECT_DIR) -> str:
-		"""tools の参照だけを old から after に変えた push。ancestors は、祖先と子孫の組。"""
+	def warn(
+		self,
+		ancestors: dict[tuple[str, str], int | None],
+		before: str | None = "old",
+		after: str | None = "new",
+		tree_code: int = 0,
+	) -> str:
+		"""tools の参照だけを before から after に変えた push。ancestors は、祖先と子孫の組の、判定の終了コード。"""
 
-		def output(directory: Path, *arguments: str) -> str | None:
-			if arguments[:2] == ("rev-parse", "--show-toplevel"):
-				return str(top)
-			if arguments[0] == "rev-parse":
-				revision, path = arguments[1].split(":")
-				return after if (revision, path) == ("HEAD", "tools") else "old"
+		def run(directory: Path, *arguments: str) -> GitResult:
+			if arguments[0] == "ls-tree":
+				commit = before if arguments[1] == "origin/main" else after
+				lines = ["160000 commit same\tlibrary/java"]
+				if commit is not None:
+					lines.append(f"160000 commit {commit}\ttools")
+				return tree_code, "\n".join(lines) if tree_code == 0 else ""
 			self.assertEqual(directory, git_guard.TOOLS_DIR)
-			return "" if arguments[2:] in ancestors else None
+			return ancestors.get(arguments[2:], 1), ""
 
-		with mock.patch.object(git_guard, "git_output", side_effect=output):
-			return git_guard.submodule_warning(CWD)
+		with mock.patch.object(git_guard, "run_git", side_effect=run):
+			return git_guard.submodule_warning()
 
 	def test_published_and_newer(self) -> None:
-		self.assertEqual(self.warn({("new", "origin/main"), ("old", "new")}), "")
+		self.assertEqual(self.warn({("new", "origin/main"): 0, ("old", "new"): 0}), "")
 
 	def test_unchanged(self) -> None:
-		self.assertEqual(self.warn(set(), after="old"), "")
+		self.assertEqual(self.warn({}, after="old"), "")
+
+	def test_added_and_deleted_submodules(self) -> None:
+		self.assertEqual(self.warn({("new", "origin/main"): 0}, before=None), "")
+		self.assertIn("公開中の main に含まれていません", self.warn({}, before=None))
+		self.assertEqual(self.warn({}, after=None), "")
 
 	def test_warns_about_unpublished_commit(self) -> None:
-		self.assertIn("tools のコミットが、公開中の main に含まれていません", self.warn({("old", "new")}))
+		self.assertIn("tools のコミットが、公開中の main に含まれていません", self.warn({("old", "new"): 0}))
 
-	def test_warns_about_older_commit(self) -> None:
-		self.assertIn("より古くなっています", self.warn({("new", "origin/main"), ("new", "old")}))
+	def test_warns_about_older_or_diverged_commit(self) -> None:
+		self.assertIn("より古いか、履歴が分かれています", self.warn({("new", "origin/main"): 0}))
 
-	def test_ignores_submodules(self) -> None:
-		self.assertEqual(self.warn(set(), top=git_guard.TOOLS_DIR), "")
+	def test_reports_what_could_not_be_checked(self) -> None:
+		self.assertIn("submodule のコミットを確かめられませんでした", self.warn({}, tree_code=128))
+		for code in (128, None):
+			with self.subTest(code=code):
+				warning = self.warn({("new", "origin/main"): code, ("old", "new"): 0})
+				self.assertIn("を確かめられませんでした", warning)
+				self.assertNotIn("含まれていません", warning)
+
+
+class PushWarningTest(unittest.TestCase):
+	def calls(self, top: Path | None) -> tuple[str, list[str]]:
+		"""どこも変わっていない push の、注意文と、実行した git のサブコマンド。"""
+		commands: list[str] = []
+
+		def run(_directory: Path, *arguments: str) -> GitResult:
+			commands.append(arguments[0])
+			if arguments[0] == "rev-parse":
+				return (128, "") if top is None else (0, str(top))
+			return 0, ""
+
+		with mock.patch.object(git_guard, "run_git", side_effect=run):
+			return git_guard.push_warning(CWD), commands
+
+	def test_checks_only_what_the_repository_needs(self) -> None:
+		self.assertEqual(self.calls(git_guard.PROJECT_DIR), ("", ["rev-parse", "diff", "ls-tree", "ls-tree"]))
+		self.assertEqual(self.calls(git_guard.TOOLS_DIR), ("", ["rev-parse", "diff"]))
+		self.assertEqual(self.calls(git_guard.PROJECT_DIR / "library"), ("", ["rev-parse"]))
+
+	def test_reports_unknown_repository(self) -> None:
+		self.assertIn("push するリポジトリを確かめられませんでした", self.calls(None)[0])
 
 
 class DecidePreTest(unittest.TestCase):
-	def decide(self, command: str):
+	def decide(self, command: str, warning: str = ""):
 		# push のときの git の呼び出しを避ける
-		with (
-			mock.patch.object(git_guard, "userscript_warning", return_value=""),
-			mock.patch.object(git_guard, "submodule_warning", return_value=""),
-		):
+		with mock.patch.object(git_guard, "push_warning", return_value=warning):
 			return git_guard.decide_pre(segments(command), CWD)
 
 	def test_no_decision_for_other_commands(self) -> None:
@@ -183,6 +227,7 @@ class DecidePreTest(unittest.TestCase):
 			"git add .",
 			"git commit -a -m x",
 			"git push --force",
+			"git push && git push --force",
 			"git status && git commit -a -m x",
 			"cd tools && git -C . add -A",
 		):
@@ -192,9 +237,15 @@ class DecidePreTest(unittest.TestCase):
 				self.assertEqual(decision[0], "deny")
 
 	def test_asks_before_push(self) -> None:
-		decision = self.decide("git push origin main")
-		self.assertIsNotNone(decision)
-		self.assertEqual(decision[0], "ask")
+		self.assertEqual(self.decide("git push origin main", "注意"), ("ask", "push の前の確認です。注意"))
+
+	def test_denies_several_pushes_in_one_command(self) -> None:
+		for command in ("git -C tools push && git push", "git push; git -C tools push"):
+			with self.subTest(command=command):
+				decision = self.decide(command)
+				self.assertIsNotNone(decision)
+				self.assertEqual(decision[0], "deny")
+				self.assertIn("1回ずつ", decision[1])
 
 
 class DecideReadonlyTest(unittest.TestCase):

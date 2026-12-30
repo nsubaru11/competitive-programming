@@ -26,7 +26,8 @@
 						"type": "command",
 						"command": "python",
 						"args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/git_guard.py", "pre"],
-						"timeout": 30
+						"timeout": 30,
+						"onFailure": "block"
 					}
 				]
 			}
