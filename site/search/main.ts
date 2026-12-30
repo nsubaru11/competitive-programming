@@ -14,12 +14,14 @@ import {createStatusBar} from "./ui/status-bar";
 /** 入力が止まってから、URL を書き換えるまでの時間（ミリ秒）。Safari は、短い間に何度も書き換えるとエラーにする。 */
 const URL_DELAY = 300;
 
-const app = document.querySelector("#app")!;
+const app = document.querySelector<HTMLElement>("#app")!;
 const statusBar = createStatusBar();
 let onInput = (): void => {};
 let onLink = (): void => {};
 const form = createSearchForm(() => onInput());
 let linked = NO_CONDITIONS;
+/** 入力した条件を URL に書く予定。 */
+let urlTimer = 0;
 
 /** サイトを作るときに data.ts が用意したデータを読む。URL は、このスクリプトを読み込む要素に書いてある。 */
 async function loadData(): Promise<SearchData> {
@@ -51,6 +53,21 @@ function openLinked(): void {
 	onLink();
 }
 
+/** 今の条件を URL に書く。 */
+function writeUrl(): void {
+	history.replaceState(null, "", hashOf(form.conditions) || location.pathname);
+}
+
+/** 条件へのリンクを押したら、入力した条件は URL に書かずに、リンクの条件で探す。 */
+function chooseLink({target, ctrlKey, metaKey, shiftKey, altKey}: MouseEvent): void {
+	const link = (target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+	// ほかのタブなどで開くときは、この画面の条件を変えない
+	if (!link || ctrlKey || metaKey || shiftKey || altKey) return;
+	clearTimeout(urlTimer);
+	// 今の URL と同じリンクでは、hashchange が起きない
+	if (link.href === location.href) openLinked();
+}
+
 /** 読み込んだデータで、検索できるようにする。 */
 function start(data: SearchData): void {
 	const {solutions} = data;
@@ -70,14 +87,13 @@ function start(data: SearchData): void {
 		else statusBar.show(found.length === 0 ? "見つかりませんでした。" : `${found.length.toLocaleString()}件`, true);
 	};
 
-	let timer = 0;
 	onInput = () => {
 		render();
-		clearTimeout(timer);
-		timer = setTimeout(() => history.replaceState(null, "", hashOf(form.conditions) || location.pathname), URL_DELAY);
+		clearTimeout(urlTimer);
+		urlTimer = setTimeout(writeUrl, URL_DELAY);
 	};
 	onLink = () => {
-		clearTimeout(timer);
+		clearTimeout(urlTimer);
 		keepFocus(statusBar.status, render);
 		// 下のほうのリンクで条件を変えたときも、結果の先頭から見えるようにする
 		if (form.element.getBoundingClientRect().top < 0) form.element.scrollIntoView();
@@ -93,9 +109,11 @@ function start(data: SearchData): void {
 	form.fill({...linked, query: form.conditions.query});
 	app.append(startView, results.element);
 	render();
+	if (form.conditions.query !== linked.query) writeUrl();
 }
 
 addEventListener("hashchange", openLinked);
+app.addEventListener("click", chooseLink);
 openLinked();
 statusBar.show("解答を読み込んでいます…", false);
 app.replaceChildren(form.element, statusBar.element);

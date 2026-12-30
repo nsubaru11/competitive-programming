@@ -45,10 +45,12 @@ function enter(text: string): void {
 	queryInput().dispatchEvent(new Event("input"));
 }
 
+const linkOf = (text: string): HTMLAnchorElement => [...document.querySelectorAll("a")].find(link => link.textContent === text)!;
+
 /** リンクを押し、URL の変化が画面に届くまで待つ。 */
 async function follow(text: string): Promise<void> {
 	const moved = new Promise(resolve => addEventListener("hashchange", resolve, {once: true}));
-	[...document.querySelectorAll("a")].find(link => link.textContent === text)!.click();
+	linkOf(text).click();
 	await moved;
 }
 
@@ -66,6 +68,21 @@ test("読み込んでいる間に入力した言葉を、URL の条件と合わ�
 	await load();
 	expect(shownOption("コンテスト")).toBe("ABC（2）");
 	expect(statusText()).toBe("1件");
+	expect(location.hash).toBe("#q=gcd&type=ABC");
+});
+
+test("読み込んでいる間に入力した後でリンクを押したら、リンクの条件を使う", async () => {
+	const load = await open();
+	enter("gcd");
+	await follow("dijkstra");
+	await load();
+	expect([queryInput().value, location.hash]).toEqual(["dijkstra", "#q=dijkstra"]);
+});
+
+test("読み込んでいる間に入力しなければ、URL を書き換えない", async () => {
+	const load = await open("#q=gcd&lang=Rust");
+	await load();
+	expect(location.hash).toBe("#q=gcd&lang=Rust");
 });
 
 test("URL の条件を欄に入れて検索し、選択肢に無い値は使わない", async () => {
@@ -95,6 +112,25 @@ test("入力するたびに検索し、入力が止まると条件を URL に書
 	expect(location.hash).toBe("");
 	await Bun.sleep(350);
 	expect(location.hash).toBe("#q=gcd");
+});
+
+test("入力した直後に、URL と同じ条件のリンクを押しても、その条件で探す", async () => {
+	const load = await open("#q=dijkstra");
+	await load();
+	enter("gcd");
+	linkOf("dijkstra").click();
+	expect([queryInput().value, statusText()]).toEqual(["dijkstra", "1件"]);
+	await Bun.sleep(350);
+	expect(location.hash).toBe("#q=dijkstra");
+});
+
+test("リンクをほかのタブで開いても、入力した条件を残す", async () => {
+	const load = await open("#q=dijkstra");
+	await load();
+	enter("gcd");
+	linkOf("dijkstra").dispatchEvent(new MouseEvent("click", {bubbles: true, ctrlKey: true}));
+	await Bun.sleep(350);
+	expect([queryInput().value, location.hash]).toEqual(["gcd", "#q=gcd"]);
 });
 
 test("条件を消すと、最初の画面に戻る", async () => {
