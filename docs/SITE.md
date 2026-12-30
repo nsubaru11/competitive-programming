@@ -100,7 +100,15 @@ submodule を取得し、`tools` で `bun install` を実行しておく（[最�
 
 ## 公開
 
-解答、`site/`、索引を作る処理、submodule（`tools` と `library/java`）の参照のどれかを `main` に push すると、[pages.yml](../.github/workflows/pages.yml) が検査とサイト作りを行い、すべて成功したときだけ公開する。GitHub の Actions の画面から、手動でも実行できる。PR と、`main` ではないブランチでは、検査とサイト作りだけを行い、公開しない。
+[pages.yml](../.github/workflows/pages.yml) が、検査とサイト作りを行い、`main` ではすべて成功したときだけ公開する。
+
+| 始まるとき                                 | 検査とサイト作り | 公開                        |
+|--------------------------------------------|------------------|-----------------------------|
+| `main` への push（対象のファイルの変更）   | する             | する                        |
+| PR の作成と更新（対象のファイルの変更）    | する             | しない                      |
+| GitHub の Actions の画面からの手動での実行 | する             | `main` を選んだときだけする |
+
+対象のファイルは、解答、`site/`、索引を作る処理、submodule（`tools` と `library/java`）の参照、`pages.yml`。`main` ではないブランチは、PR を開かずに push しただけでは、検査が始まらない。PR を開くか、手動で実行する。
 
 失敗したときは、前に公開したサイトが残る。AtCoder Problems を読めなかったときも失敗するので、時間を置いて、Actions の画面から実行し直す。
 
