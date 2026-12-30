@@ -62,18 +62,22 @@ export function blocksOf(code: readonly CodePart[], shared: readonly string[]): 
 	return blocks;
 }
 
-/** 自分で書いた部分の行を、元のファイルでの行番号を付けて並べる。 */
-function ownLines(code: readonly CodePart[], shared: readonly string[]): readonly CodeLine[] {
+/** 自分で書いた部分か共通部分の行を、元のファイルでの行番号を付けて並べる。 */
+function linesOf(kind: "own" | "shared", code: readonly CodePart[], shared: readonly string[]): readonly CodeLine[] {
 	let next = 1;
 	return code.flatMap(part => {
 		const first = next;
 		const lines = (typeof part === "number" ? shared[part] ?? "" : part).split("\n");
 		next += lines.length - 1;
-		return typeof part === "number" ? [] : lines.map((text, i) => ({number: first + i, text}));
+		return (typeof part === "number") !== (kind === "shared") ? [] : lines.map((text, i) => ({number: first + i, text}));
 	});
 }
 
-/** 自分で書いた部分から、words のどれかを含む行を、先頭から limit 行まで選ぶ。空白だけの行は、見せても分からないので除く。words は normalize でそろえてあるものとする。 */
+/** words のどれかを含む行を、limit 行まで選ぶ。自分で書いた部分の行を先に選び、足りなければ共通部分の行を足す。空白だけの行は、見せても分からないので除く。words は normalize でそろえてあるものとする。 */
 export function linesWith(words: readonly string[], code: readonly CodePart[], shared: readonly string[], limit: number): readonly CodeLine[] {
-	return ownLines(code, shared).filter(({text}) => text.trim() !== "" && words.some(word => normalize(text).includes(word))).slice(0, limit);
+	const found: CodeLine[] = [];
+	for (const kind of ["own", "shared"] as const) {
+		if (found.length < limit) found.push(...linesOf(kind, code, shared).filter(({text}) => text.trim() !== "" && words.some(word => normalize(text).includes(word))));
+	}
+	return found.slice(0, limit);
 }

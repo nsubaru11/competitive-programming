@@ -33,7 +33,7 @@ export function solutionRow(entry: Entry, {terms, data, highlighter}: RowOptions
 	const {solution} = entry;
 	const required = terms.filter(({isExcluded}) => !isExcluded);
 	const words = required.filter(({kind}) => kind !== "problem").map(({text}) => text);
-	const hidden = required.filter(term => placeOf(entry, term) === "code").map(({text}) => text);
+	const hidden = required.filter(term => placeOf(entry, term) !== "name").map(({text}) => text);
 	const preview = linesWith(hidden, solution.code, data.shared, PREVIEW_LINES).map(line => matchedLine(line, hidden, highlighter));
 	return lazyDetails({class: "solution"}, summaryOf(solution, preview), () => solutionBody(solution, {words, data, highlighter}));
 }

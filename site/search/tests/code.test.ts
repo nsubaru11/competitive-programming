@@ -45,6 +45,15 @@ test("言葉を含む行を、前から選ぶ", () => {
 	const code = ["\tint[] dp = new int[n];\nint a;\n", 0, "\tDP[0] = 1;\n\tdp[1] = 2;\n"];
 	expect(linesWith(["dp["], code, SHARED, 2)).toEqual([{number: 5, text: "\tDP[0] = 1;"}, {number: 6, text: "\tdp[1] = 2;"}]);
 	expect(linesWith(["int a", "dp["], code, SHARED, 2)).toEqual([{number: 2, text: "int a;"}, {number: 5, text: "\tDP[0] = 1;"}]);
-	expect(linesWith(["region"], code, SHARED, 2)).toEqual([]);
+});
+
+test("自分で書いた部分の行を先に選び、足りなければ共通部分の行を足す", () => {
+	const code = [0, "int region;\n", 1];
+	expect(linesWith(["region"], code, SHARED, 2)).toEqual([{number: 3, text: "int region;"}, {number: 1, text: "// region A"}]);
+	expect(linesWith(["region"], code, SHARED, 1)).toEqual([{number: 3, text: "int region;"}]);
+	expect(linesWith(["region b"], code, SHARED, 2)).toEqual([{number: 4, text: "// region B"}]);
+});
+
+test("字下げの空白も含めて行を選び、空白だけの行は除く", () => {
 	expect(linesWith(["    "], ["    \n    int a;\n"], SHARED, 2)).toEqual([{number: 2, text: "    int a;"}]);
 });

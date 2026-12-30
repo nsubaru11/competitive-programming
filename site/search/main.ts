@@ -2,7 +2,7 @@ import {choicesOf, type Choice} from "./domain/choices";
 import {isEmpty, NO_CONDITIONS, type Conditions} from "./domain/conditions";
 import {ORDERS} from "./domain/order";
 import {parseQuery} from "./domain/query";
-import {entryOf, search} from "./domain/search";
+import {entriesOf, search} from "./domain/search";
 import type {SearchData} from "./domain/solution";
 import {keepFocus} from "./ui/dom";
 import {conditionsFrom, hashOf} from "./ui/location";
@@ -71,7 +71,7 @@ function chooseLink({target, ctrlKey, metaKey, shiftKey, altKey}: MouseEvent): v
 /** 読み込んだデータで、検索できるようにする。 */
 function start(data: SearchData): void {
 	const {solutions} = data;
-	const entries = solutions.map(entryOf);
+	const entries = entriesOf(data);
 	const choices = choicesOf(solutions);
 	const startView = createStartView(entries, data, choices);
 	const results = createSolutionList(data);

@@ -47,8 +47,7 @@ export function solutionBody(solution: Solution, {words, data, highlighter}: Bod
 	const {shared} = data;
 	const blockView = (block: CodeBlock): HTMLElement => {
 		const {kind, text} = block;
-		// 共通部分は検索の対象にしていないので、言葉を目立たせない
-		const createView = (): HTMLElement => codeView(block, language, kind === "shared" ? [] : words, highlighter);
+		const createView = (): HTMLElement => codeView(block, language, words, highlighter);
 		return kind === "own" ? createView() : lazyDetails({}, h("summary", {}, `${FOLDED[kind]}（${lineCount(text)}行）`), createView);
 	};
 	return h("div", {class: "body"},
