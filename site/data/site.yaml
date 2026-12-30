@@ -1,4 +1,4 @@
-# サイト全体の設定。href と folder は、リポジトリのルートからのパスか URL で書く
+# サイト全体の設定。href は、リポジトリのルートからのパスか URL で書く。folder には、パスだけを書く
 name: Competitive Programming
 heading: 競技プログラミングの解答
 description: AtCoder などの問題を解いたコードを、問題の名前とコードの中身から探せます。

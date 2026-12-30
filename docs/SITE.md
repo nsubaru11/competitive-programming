@@ -18,7 +18,7 @@
 2. `tools/site` の処理が、`site/data/` と `site/search/` からページを作る。検索の画面が読むデータは `site/search/data.ts` が作り、索引の形を確かめて、使ったライブラリの説明の URL を足す。
 3. ブラウザがデータを1回だけ読み、その中を検索する。検索した言葉は、どこにも送らない。
 
-説明の URL は、submodule の `library/java` のサイトを作り、そのクラスの一覧から読む。一覧に無いクラスには、リンクを付けない。Java のライブラリで説明の場所が変わったときは、`library/java` の参照を更新して公開するまで、古い場所へのリンクが残る。
+説明の URL は、submodule の `library/java` のサイトを作り、そのクラスの一覧から読む。Java のサイトにリンク切れなどがあるときと、一覧に読み取れない項目があるときは、サイト作りを失敗させる。一覧に無いクラスには、リンクを付けない。Java のライブラリで説明の場所が変わったときは、`library/java` の参照を更新して公開するまで、古い場所へのリンクが残る。
 
 ## 手元での表示
 
@@ -35,6 +35,8 @@ submodule を取得し、`tools` で `bun install` を実行しておく（[最�
     ```powershell
     bun tools/site/dev.ts --root .
     ```
+
+`library/java` の文書、`site/search/data.ts`、`site/data/site.yaml` の `url` を変えたときは、起動し直す。ライブラリの説明の一覧と URL の先頭は、起動してから最初に読んだものを使い続けるため。
 
 スマートフォンで見る方法など、共通の処理の使い方は [tools のサイトの開発](../tools/site/DEVELOPMENT.md)にある。
 
