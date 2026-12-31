@@ -106,7 +106,7 @@
 .solution .tags { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 4px 6px; }
 .solution .tags span { padding: 0 8px; border: 1px solid var(--rule); border-radius: 99px; color: var(--sub); font-size: 12px; line-height: 1.7; white-space: nowrap; }
 .solution .tags .language { background: var(--soft); }
-.solution .hit { grid-column: 1 / -1; overflow: hidden; color: var(--sub); font: 13px/1.6 var(--mono); font-variant-ligatures: none; text-overflow: ellipsis; white-space: nowrap; }
+.solution .hit { grid-column: 1 / -1; overflow: hidden; color: var(--sub); font: 13px/1.6 var(--mono); font-variant-ligatures: none; text-overflow: ellipsis; white-space: pre; }
 
 /* 開いた解答 */
 .solution .body { padding: 14px 16px 18px; border-top: 1px solid var(--rule); }
