@@ -11,7 +11,7 @@ const PAGE = 50;
 /** 解答の一覧。 */
 export interface SolutionList {
 	readonly element: HTMLElement;
-	/** 並べる解答を入れ替える。terms は、目立たせる検索の言葉。1件だけなら、開いて見せる。 */
+	/** 並べる解答を入れ替える。terms は、目立たせる検索の言葉。 */
 	show(entries: readonly Entry[], terms: readonly Term[]): void;
 }
 
@@ -43,7 +43,6 @@ export function createSolutionList(data: SearchData): SolutionList {
 			highlighter.clear();
 			list.replaceChildren();
 			addRows();
-			if (entries.length === 1) list.querySelector("details")!.open = true;
 		},
 	};
 }
