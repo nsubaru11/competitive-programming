@@ -1,7 +1,7 @@
 import {linesWith} from "../domain/code";
 import type {Term} from "../domain/query";
 import {placeOf, type Entry} from "../domain/search";
-import type {SearchData, Solution} from "../domain/solution";
+import {problemName, type SearchData, type Solution} from "../domain/solution";
 import {matchedLine} from "./code-view";
 import {difficultyMark} from "./difficulty-mark";
 import {h} from "./dom";
@@ -18,10 +18,11 @@ export type RowOptions = {
 	readonly highlighter: Highlighter;
 };
 
-function summaryOf({contest, problem, variant, title, difficulty, libraries, language}: Solution, preview: readonly HTMLElement[]): HTMLElement {
+function summaryOf(solution: Solution, preview: readonly HTMLElement[]): HTMLElement {
+	const {contest, title, difficulty, libraries, language} = solution;
 	return h("summary", {},
 		h("span", {class: "label"},
-			h("span", {class: "name"}, `${contest} `, h("b", {}, variant === "" ? problem : `${problem}_${variant}`)),
+			h("span", {class: "name"}, `${contest} `, h("b", {}, problemName(solution))),
 			" ",
 			h("span", {class: "title"}, difficulty === null ? null : difficultyMark(difficulty), title)),
 		h("span", {class: "tags"}, ...libraries.map(name => h("span", {}, name)), h("span", {class: "language"}, language)),

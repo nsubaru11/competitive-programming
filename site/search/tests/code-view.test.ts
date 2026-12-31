@@ -21,6 +21,14 @@ test("字下げを除いて見せる行でも、当たった文字に色を付�
 	expect(painted).toEqual(["行ｊ", "行"]);
 });
 
+test("コードごとに違う操作の読み上げに、別の解答の名前と言語を添える", () => {
+	const solution = solutionOf({variant: "2"});
+	const body = solutionBody(solution, {words: [], data: {shared: [], solutions: [solution], guides: {}}, highlighter: recorder().highlighter});
+	expect([...body.querySelectorAll(".button")].map(({textContent}) => textContent)).toEqual([
+		"問題を開く（ABC450 E）", "解説を開く（ABC450 E）", "GitHub で開く（ABC450 E_2、Java）", "コードをコピー（ABC450 E_2、Java）",
+	]);
+});
+
 test("畳んだ共通部分を開くと、当たった文字に色を付ける", () => {
 	const {highlighter, painted} = recorder();
 	const solution = solutionOf({code: ["int a;\n", 0]});

@@ -24,6 +24,11 @@ export type Solution = {
 	readonly code: readonly CodePart[];
 };
 
+/** 問題の記号。別の解答は、ファイル名と同じ形（D_2）にする。 */
+export function problemName({problem, variant}: Solution): string {
+	return variant === "" ? problem : `${problem}_${variant}`;
+}
+
 /** scripts/build-solution-index.py が作る索引。 */
 export type SolutionIndex = {
 	/** 多くの解答が同じ内容で持つ、テンプレートの共通部分。 */

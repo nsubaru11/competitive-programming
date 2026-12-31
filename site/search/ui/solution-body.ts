@@ -1,6 +1,6 @@
 import {blocksOf, fullCode, lineCount, type CodeBlock} from "../domain/code";
 import {libraryQuery, phraseQuery} from "../domain/query";
-import type {SearchData, Solution} from "../domain/solution";
+import {problemName, type SearchData, type Solution} from "../domain/solution";
 import {codeView} from "./code-view";
 import {copyButton} from "./copy-button";
 import {forReader, h} from "./dom";
@@ -43,6 +43,8 @@ function factsLine({difficulty, libraries}: Solution, {guides}: SearchData): HTM
 export function solutionBody(solution: Solution, {words, data, highlighter}: BodyOptions): HTMLElement {
 	const {path, contest, problem, url, editorial, libraries, language, code} = solution;
 	const name = `${contest} ${problem}`;
+	// 同じ問題に、別の解答やほかの言語の解答があっても区別できる名前
+	const ownName = `${contest} ${problemName(solution)}、${language}`;
 	const {shared} = data;
 	const blockView = (block: CodeBlock): HTMLElement => {
 		const {kind, text} = block;
@@ -53,8 +55,8 @@ export function solutionBody(solution: Solution, {words, data, highlighter}: Bod
 		h("p", {class: "actions"},
 			url === "" ? null : siteLink(url, "問題を開く", name),
 			editorial === "" ? null : siteLink(editorial, "解説を開く", name),
-			siteLink(SOURCE + path.split("/").map(encodeURIComponent).join("/"), "GitHub で開く", name),
-			...copyButton("コードをコピー", name, () => fullCode(code, shared))),
+			siteLink(SOURCE + path.split("/").map(encodeURIComponent).join("/"), "GitHub で開く", ownName),
+			...copyButton("コードをコピー", ownName, () => fullCode(code, shared))),
 		factsLine(solution, data),
 		h("div", {class: "code"}, ...blocksOf(code, shared).map(blockView)),
 		h("p", {class: "chips"},
