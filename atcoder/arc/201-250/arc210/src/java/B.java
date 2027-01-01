@@ -41,7 +41,7 @@ public final class B {
 			if (t == 2) i += n;
 			ms.remove(ab[i]);
 			ms.add(ab[i] = x);
-			out.println(ms.sum() - ms.sumRange(k - 1, k + m - 1));
+			out.println(ms.sum() - ms.sumRange(k, k + m));
 		}
 	}
 
