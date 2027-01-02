@@ -4,13 +4,15 @@ import {parseQuery} from "../domain/query";
 import {entriesOf, placeOf, search} from "../domain/search";
 import {solutionOf} from "./solution";
 
-const ENTRIES = entriesOf({shared: ["// region Utils\nint gcd(int a, int b) {}\n// endregion\n"], solutions: [
-	solutionOf({problem: "A", keys: ["abc450_a"], title: "Dijkstra の迷路", difficulty: 399, libraries: ["DirectedGraph"], code: ["int a; // 最短経路\n"]}),
-	solutionOf({problem: "E", difficulty: 1234, code: ["void dijkstra() {}\n", 0]}),
-	solutionOf({problem: "E", variant: "2", difficulty: 1234, libraries: ["UndirectedGraph"], language: "C++", code: [0, "PriorityQueue queue;\n"]}),
-	solutionOf({group: "ABC", contest: "ABC058", problem: "B", keys: ["abc058", "abc58", "abc58B"], title: "", code: ["char c = gcd(a, b);\n"]}),
-	solutionOf({group: "AOJ", contest: "AOJ", problem: "ITP1_3_C", keys: [], title: "", code: ["while (true) {}\n"]}),
-]});
+const ENTRIES = entriesOf({
+	shared: ["// region Utils\nint gcd(int a, int b) {}\n// endregion\n"], solutions: [
+		solutionOf({problem: "A", keys: ["abc450_a"], title: "Dijkstra の迷路", difficulty: 399, libraries: ["DirectedGraph"], code: ["int a; // 最短経路\n"]}),
+		solutionOf({problem: "E", difficulty: 1234, code: ["void dijkstra() {}\n", 0]}),
+		solutionOf({problem: "E", variant: "2", difficulty: 1234, libraries: ["UndirectedGraph"], language: "C++", code: [0, "PriorityQueue queue;\n"]}),
+		solutionOf({group: "ABC", contest: "ABC058", problem: "B", keys: ["abc058", "abc58", "abc58B"], title: "", code: ["char c = gcd(a, b);\n"]}),
+		solutionOf({group: "AOJ", contest: "AOJ", problem: "ITP1_3_C", keys: [], title: "", code: ["while (true) {}\n"]}),
+	]
+});
 
 function found(query: string, conditions: Partial<Conditions> = {}): readonly string[] {
 	return search(ENTRIES, {...NO_CONDITIONS, ...conditions, query}).map(({solution: {contest, problem, variant}}) => `${contest} ${problem}${variant}`);

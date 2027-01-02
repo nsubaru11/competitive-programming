@@ -6,8 +6,10 @@ export interface StatusBar {
 	readonly element: HTMLElement;
 	/** 件数などの知らせ。結果のすぐ上にある。 */
 	readonly status: HTMLElement;
+
 	/** canClear は、条件を消すリンクを出すか。 */
 	show(text: string, canClear: boolean): void;
+
 	showError(text: string): void;
 }
 

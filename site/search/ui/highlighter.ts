@@ -5,6 +5,7 @@ export type HighlightKind = Token["kind"] | "match";
 /** 文字の範囲に色を付ける。文字を要素に分けないので、長いコードでも軽く、選択やコピーの邪魔にもならない。 */
 export interface Highlighter {
 	paint(kind: HighlightKind, text: Text, start: number, end: number): void;
+
 	/** この Highlighter で付けた色を、すべて消す。 */
 	clear(): void;
 }

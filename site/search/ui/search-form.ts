@@ -9,8 +9,10 @@ export type Option = {readonly value: string; readonly label: string};
 export interface SearchForm {
 	readonly element: HTMLFormElement;
 	readonly conditions: Conditions;
+
 	/** 選択欄に、選択肢を入れる。 */
 	offer(options: Readonly<Record<SelectName, readonly Option[]>>): void;
+
 	fill(conditions: Conditions): void;
 }
 

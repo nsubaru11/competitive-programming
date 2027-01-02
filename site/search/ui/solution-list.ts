@@ -11,6 +11,7 @@ const PAGE = 50;
 /** 解答の一覧。 */
 export interface SolutionList {
 	readonly element: HTMLElement;
+
 	/** 並べる解答を入れ替える。terms は、目立たせる検索の言葉。 */
 	show(entries: readonly Entry[], terms: readonly Term[]): void;
 }

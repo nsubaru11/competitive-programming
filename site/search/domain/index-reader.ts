@@ -4,7 +4,7 @@ const isText = (value: unknown): boolean => typeof value === "string";
 const isTexts = (value: unknown): boolean => Array.isArray(value) && value.every(isText);
 
 /** 項目ごとの、正しい形。Solution に項目を足したときは、ここにも足さないと型エラーになる。 */
-const FIELDS: {readonly [K in keyof Solution]: (value: unknown, sharedCount: number) => boolean} = {
+const FIELDS: { readonly [K in keyof Solution]: (value: unknown, sharedCount: number) => boolean } = {
 	path: isText,
 	group: isText,
 	contest: isText,
