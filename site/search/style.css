@@ -106,7 +106,6 @@
 .solution .tags { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 4px 6px; }
 .solution .tags span { padding: 0 8px; border: 1px solid var(--rule); border-radius: 99px; color: var(--sub); font-size: 12px; line-height: 1.7; white-space: nowrap; }
 .solution .tags .language { background: var(--soft); }
-.solution .hit { grid-column: 1 / -1; overflow: hidden; color: var(--sub); font: 13px/1.6 var(--mono); font-variant-ligatures: none; text-overflow: ellipsis; white-space: pre; }
 
 /* 開いた解答 */
 .solution .body { padding: 14px 16px 18px; border-top: 1px solid var(--rule); }
@@ -119,7 +118,6 @@
 .solution pre code { flex: none; padding-right: 16px; font: inherit; }
 /* 行番号。横に送っても、左に残す */
 .solution pre::before { content: attr(data-lines); content: attr(data-lines) / ""; position: sticky; left: 0; flex: none; min-width: 3ch; padding: 0 14px 0 16px; background: inherit; color: var(--sub); text-align: right; }
-.solution .hit::before { content: attr(data-lines); content: attr(data-lines) / ""; display: inline-block; min-width: 3ch; margin-right: 12px; text-align: right; }
 .solution .code + .chips { margin-top: 12px; }
 .code details { background: color-mix(in srgb, var(--soft) 60%, var(--surface)); }
 .code details + pre, .code pre + details { border-top: 1px solid var(--rule); }

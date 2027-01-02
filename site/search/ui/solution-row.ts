@@ -1,16 +1,11 @@
-import {linesWith} from "../domain/code";
 import type {Term} from "../domain/query";
-import {placeOf, type Entry} from "../domain/search";
+import type {Entry} from "../domain/search";
 import {problemName, type SearchData, type Solution} from "../domain/solution";
-import {matchedLine} from "./code-view";
 import {difficultyMark} from "./difficulty-mark";
 import {h} from "./dom";
 import type {Highlighter} from "./highlighter";
 import {lazyDetails} from "./lazy-details";
 import {solutionBody} from "./solution-body";
-
-/** 行を開く前に見せる、検索に当たったコードの行数。 */
-const PREVIEW_LINES = 2;
 
 export type RowOptions = {
 	readonly terms: readonly Term[];
@@ -18,23 +13,18 @@ export type RowOptions = {
 	readonly highlighter: Highlighter;
 };
 
-function summaryOf(solution: Solution, preview: readonly HTMLElement[]): HTMLElement {
+function summaryOf(solution: Solution): HTMLElement {
 	const {contest, title, difficulty, libraries, language} = solution;
 	return h("summary", {},
 		h("span", {class: "label"},
 			h("span", {class: "name"}, `${contest} `, h("b", {}, problemName(solution))),
 			" ",
 			h("span", {class: "title"}, difficulty === null ? null : difficultyMark(difficulty), title)),
-		h("span", {class: "tags"}, ...libraries.map(name => h("span", {}, name)), h("span", {class: "language"}, language)),
-		...preview);
+		h("span", {class: "tags"}, ...libraries.map(name => h("span", {}, name)), h("span", {class: "language"}, language)));
 }
 
 /** 解答の一覧の1行。開くと、コードなどを表示する。 */
-export function solutionRow(entry: Entry, {terms, data, highlighter}: RowOptions): HTMLDetailsElement {
-	const {solution} = entry;
-	const required = terms.filter(({isExcluded}) => !isExcluded);
-	const words = required.filter(({kind}) => kind !== "problem").map(({text}) => text);
-	const hidden = required.filter(term => placeOf(entry, term) !== "name").map(({text}) => text);
-	const preview = linesWith(hidden, solution.code, data.shared, PREVIEW_LINES).map(line => matchedLine(line, hidden, highlighter));
-	return lazyDetails({class: "solution"}, summaryOf(solution, preview), () => solutionBody(solution, {words, data, highlighter}));
+export function solutionRow({solution}: Entry, {terms, data, highlighter}: RowOptions): HTMLDetailsElement {
+	const words = terms.filter(({isExcluded, kind}) => !isExcluded && kind !== "problem").map(({text}) => text);
+	return lazyDetails({class: "solution"}, summaryOf(solution), () => solutionBody(solution, {words, data, highlighter}));
 }
